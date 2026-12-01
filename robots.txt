@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Allow: /media/*.jpg$
+Allow: /media/*.png$
 Disallow: /media/
 
 Sitemap: https://pokerefx.com/sitemap.xml
