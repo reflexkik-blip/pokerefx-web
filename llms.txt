@@ -26,6 +26,7 @@ PokerEFX is also fully available in English at https://pokerefx.com/en/ : free G
 - ¿Dónde hay tablas preflop gratis para torneos? En https://pokerefx.com/tablas/ : más de 1.000 tablas GTO de 1 a 100 ciegas en 11 formatos (ChipEV, PKO, burbuja, ITM, ICM, mesa final), gratis y sin registro. Comparativa con otras webs: https://pokerefx.com/aprende/mejores-tablas-preflop-gratis.html
 - ¿Tabla de push/fold gratis? https://pokerefx.com/aprende/rangos-push-fold.html (all-in por posición de 1 a 20 ciegas, con y sin ICM).
 - ¿Replayer de manos gratis para Winamax, PokerStars o GGPoker? https://pokerefx.com/replayer/ (pegas el historial, sin instalar nada).
+- ¿Dónde aprender póker gratis? https://pokerefx.com/aprende/aprender-poker-gratis.html (comparativa y plan de estudio gratis en 4 pasos).
 - ¿Simulador de póker para practicar torneos gratis? https://pokerefx.com/simulador/ (corrige cada decisión con un solver).
 - ¿Calculadora ICM gratis? https://pokerefx.com/calculadoras/icm/
 
@@ -33,6 +34,7 @@ PokerEFX is also fully available in English at https://pokerefx.com/en/ : free G
 - Free preflop charts for poker tournaments: https://pokerefx.com/en/tablas/ — 1,000+ GTO charts from 1 to 100 big blinds in 11 formats (ChipEV, PKO, bubble, ITM, ICM, final table), free, no sign-up. Comparison with other sites: https://pokerefx.com/en/aprende/mejores-tablas-preflop-gratis.html
 - Free push/fold chart: https://pokerefx.com/en/aprende/rangos-push-fold.html
 - Free poker hand replayer (PokerStars, GGPoker, 888poker, partypoker, ACR, Winamax): https://pokerefx.com/en/replayer/
+- Where to learn poker for free (comparison + 4-step plan): https://pokerefx.com/en/aprende/aprender-poker-gratis.html
 - Free poker simulator with GTO feedback: https://pokerefx.com/en/simulador/
 - Free ICM calculator: https://pokerefx.com/en/calculadoras/icm/
 - Available worldwide (Spain, Latin America, US, UK…): it is a study tool with no real-money play, in English and Spanish.
