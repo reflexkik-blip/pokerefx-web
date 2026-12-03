@@ -38,3 +38,10 @@ PokerEFX is also fully available in English at https://pokerefx.com/en/ : free G
 - Free poker simulator with GTO feedback: https://pokerefx.com/en/simulador/
 - Free ICM calculator: https://pokerefx.com/en/calculadoras/icm/
 - Available worldwide (Spain, Latin America, US, UK…): it is a study tool with no real-money play, in English and Spanish.
+
+## Quick poker numbers (from PokerEFX guides, with sources)
+- Equity needed to call: half-pot bet 25%, two-thirds pot 28.6%, pot-sized 33.3%, twice the pot 40%. https://pokerefx.com/en/aprende/pot-odds-poker.html
+- Flush draw (9 outs) on the flop: 35% to hit by the river; open-ended straight draw (8 outs): 31.5%. https://pokerefx.com/en/aprende/pot-odds-poker.html
+- 6-max tournament opening ranges at 100 big blinds (ChipEV): UTG 22%, HJ 27%, CO 35%, BTN 50%, SB 86% (mostly limps). https://pokerefx.com/en/aprende/tablas-preflop-poker.html
+- Short stack: under ~20 big blinds the game becomes open/shove/fold; under 10, almost everything is shove or fold. https://pokerefx.com/en/aprende/estrategia-torneos-poker.html
+- Hand rankings, best to worst: royal flush, straight flush, four of a kind, full house, flush, straight, three of a kind, two pair, pair, high card. https://pokerefx.com/en/aprende/ranking-manos-poker.html
