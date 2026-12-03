@@ -118,7 +118,7 @@ table.ev td, table.ev th { padding: 4px 6px; border-bottom: 1px solid var(--line
 table.ev td:first-child, table.ev th:first-child { text-align: left }
 table.ev th { font-weight: 500; color: var(--muted); font-size: 12px }
 table.ev tr.best td { font-weight: 700 }
-table.ev tr.mine td:first-child::after { content: '  ← tú'; color: var(--muted); font-weight: 400 }
+table.ev tr.mine td:first-child::after { content: '  ← you'; color: var(--muted); font-weight: 400 }
 .pos-n { color: var(--good) } .neg-n { color: var(--bad) }
 ul.why { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px }
 ul.why li::marker { color: var(--chip) }
@@ -267,13 +267,13 @@ const RCH = '23456789TJQKA', SUITS = 'shdc', SYM = ['♠', '♥', '♦', '♣'];
 const CH = '0123456789abcdefghijk', B36 = '0123456789abcdefghijklmnopqrstuvwxyz';
 const N = []; for (let i = 0; i < 13; i++) for (let j = 0; j < 13; j++) N.push(i === j ? RANKS[i] + RANKS[j] : i < j ? RANKS[i] + RANKS[j] + 's' : RANKS[j] + RANKS[i] + 'o');
 const CMB = N.map(h => h.length === 2 ? 6 : (h[2] === 's' ? 4 : 12));
-const TYPES = { fish: ['Recreativo', 'REC'], reg: ['Regular', 'REG'], lag: ['Agresivo (LAG)', 'LAG'], maniac: ['Maníaco', 'MAN'], nit: ['Nit', 'NIT'] };
+const TYPES = { fish: ['Recreational', 'REC'], reg: ['Regular', 'REG'], lag: ['Aggressive (LAG)', 'LAG'], maniac: ['Maniac', 'MAN'], nit: ['Nit', 'NIT'] };
 const TNAME = t => TYPES[t] ? TYPES[t][0].toLowerCase().replace(' (lag)', '') : t;
 const ANTE = 1, SBB = 0.5;
 const $ = id => document.getElementById(id);
-const f1 = x => (Math.round(x * 10) / 10).toFixed(1).replace('.', ',').replace(',0', '');
+const f1 = x => (Math.round(x * 10) / 10).toFixed(1).replace('.', '.').replace('.0', '');
 const f1s = x => (x > 0.04 ? '+' : x < -0.04 ? '−' : '') + f1(Math.abs(x));
-const pc = x => Math.round(100 * x) + ' %';
+const pc = x => Math.round(100 * x) + '%';
 const fst = x => x >= 20 ? String(Math.round(x)) : f1(x);
 // every hand comes from a seed, so a mistake can be played again exactly (same seats, cards and board)
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -445,30 +445,30 @@ function fixedPlayers() {
   if (!TABLE) { TABLE = newTable(); saveTable(); }
   return TABLE.players;
 }
-const READ_TIP = { fish: 'Recreativo: aísla sus limps grande, apuesta por valor fino y no le farolees; en el river paga más sus apuestas pequeñas.',
-  reg: 'Regular: juega la tabla; farolea donde foldea (flop y turn) y créete sus apuestas grandes de river.',
-  lag: 'Agresivo: defiende y resube algo más ancho, apuesta por valor y paga más con manos medias.',
-  maniac: 'Maníaco: resube por valor muy ancho, deja que farolee y paga más; no le farolees.',
-  nit: 'Nit: róbale las ciegas y no pagues sus subidas sin mano.' };
+const READ_TIP = { fish: 'Recreational: isolate his limps big, thin value bet and don\'t bluff him; on the river call his small bets more.',
+  reg: 'Regular: play the chart; bluff where he folds (flop and turn) and believe his big river bets.',
+  lag: 'Aggressive: defend and 3-bet a little wider, bet for value and call more with medium hands.',
+  maniac: 'Maniac: 3-bet very wide for value, let him bluff and call more; don\'t bluff him.',
+  nit: 'Nit: steal his blinds and don\'t call his raises without a hand.' };
 let READS = store.get('reads', { ok: 0, n: 0 });
 function renderReads() {
   const box = $('readbox'); if (!box) return;
   box.hidden = !(SET.table === 'fixed' && TABLE);
   if (box.hidden) return;
   const opts = Object.keys(TYPES).map(k => '<option value="' + k + '">' + TYPES[k][0] + '</option>').join('');
-  $('read').innerHTML = '<div class="tablewrap" style="overflow-x:auto"><table class="ev"><tr><th>Jugador</th><th>Manos vistas</th><th>VPIP/PFR vistos</th><th>Tu lectura</th></tr>' +
+  $('read').innerHTML = '<div class="tablewrap" style="overflow-x:auto"><table class="ev"><tr><th>Player</th><th>Hands seen</th><th>VPIP/PFR seen</th><th>Your read</th></tr>' +
     TABLE.players.map(p => '<tr><td>' + p.id + '</td><td>' + p.obs.n + '</td><td>' + (p.obs.n ? Math.round(100 * p.obs.v / p.obs.n) + ' / ' + Math.round(100 * p.obs.p / p.obs.n) : '–') + '</td><td><select data-read="' + p.id + '"><option value="">?</option>' + opts + '</select></td></tr>').join('') + '</table></div>' +
-    '<p style="margin-top:8px"><button class="btn" type="button" id="read-go">Comprobar mis lecturas</button> <span class="small">' + (READS.n ? 'Aciertas el ' + pc(READS.ok / READS.n) + ' (' + READS.n + ' lecturas)' : '') + '</span></p><div id="read-res"></div>';
+    '<p style="margin-top:8px"><button class="btn" type="button" id="read-go">Comprobar mis lecturas</button> <span class="small">' + (READS.n ? 'You are right ' + pc(READS.ok / READS.n) + ' (' + READS.n + ' reads)' : '') + '</span></p><div id="read-res"></div>';
   $('read-go').addEventListener('click', () => {
     const res = [];
     TABLE.players.forEach(p => { const g = document.querySelector('[data-read="' + p.id + '"]').value; if (!g) return; const ok = g === p.type; READS.n++; READS.ok += ok ? 1 : 0;
-      res.push('<div class="dec ' + (ok ? 'ok' : 'bad') + '"><b>' + p.id + '</b>: ' + (ok ? 'bien, es ' : 'es ') + TYPES[p.type][0].toLowerCase() + (ok ? '' : ' (dijiste ' + TYPES[g][0].toLowerCase() + ')') + ' · VPIP ' + Math.round(p.st.vpip) + ' · PFR ' + Math.round(p.st.pfr) + ' · 3-bet ' + Math.round(p.st.three) + ' · AF ' + p.st.af.toFixed(1) + '. ' + READ_TIP[p.type] + '</div>'); });
+      res.push('<div class="dec ' + (ok ? 'ok' : 'bad') + '"><b>' + p.id + '</b>: ' + (ok ? 'good, it\'s ' : 'it\'s ') + TYPES[p.type][0].toLowerCase() + (ok ? '' : ' (you said ' + TYPES[g][0].toLowerCase() + ')') + ' · VPIP ' + Math.round(p.st.vpip) + ' · PFR ' + Math.round(p.st.pfr) + ' · 3-bet ' + Math.round(p.st.three) + ' · AF ' + p.st.af.toFixed(1) + '. ' + READ_TIP[p.type] + '</div>'); });
     store.set('reads', READS);
-    $('read-res').innerHTML = res.length ? res.join('') + '<p class="small" style="margin-top:6px">Con pocas manos el VPIP y el PFR vistos bailan mucho: con 20 manos el VPIP puede estar 15 puntos por encima o por debajo del real.</p>' : '<p class="small">Elige al menos una lectura.</p>';
+    $('read-res').innerHTML = res.length ? res.join('') + '<p class="small" style="margin-top:6px">With few hands the observed VPIP and PFR swing a lot: with 20 hands the VPIP can be 15 points above or below the real one.</p>' : '<p class="small">Choose at least one read.</p>';
   });
 }
 function obsOf(id) { const p = TABLE && TABLE.players.find(x => x.id === id); return p ? p.obs : { n: 0, v: 0, p: 0 }; }
-function hudTitle(s) { const x = s.st; const f = v => v == null ? '–' : Math.round(v); return 'Tipo: ' + TYPES[s.type][0] + ' · ' + x.n + ' manos\nVPIP ' + f(x.vpip) + ' · PFR ' + f(x.pfr) + ' · limp ' + f(x.limp) + ' · 3-bet ' + f(x.three) + '\nfold al 3-bet ' + f(x.f3) + ' · c-bet ' + f(x.cb) + ' · fold a c-bet ' + f(x.fc) + '\nshowdown ' + f(x.wtsd) + ' · agresión ' + (x.af == null ? '–' : x.af.toFixed(1)); }
+function hudTitle(s) { const x = s.st; const f = v => v == null ? '–' : Math.round(v); return 'Type: ' + TYPES[s.type][0] + ' · ' + x.n + ' hands\nVPIP ' + f(x.vpip) + ' · PFR ' + f(x.pfr) + ' · limp ' + f(x.limp) + ' · 3-bet ' + f(x.three) + '\nfold to 3-bet ' + f(x.f3) + ' · c-bet ' + f(x.cb) + ' · fold to c-bet ' + f(x.fc) + '\nshowdown ' + f(x.wtsd) + ' · aggression ' + (x.af == null ? '–' : x.af.toFixed(1)); }
 // class-level region of a node: mass (share of all 1326 combos) taken in a given order, skipping what is already used
 function region(order, mass, used) {
   const p = new Float32Array(169); let acc = 0;
@@ -621,16 +621,16 @@ function handClass(a, b, board) {
 }
 function describe(a, b, board) {
   const s = ev2(a, b, board), c = cat(s), c5 = cat(evBoardWith(board));
-  const names = ['carta alta', 'pareja', 'doble pareja', 'trío', 'escalera', 'color', 'full', 'póker', 'escalera de color'];
-  if (c <= c5 && c < 4) return 'nada (juegas lo de la mesa)';
+  const names = ['high card', 'pair', 'two pair', 'three of a kind', 'straight', 'flush', 'full', 'quads', 'straight flush'];
+  if (c <= c5 && c < 4) return 'nothing (you play the board)';
   if (c === 1 || (c === 2 && c5 === 1)) {
     const cl = handClass(a, b, board); const ra = a >> 2, rb = b >> 2, br = board.map(x => x >> 2), top = Math.max(...br);
     if (ra === rb && ra > top) return 'overpair (' + RCH[ra] + RCH[ra] + ')';
-    if (cl === 'alta') { const k = br.includes(ra) && ra === top ? rb : ra; return 'pareja alta, kicker ' + RCH[k]; }
-    if (ra === rb) return 'pareja de ' + RCH[ra] + ' por debajo de la mesa';
-    return 'pareja ' + (cl === 'baja' ? 'media o baja' : '');
+    if (cl === 'alta') { const k = br.includes(ra) && ra === top ? rb : ra; return 'top pair, kicker ' + RCH[k]; }
+    if (ra === rb) return 'pair of ' + RCH[ra] + ' below the table';
+    return 'pair ' + (cl === 'baja' ? 'middle or low' : '');
   }
-  if (c === 3) return (a >> 2) === (b >> 2) ? 'set' : 'trío';
+  if (c === 3) return (a >> 2) === (b >> 2) ? 'set' : 'three of a kind';
   return names[c];
 }
 function drawText(a, b, board) {
@@ -638,7 +638,7 @@ function drawText(a, b, board) {
   const dead = {}; [a, b, ...board].forEach(c => dead[c] = 1); const c0 = cat(ev2(a, b, board)); if (c0 >= 4) return '';
   let fl = 0, st = 0; const bb = board.slice(); bb.push(0);
   for (let x = 0; x < 52; x++) { if (dead[x]) continue; bb[bb.length - 1] = x; const c1 = cat(ev2(a, b, bb)); if (c1 === 5 || c1 === 8) fl++; else if (c1 === 4) st++; }
-  const t = []; if (fl >= 8) t.push('proyecto de color'); if (st >= 7) t.push('proyecto de escalera abierto'); else if (st >= 3) t.push('proyecto de escalera interior');
+  const t = []; if (fl >= 8) t.push('flush draw'); if (st >= 7) t.push('open-ended straight draw'); else if (st >= 3) t.push('gutshot straight draw');
   return t.join(' y ');
 }
 
@@ -826,7 +826,7 @@ function solverCore() {
     }
     function query(seq, pl, h) {
       const g = nav(seq); if (!g || !g.n || g.n.term || g.n.chance || g.n.pl !== pl) return { fail: !g ? 'nav' : !g.n || g.n.term || g.n.chance ? 'term' : 'pl ' + g.n.pl, seq };
-      if (!IN[pl][h]) return { fail: 'fuera de rango', seq };
+      if (!IN[pl][h]) return { fail: 'out of range', seq };
       const n = g.n, rO = g.reach[1 - pl], { T } = sd(rO, live, null, live);
       let tot = 0; for (const x of live) tot += g.reach[pl][x];
       const acts = n.acts.map((a, ai) => {
@@ -1069,8 +1069,8 @@ function render() {
     const cards = s.folded && !s.hero ? '' : '<div class="cards">' + (showCards ? s.cards.map(c => cardHTML(c)).join('') : (s.pos === G.vill || inMw || G.street === 'pre' ? backHTML() + backHTML() : '')) + '</div>';
     const obsMode = SET.hud === 'obs' && s.pid && G.street !== 'end', ob = s.pid ? obsOf(s.pid) : null;
     const etype = obsMode ? (ob.n >= 15 ? kindOf(100 * ob.v / ob.n, 100 * ob.p / ob.n) : null) : s.type;
-    const badge = s.hero ? '<span class="tbadge tb-hero">TÚ</span>' : etype ? '<span class="tbadge tb-' + etype + '" title="' + TYPES[etype][0] + (obsMode ? ' (según lo que has visto)' : '') + '">' + TYPES[etype][1] + (obsMode ? '?' : '') + '</span>' : '<span class="tbadge tb-reg" title="Aún no hay manos suficientes">?</span>';
-    const hud = s.hero ? (G.ctxName || '') : obsMode ? (ob.n ? ob.n + ' manos · ' + Math.round(100 * ob.v / ob.n) + '/' + Math.round(100 * ob.p / ob.n) : 'sin manos vistas') : Math.round(s.st.vpip) + '/' + Math.round(s.st.pfr) + '/' + Math.round(s.st.three) + ' · AF ' + s.st.af.toFixed(1);
+    const badge = s.hero ? '<span class="tbadge tb-hero">YOU</span>' : etype ? '<span class="tbadge tb-' + etype + '" title="' + TYPES[etype][0] + (obsMode ? ' (based on what you\'ve seen)' : '') + '">' + TYPES[etype][1] + (obsMode ? '?' : '') + '</span>' : '<span class="tbadge tb-reg" title="Aún no hay manos suficientes">?</span>';
+    const hud = s.hero ? (G.ctxName || '') : obsMode ? (ob.n ? ob.n + ' hands · ' + Math.round(100 * ob.v / ob.n) + '/' + Math.round(100 * ob.p / ob.n) : 'no hands seen') : Math.round(s.st.vpip) + '/' + Math.round(s.st.pfr) + '/' + Math.round(s.st.three) + ' · AF ' + s.st.af.toFixed(1);
     const top = slot[1] < 50;
     d.innerHTML = (top ? '' : '<div class="bubble">' + (s.bubble || '') + '</div>') + (s.hero ? cards : '') +
       '<div class="plate"><div class="prow"><span class="pos">' + POS[s.pos] + (s.pid ? '<small style="font-weight:500;color:var(--muted)"> ' + s.pid + '</small>' : '') + '</span>' + badge + '<span class="stk">' + fst(Math.max(0, (s.disp || s.stack) - spent(s))) + ' bb</span></div><div class="hud"' + (s.hero || obsMode ? '' : ' title="' + hudTitle(s) + '"') + '>' + hud + '</div></div>' +
@@ -1079,17 +1079,17 @@ function render() {
   });
   const bslot = SL[(3 - G.hp + 6) % 6]; const dl = document.createElement('div'); dl.className = 'dealer'; dl.textContent = 'D';
   dl.style.left = (bslot[0] + (50 - bslot[0]) * 0.28) + '%'; dl.style.top = (bslot[1] + (48 - bslot[1]) * 0.32) + '%'; tb.appendChild(dl);
-  $('pot').textContent = 'Bote ' + f1(potNow()) + ' bb';
+  $('pot').textContent = 'Pot ' + f1(potNow()) + ' bb';
   $('board').innerHTML = (G.board || []).map(c => cardHTML(c)).join('');
 }
 function spent(s) { if (!G || G.street === 'pre' || G.street === 'allin' || G.vill == null) return s.inv; if (s.pos === G.hp && G.hStack != null) return s.stack - G.hStack + (G.hIn || 0); if (s.pos === G.vill && G.vStack != null) return s.stack - G.vStack + (G.vIn || 0); return s.inv; }   // hStack/vStack exist only once a flop is dealt (19-nov: NaN after a preflop all-in)
 function potNow() { return ANTE + G.seats.reduce((a, s) => a + s.inv, 0) + (G.dead || 0); }
 function log(t, cls) { G.log.push([t, cls || '']); $('log').innerHTML = G.log.map(([x, c]) => '<div class="' + c + '">' + x + '</div>').join(''); $('log').scrollTop = 1e6; }
-const who = s => s.hero ? 'Tú' : POS[s.pos] + ' (' + TNAME(s.type) + ')';
+const who = s => s.hero ? 'You' : POS[s.pos] + ' (' + TNAME(s.type) + ')';
 function setActions(btns, prompt) {
   $('prompt').innerHTML = prompt || '';
   const A = $('actions'); A.innerHTML = '';
-  btns.forEach((b, i) => { const e = document.createElement('button'); e.type = 'button'; e.className = 'btn ' + (b.cls || ''); e.textContent = b.label; if (b.label === 'Siguiente mano') e.dataset.next = '1'; e.title = b.label === 'Siguiente mano' ? 'Tecla Enter' : 'Tecla ' + (i + 1); e.addEventListener('click', b.fn); A.appendChild(e); });
+  btns.forEach((b, i) => { const e = document.createElement('button'); e.type = 'button'; e.className = 'btn ' + (b.cls || ''); e.textContent = b.label; if (b.label === 'Next hand') e.dataset.next = '1'; e.title = b.label === 'Next hand' ? 'Enter key' : 'Key ' + (i + 1); e.addEventListener('click', b.fn); A.appendChild(e); });
 }
 
 // ------------------------------------------------------------------ preflop flow
@@ -1104,16 +1104,16 @@ function leakStats() {
 }
 function keyName(key) {
   const [h, p, v] = key.split('|'); const P = POS[+p]; const vs = (v || '').split(',').filter(x => x !== '').map(x => POS[+x]);
-  return ({ '': 'Abrir desde ' + P, R: P + ' contra open de ' + vs[0], ROL: P + ' contra limp de ' + vs[0], L: 'BB contra limp de SB', S: P + ' contra all-in de ' + vs[0],
-    SQZ: P + ' contra open de ' + vs[0] + ' y call de ' + vs[1], OVC: P + ' contra all-in de ' + vs[0] + ' y call de ' + vs[1], R3: P + ' contra 3-bet de ' + vs[0], RJ: P + ' contra 3-bet all-in de ' + vs[0],
-    R34: P + ' contra 4-bet de ' + vs[0], R3J: P + ' contra 4-bet all-in de ' + vs[0], R34J: P + ' contra 5-bet all-in de ' + vs[0], ROL3: P + ' contra limp-resubida de ' + vs[0], ROLJ: P + ' contra limp y all-in de ' + vs[0],
-    LR: 'SB: limp y la BB sube', LJ: 'SB: limp y la BB va all-in', LRJ: 'BB: subes el limp y la SB va all-in', LR3: 'BB: subes el limp y la SB resube', LR3J: 'SB: resubes y la BB va all-in',
-    SQR: P + ' contra squeeze de ' + vs[0] + ' (abriste y pagó ' + vs[1] + ')', SQRJ: P + ' contra squeeze all-in de ' + vs[0] + ' (abriste y pagó ' + vs[1] + ')', SQC: P + ' contra squeeze de ' + vs[0] + ' (pagaste el open de ' + vs[1] + ')', SQCJ: P + ' contra squeeze all-in de ' + vs[0] + ' (pagaste el open de ' + vs[1] + ')' })[h] || key;
+  return ({ '': 'Open from ' + P, R: P + ' vs open from ' + vs[0], ROL: P + ' vs limp from ' + vs[0], L: 'BB vs SB limp', S: P + ' vs all-in from ' + vs[0],
+    SQZ: P + ' vs open from ' + vs[0] + ' and call from ' + vs[1], OVC: P + ' vs all-in from ' + vs[0] + ' and call from ' + vs[1], R3: P + ' vs 3-bet from ' + vs[0], RJ: P + ' vs 3-bet all-in from ' + vs[0],
+    R34: P + ' vs 4-bet from ' + vs[0], R3J: P + ' vs 4-bet all-in from ' + vs[0], R34J: P + ' vs 5-bet all-in from ' + vs[0], ROL3: P + ' vs limp-reraise from ' + vs[0], ROLJ: P + ' vs limp and all-in from ' + vs[0],
+    LR: 'SB: limp and the BB raises', LJ: 'SB: limp and the BB shoves', LRJ: 'BB: you raise the limp and the SB shoves', LR3: 'BB: you raise the limp and the SB 3-bets', LR3J: 'SB: you 3-bet and the BB shoves',
+    SQR: P + ' vs squeeze from ' + vs[0] + ' (you opened and got called by ' + vs[1] + ')', SQRJ: P + ' vs squeeze all-in from ' + vs[0] + ' (you opened and got called by ' + vs[1] + ')', SQC: P + ' vs squeeze from ' + vs[0] + ' (you called the open from ' + vs[1] + ')', SQCJ: P + ' vs squeeze all-in from ' + vs[0] + ' (you called the open from ' + vs[1] + ')' })[h] || key;
 }
 function setFocus(key) {
   SET.focus = key || ''; if (!SET.focus) SET.fstack = ''; store.set('set', SET);
   const f = $('focus'); f.hidden = !SET.focus;
-  if (SET.focus) { f.innerHTML = '<span>Practicando solo: <b>' + keyName(SET.focus) + '</b></span>'; const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.style.padding = '3px 10px'; b.textContent = 'Volver a manos normales'; b.addEventListener('click', () => { setFocus(''); startHand(); }); f.appendChild(b); }
+  if (SET.focus) { f.innerHTML = '<span>Practicando solo: <b>' + keyName(SET.focus) + '</b></span>'; const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.style.padding = '3px 10px'; b.textContent = 'Back to normal hands'; b.addEventListener('click', () => { setFocus(''); startHand(); }); f.appendChild(b); }
 }
 let REPLAY = null;
 function startHand(seed, isSub) {
@@ -1127,7 +1127,7 @@ function startHand(seed, isSub) {
   RNG = mulberry32(seed);
   if (SET.mode === 'leaks' || SET.focus) LEAKS = leakStats();
   const sc = makeScenario(seed, !!isSub);
-  if (!sc) { setActions([{ label: 'Probar otra vez', cls: 'pri', fn: startHand }], 'No he encontrado una situación con estos ajustes. Prueba otro stack o contexto.'); return; }
+  if (!sc) { setActions([{ label: 'Try again', cls: 'pri', fn: startHand }], 'I couldn\'t find a spot with these settings. Try another stack or context.'); return; }
   G = { S: sc.S, hp: sc.hp, seats: sc.seats, key: sc.key, street: 'pre', board: [], log: [], decs: [], dead: 0, vill: null, reveal: null, turn: sc.hp, sc, seed: sc.sub, runout: sc.runout, replay: !!REPLAY,
     mode: SET.mode, cfg: { ctx: LIBKEY, stack: SET.stack, stackx: SET.stackx, pos: SET.pos, hands: SET.hands, mix: SET.mix, mode: SET.mode, easy: SET.easy, focus: SET.focus || '', fstack: SET.fstack || '' } };
   G.ctxName = $('s-ctx').querySelector('option[value="' + LIBKEY + '"]').textContent + ' · ' + sc.S + ' bb';
@@ -1140,10 +1140,10 @@ function startHand(seed, isSub) {
   const covered = LIBKEY.endsWith('cubierto'), covers = LIBKEY.endsWith('cubre');
   G.seats.forEach(s => { s.disp = s.hero ? (covers ? sc.S * (1.3 + rnd() * 1.5) : sc.S) : (covered ? sc.S * (1.05 + rnd() * 2) : covers ? sc.S * (0.75 + rnd() * 0.25) : sc.S * (0.6 + rnd() * 1.8)); });
   G.seats.forEach(s => { if (!s.hero && covers) s.disp = Math.max(s.disp, sc.S * 0.75); });
-  $('stake').textContent = G.stake.name + ' ' + G.stake.bi + ' € · nivel ' + lvl + ' · ciegas ' + lv[0] + '/' + lv[1] + ' + ante BB ' + lv[1] + ' · tu stack efectivo ' + sc.S + ' bb';
+  $('stake').textContent = G.stake.name + ' ' + G.stake.bi + ' € · level ' + lvl + ' · blinds ' + lv[0] + '/' + lv[1] + ' + BB ante ' + lv[1] + ' · your effective stack ' + sc.S + ' bb';
   const sb = G.seats[4], bb = G.seats[5]; sb.inv = SBB; bb.inv = 1;
-  log('<b>Mano nueva</b> · ' + G.ctxName + ' · tú en ' + POS[G.hp] + ' con ' + G.seats[G.hp].cards.map(ctext).join(' '), 'st');
-  log('Ciegas 0,5/1 bb y ante de la BB 1 bb');
+  log('<b>New hand</b> · ' + G.ctxName + ' · you in ' + POS[G.hp] + ' with ' + G.seats[G.hp].cards.map(ctext).join(' '), 'st');
+  log('Blinds 0.5/1 bb and BB ante 1 bb');
   sc.acts.forEach(([p, a, x]) => applyPre(G.seats[p], a, x));
   render(); coachIdle();
   if (G.mode === 'post') { autoPre(); return; }
@@ -1151,34 +1151,34 @@ function startHand(seed, isSub) {
 }
 function applyPre(s, a, x) {
   if (!s.hero) { s.acted = true; if (a === 'limp' || a === 'call' || a === 'raise' || a === 'shove') s.vp = true; if (a === 'raise' || a === 'shove') s.pr = true; }
-  if (a === 'fold') { s.folded = true; s.bubble = 'Fold'; log(who(s) + ' foldea'); }
-  else if (a === 'limp') { s.inv = Math.max(s.inv, 1); s.bubble = 'Limp'; log(who(s) + ' hace limp'); }
-  else if (a === 'call') { s.inv = Math.min(s.stack, x); s.bubble = 'Paga ' + f1(x); log(who(s) + ' paga ' + f1(x) + ' bb'); }
-  else if (a === 'check') { s.bubble = 'Check'; log(who(s) + ' pasa'); }
-  else if (a === 'raise') { s.inv = Math.min(s.stack, x); s.bubble = 'Sube a ' + f1(x); log(who(s) + ' sube a ' + f1(x) + ' bb'); }
-  else if (a === 'shove') { s.inv = s.stack; s.bubble = 'All-in ' + f1(s.stack); log(who(s) + ' va all-in (' + f1(s.stack) + ' bb)'); }
+  if (a === 'fold') { s.folded = true; s.bubble = 'Fold'; log(who(s) + ' folds'); }
+  else if (a === 'limp') { s.inv = Math.max(s.inv, 1); s.bubble = 'Limp'; log(who(s) + ' limps'); }
+  else if (a === 'call') { s.inv = Math.min(s.stack, x); s.bubble = 'Call ' + f1(x); log(who(s) + ' calls ' + f1(x) + ' bb'); }
+  else if (a === 'check') { s.bubble = 'Check'; log(who(s) + ' checks'); }
+  else if (a === 'raise') { s.inv = Math.min(s.stack, x); s.bubble = 'Raise to ' + f1(x); log(who(s) + ' raises to ' + f1(x) + ' bb'); }
+  else if (a === 'shove') { s.inv = s.stack; s.bubble = 'All-in ' + f1(s.stack); log(who(s) + ' shoves (' + f1(s.stack) + ' bb)'); }
 }
 function acLabel(code, sp) {
   if (code === 'F') return 'Fold';
   if (code === 'L') return 'Limp';
   if (code === 'A') return 'All-in ' + f1(G.S) + ' bb';
-  if (code === 'C') { const toCall = Math.max(...G.seats.map(s => s.inv)) - G.seats[G.hp].inv; return toCall <= 0.01 ? 'Check' : 'Pagar ' + f1(Math.max(...G.seats.map(s => s.inv))) + ' bb'; }
-  return 'Subir a ' + f1(parseFloat(code.slice(1))) + ' bb';
+  if (code === 'C') { const toCall = Math.max(...G.seats.map(s => s.inv)) - G.seats[G.hp].inv; return toCall <= 0.01 ? 'Check' : 'Call ' + f1(Math.max(...G.seats.map(s => s.inv))) + ' bb'; }
+  return 'Raise to ' + f1(parseFloat(code.slice(1))) + ' bb';
 }
 function heroPre() {
   const sp = lib(G.S, G.key); G.spot = sp; G.turn = G.hp; render();
   const btns = sp.ac.map((code, i) => ({ label: acLabel(code, sp), cls: code === 'F' ? 'fold' : '', fn: () => heroPreAct(i) }));
-  setActions(btns, '<b>Tu turno</b> · ' + spotTitle(G.key) + ' · ' + G.seats[G.hp].cards.map(ctext).join(' ') + ' (' + N[G.seats[G.hp].k] + ')');
+  setActions(btns, '<b>Your turn</b> · ' + spotTitle(G.key) + ' · ' + G.seats[G.hp].cards.map(ctext).join(' ') + ' (' + N[G.seats[G.hp].k] + ')');
 }
 function spotTitle(key) {
   const [h, p, v] = key.split('|'); const vs = (v || '').split(',').filter(x => x !== '').map(Number);
   const T = j => POS[j] + ' ' + TNAME(G.seats[j].type);
-  return ({ '': 'Abres de primeras', R: 'Te abren: ' + (vs.length ? T(vs[0]) : ''), ROL: 'Limp de ' + (vs.length ? T(vs[0]) : ''), L: 'La SB (' + TNAME(G.seats[4].type) + ') hace limp', S: 'All-in de ' + (vs.length ? T(vs[0]) : ''),
-    SQZ: 'Open de ' + (vs.length ? T(vs[0]) : '') + ' y call de ' + (vs.length > 1 ? T(vs[1]) : ''), OVC: 'All-in de ' + (vs.length ? T(vs[0]) : '') + ' y call de ' + (vs.length > 1 ? T(vs[1]) : ''),
-    R3: 'Te hacen 3-bet: ' + (vs.length ? T(vs[0]) : ''), RJ: 'Te hacen 3-bet all-in: ' + (vs.length ? T(vs[0]) : ''), R34: 'Te hacen 4-bet: ' + (vs.length ? T(vs[0]) : ''), R3J: 'Te hacen 4-bet all-in: ' + (vs.length ? T(vs[0]) : ''),
-    R34J: '5-bet all-in de ' + (vs.length ? T(vs[0]) : ''), ROL3: 'El limper resube: ' + (vs.length ? T(vs[0]) : ''), ROLJ: 'El limper va all-in: ' + (vs.length ? T(vs[0]) : ''), LR: 'Hiciste limp y la BB sube', LJ: 'Hiciste limp y la BB va all-in',
-    LRJ: 'Subiste el limp y la SB va all-in', LR3: 'Subiste el limp y la SB resube', LR3J: 'Resubiste y la BB va all-in',
-    SQR: 'Squeeze de ' + (vs.length ? T(vs[0]) : ''), SQRJ: 'Squeeze all-in de ' + (vs.length ? T(vs[0]) : ''), SQC: 'Squeeze de ' + (vs.length ? T(vs[0]) : '') + ' (el que abrió foldea)', SQCJ: 'Squeeze all-in de ' + (vs.length ? T(vs[0]) : '') + ' (el que abrió foldea)' })[h] || key;
+  return ({ '': 'First in', R: 'Someone opens: ' + (vs.length ? T(vs[0]) : ''), ROL: 'Limp from ' + (vs.length ? T(vs[0]) : ''), L: 'The SB (' + TNAME(G.seats[4].type) + ') limps', S: 'All-in from ' + (vs.length ? T(vs[0]) : ''),
+    SQZ: 'Open from ' + (vs.length ? T(vs[0]) : '') + ' and call from ' + (vs.length > 1 ? T(vs[1]) : ''), OVC: 'All-in from ' + (vs.length ? T(vs[0]) : '') + ' and call from ' + (vs.length > 1 ? T(vs[1]) : ''),
+    R3: 'You face a 3-bet: ' + (vs.length ? T(vs[0]) : ''), RJ: 'You face a 3-bet all-in: ' + (vs.length ? T(vs[0]) : ''), R34: 'You face a 4-bet: ' + (vs.length ? T(vs[0]) : ''), R3J: 'You face a 4-bet all-in: ' + (vs.length ? T(vs[0]) : ''),
+    R34J: '5-bet all-in from ' + (vs.length ? T(vs[0]) : ''), ROL3: 'The limper 3-bets: ' + (vs.length ? T(vs[0]) : ''), ROLJ: 'The limper shoves: ' + (vs.length ? T(vs[0]) : ''), LR: 'You limped and the BB raises', LJ: 'You limped and the BB shoves',
+    LRJ: 'You raised the limp and the SB shoves', LR3: 'You raised the limp and the SB 3-bets', LR3J: 'You 3-bet and the BB shoves',
+    SQR: 'Squeeze from ' + (vs.length ? T(vs[0]) : ''), SQRJ: 'Squeeze all-in from ' + (vs.length ? T(vs[0]) : ''), SQC: 'Squeeze from ' + (vs.length ? T(vs[0]) : '') + ' (the opener folds)', SQCJ: 'Squeeze all-in from ' + (vs.length ? T(vs[0]) : '') + ' (the opener folds)' })[h] || key;
 }
 function gradePre(sp, k, i) {
   const L = sp.L[k] || null, F = sp.F[k];
@@ -1195,7 +1195,7 @@ function setHeroRange(sp, i) {
   if (m < 20) { const fi = sp.ac.indexOf('F'); for (let k = 0; k < 169; k++) G.hcls[k] = sp.W[k] * (fi >= 0 ? 1 - sp.F[k][fi] : 1); }
 }
 function heroPreAct(i) {
-  setActions([], 'Juegan los demás…');
+  setActions([], 'Others to act…');
   const sp = G.spot, hero = G.seats[G.hp], k = hero.k, code = sp.ac[i];
   setHeroRange(sp, i);
   const g = gradePre(sp, k, i);
@@ -1204,7 +1204,7 @@ function heroPreAct(i) {
   coachPre(sp, k, i, g);
   // apply the hero's action and let the others answer
   const maxInv = Math.max(...G.seats.map(s => s.inv));
-  if (code === 'F') { applyPre(hero, 'fold'); render(); return endHand('Has foldeado.'); }
+  if (code === 'F') { applyPre(hero, 'fold'); render(); return endHand('You folded.'); }
   if (code === 'C') { if (maxInv - hero.inv <= 0.01) applyPre(hero, 'check'); else applyPre(hero, 'call', maxInv); }
   else if (code === 'L') applyPre(hero, 'limp');
   else if (code === 'A') applyPre(hero, 'shove');
@@ -1249,14 +1249,14 @@ function continuePre(code) {
       if (shove) { applyPre(s, 'shove'); foldRest(p); return nextSpot('RJ|' + hp + '|' + p); }
       applyPre(s, 'raise', parseFloat(r3.sz.slice(1))); foldRest(p); return nextSpot('R3|' + hp + '|' + p);
     }
-    return endHand('Todos foldean: te llevas las ciegas.', true);
+    return endHand('Everyone folds: you take the blinds.', true);
   }
   if (hist === 'R' || hist === 'SQZ') {
     const o = +G.key.split('|')[2].split(',')[0]; G.vill = o;
     if (code === 'C' && hist === 'SQZ') {         // open, a caller and you: three-way pot
       const c = +G.key.split('|')[2].split(',')[1], keep = new Set([G.hp, o, c]);
-      G.seats.forEach(s => { if (!keep.has(s.pos) && !s.folded) { s.folded = true; if (!s.bubble) { s.bubble = 'Fold'; log(who(s) + ' foldea'); } } });
-      if (G.mode === 'pre') return endHand('Fin del preflop (en este modo no se juega el resto).', false, true);
+      G.seats.forEach(s => { if (!keep.has(s.pos) && !s.folded) { s.folded = true; if (!s.bubble) { s.bubble = 'Fold'; log(who(s) + ' folds'); } } });
+      if (G.mode === 'pre') return endHand('End of preflop (the rest is not played in this mode).', false, true);
       const so = G.seats[o], sc2 = G.seats[c];
       return mwStart([o, c], [prePolicy(so, 'open', { p: o, S: G.S }).raise, prePolicy(sc2, 'vsopen', { j: c, o, S: G.S }).call], o);
     }
@@ -1270,19 +1270,19 @@ function continuePre(code) {
           if (ao === 'F') { applyPre(so, 'fold'); return nextSpot((sq.allin ? 'SQCJ|' : 'SQC|') + hp + '|' + sq.q + ',' + o); }
           if (ao === 'A' || sq.allin) { applyPre(so, sq.allin ? 'call' : 'shove', G.S); }
           else applyPre(so, 'call', G.seats[sq.q].inv);
-          G.vill = o; log('Con el que abrió dentro, el modelo del solver te deja fuera: foldeas.', 'st'); applyPre(G.seats[hp], 'fold');
-          return endHand(who(so) + ' sigue en la mano contra el squeeze; tu call del open queda sin opciones.', false, true);
+          G.vill = o; log('With the opener in, the solver model leaves you out: you fold.', 'st'); applyPre(G.seats[hp], 'fold');
+          return endHand(who(so) + ' stays in the hand against the squeeze; your call of the open has no options left.', false, true);
         }
       }
       const q = overcall(behind, o, size);
       if (q != null) return mwPre([o, q], [prePolicy(G.seats[o], 'open', { p: o, S: G.S }).raise, overRange(q, o)], o);
       foldRestBehind(); return toFlop();
     }
-    if (code === 'A') { const s = G.seats[o]; const ls = lib(G.S, 'RJ|' + o + '|' + hp); let lc = 0.1; if (ls) { lc = 0; for (let k = 0; k < 169; k++) lc += ls.F[k][ls.ac.indexOf('C')] * ls.W[k] * CMB[k] / 1326; } foldRestBehind(); const a = actOf(prePolicy(s, 'vsshove', { libCall: Math.max(lc, 0.02) }), s.k); if (a === 'call') { applyPre(s, 'call', G.S); return allinShowdown(); } applyPre(s, 'fold'); return endHand('Foldea a tu all-in.', true); }
+    if (code === 'A') { const s = G.seats[o]; const ls = lib(G.S, 'RJ|' + o + '|' + hp); let lc = 0.1; if (ls) { lc = 0; for (let k = 0; k < 169; k++) lc += ls.F[k][ls.ac.indexOf('C')] * ls.W[k] * CMB[k] / 1326; } foldRestBehind(); const a = actOf(prePolicy(s, 'vsshove', { libCall: Math.max(lc, 0.02) }), s.k); if (a === 'call') { applyPre(s, 'call', G.S); return allinShowdown(); } applyPre(s, 'fold'); return endHand('Folds to your all-in.', true); }
     // 3-bet: the opener answers from his open range
     foldRestBehind(); G.hero3b = true;
     const s = G.seats[o]; const openR = prePolicy(s, 'open', { p: o, S: G.S }).raise; const a = actOf(prePolicy(s, 'vs3bet', { range: openR, o, j: hp, S: G.S }), s.k);
-    if (a === 'fold') { applyPre(s, 'fold'); return endHand('Foldea a tu 3-bet.', true); }
+    if (a === 'fold') { applyPre(s, 'fold'); return endHand('Folds to your 3-bet.', true); }
     if (a === 'call') { applyPre(s, 'call', parseFloat(code.slice(1))); return toFlop(); }
     const r34 = lib(G.S, 'R34|' + hp + '|' + o);
     if (G.S <= 45 || !r34) { applyPre(s, 'shove'); return nextSpot('R3J|' + hp + '|' + o); }
@@ -1291,10 +1291,10 @@ function continuePre(code) {
   if (hist === 'ROL' || hist === 'L') {
     const lp = +G.key.split('|')[2]; const s = G.seats[lp]; G.vill = lp;
     // you limp behind (not from the BB): the BB checks and the pot is three-way; otherwise only you and the limper go on
-    if (code === 'C' && G.hp !== 5) { const keep = new Set([G.hp, lp, 5]); G.seats.forEach(x => { if (!keep.has(x.pos) && !x.folded) { x.folded = true; if (!x.bubble) { x.bubble = 'Fold'; log(who(x) + ' foldea'); } } }); render(); }
+    if (code === 'C' && G.hp !== 5) { const keep = new Set([G.hp, lp, 5]); G.seats.forEach(x => { if (!keep.has(x.pos) && !x.folded) { x.folded = true; if (!x.bubble) { x.bubble = 'Fold'; log(who(x) + ' folds'); } } }); render(); }
     else foldRestBehind();
     if (code === 'C') { if (G.hp !== 5) { const bb = G.seats[5]; if (!bb.folded && !bb.hero) { applyPre(bb, 'check');
-      if (G.mode === 'pre') return endHand('Fin del preflop (en este modo no se juega el resto).', false, true);
+      if (G.mode === 'pre') return endHand('End of preflop (the rest is not played in this mode).', false, true);
       const lr = prePolicy(s, 'open', { p: lp, S: G.S }).limp, base = lr.some(x => x > 0) ? lr : new Float32Array(169).fill(0.4);
       const bbR = prePolicy(bb, 'bbvslimp', {}).raise, bbC = new Float32Array(169).map((x, k) => 1 - (bbR[k] || 0));
       return mwStart([lp, 5], [base, bbC], null); } } return toFlop(); }
@@ -1302,7 +1302,7 @@ function continuePre(code) {
     const limpR = prePolicy(s, 'open', { p: lp, S: G.S }).limp;
     const pol = code === 'A' ? prePolicy(s, 'vsshove', { libCall: 0.08 }) : prePolicy(s, 'iso', { size, range: limpR.some(x => x > 0) ? limpR : new Float32Array(169).fill(0.4) });
     const a = actOf(pol, s.k);
-    if (a === 'fold' || !a) { applyPre(s, 'fold'); return endHand('El limper foldea.', true); }
+    if (a === 'fold' || !a) { applyPre(s, 'fold'); return endHand('The limper folds.', true); }
     if (code === 'A') { applyPre(s, 'call', G.S); return allinShowdown(); }
     if (a === 'call') { applyPre(s, 'call', size); return toFlop(); }
     if (hist === 'L') { applyPre(s, 'shove'); return nextSpot('LRJ|5|4'); }
@@ -1315,22 +1315,22 @@ function continuePre(code) {
     const v = +G.key.split('|')[2].split(',')[0]; G.vill = v; if (!(code === 'C' && hist === 'OVC')) foldRestBehind();
     if (code === 'C' && hist === 'OVC') {        // all-in, a call and you call: three-way showdown with side pots
       const c = +G.key.split('|')[2].split(',')[1], keep = new Set([G.hp, v, c]);
-      G.seats.forEach(s => { if (!keep.has(s.pos) && !s.folded) { s.folded = true; if (!s.bubble) { s.bubble = 'Fold'; log(who(s) + ' foldea'); } } });
+      G.seats.forEach(s => { if (!keep.has(s.pos) && !s.folded) { s.folded = true; if (!s.bubble) { s.bubble = 'Fold'; log(who(s) + ' folds'); } } });
       applyPre(hero, 'call', Math.min(hero.stack, Math.max(G.seats[v].inv, G.seats[c].inv)));
       G.mw = { ps: [G.hp, v, c], w: {}, reveal: true }; G.vill = null; G.street = 'allin'; G.board = G.runout.slice(0, 5);
-      log('All-in a tres. Mesa: ' + G.board.map(ctext).join(' '), 'st'); render();
+      log('Three-way all-in. Board: ' + G.board.map(ctext).join(' '), 'st'); render();
       return mwShowdown();
     }
     if (code === 'C') { applyPre(hero, 'call', G.seats[v].stack); return allinShowdown(); }
-    return endHand('Has foldeado.');
+    return endHand('You folded.');
   }
   if (['R3', 'R34', 'ROL3', 'LR', 'LR3'].includes(hist)) {
     const v = +G.key.split('|')[2]; G.vill = v;
     if (code === 'C') return toFlop();
-    if (code === 'A') { const s = G.seats[v]; const range = new Float32Array(169).fill(0); const pr = prePolicy(s, 'open', { p: v, S: G.S }).raise; const a = actOf(prePolicy(s, 'vs4bet', { range: pr.some(x => x > 0) ? pr : new Float32Array(169).fill(0.2) }), s.k); if (a === 'call') { applyPre(s, 'call', G.S); return allinShowdown(); } applyPre(s, 'fold'); return endHand('Foldea a tu all-in.', true); }
-    if (code[0] === 'R') { const s = G.seats[v]; applyPre(s, 'shove'); const nk = { R3: 'R34J', LR: 'LR3J' }[hist]; if (nk && lib(G.S, nk + '|' + hp + '|' + v)) return nextSpot(nk + '|' + hp + '|' + v); return endHand('El rival va all-in; esta línea no está en la librería.', false, true); }
+    if (code === 'A') { const s = G.seats[v]; const range = new Float32Array(169).fill(0); const pr = prePolicy(s, 'open', { p: v, S: G.S }).raise; const a = actOf(prePolicy(s, 'vs4bet', { range: pr.some(x => x > 0) ? pr : new Float32Array(169).fill(0.2) }), s.k); if (a === 'call') { applyPre(s, 'call', G.S); return allinShowdown(); } applyPre(s, 'fold'); return endHand('Folds to your all-in.', true); }
+    if (code[0] === 'R') { const s = G.seats[v]; applyPre(s, 'shove'); const nk = { R3: 'R34J', LR: 'LR3J' }[hist]; if (nk && lib(G.S, nk + '|' + hp + '|' + v)) return nextSpot(nk + '|' + hp + '|' + v); return endHand('The villain shoves; this line is not in the library.', false, true); }
   }
-  endHand('Fin de la mano.', false, true);
+  endHand('End of the hand.', false, true);
 }
 // squeezes from the players behind (17-nov): each one squeezes with the library's SQZ frequency for his hand, scaled
 // by how much he 3-bets compared with a regular (maniacs more, nits less); the answers come from the mw_resp.py tables.
@@ -1351,14 +1351,14 @@ function squeezeBehind(players, opener, caller) {
   }
   return null;
 }
-function foldOthers(keepL) { const keep = new Set(keepL); G.seats.forEach(x => { if (!keep.has(x.pos) && !x.folded) { x.folded = true; if (!x.bubble) { x.bubble = 'Fold'; log(who(x) + ' foldea'); } } }); render(); }
+function foldOthers(keepL) { const keep = new Set(keepL); G.seats.forEach(x => { if (!keep.has(x.pos) && !x.folded) { x.folded = true; if (!x.bubble) { x.bubble = 'Fold'; log(who(x) + ' folds'); } } }); render(); }
 function answerSqueeze(hist, code) {
   const [, p, v] = G.key.split('|'); const hp = +p, [q, other] = v.split(',').map(Number), sq = G.seats[q], so = G.seats[other];
   G.vill = q;
-  if (code === 'F') return endHand('Has foldeado al squeeze.');
+  if (code === 'F') return endHand('You folded to the squeeze.');
   if (hist === 'SQRJ' || hist === 'SQCJ') {        // you call the squeeze all-in; the other player (still in) answers from his table
     applyPre(G.seats[hp], 'call', Math.min(G.seats[hp].stack, sq.inv));
-    if (hist === 'SQRJ' && !so.folded) { const t = lib(G.S, 'SQCJ|' + other + '|' + q + ',' + hp); if (t && libAct(t, so.k) === 'C') { applyPre(so, 'call', Math.min(so.stack, sq.inv)); G.mw = { ps: [hp, q, other], w: {}, reveal: true }; G.vill = null; G.street = 'allin'; G.board = G.runout.slice(0, 5); log('All-in a tres. Mesa: ' + G.board.map(ctext).join(' '), 'st'); render(); return mwShowdown(); } applyPre(so, 'fold'); }
+    if (hist === 'SQRJ' && !so.folded) { const t = lib(G.S, 'SQCJ|' + other + '|' + q + ',' + hp); if (t && libAct(t, so.k) === 'C') { applyPre(so, 'call', Math.min(so.stack, sq.inv)); G.mw = { ps: [hp, q, other], w: {}, reveal: true }; G.vill = null; G.street = 'allin'; G.board = G.runout.slice(0, 5); log('Three-way all-in. Board: ' + G.board.map(ctext).join(' '), 'st'); render(); return mwShowdown(); } applyPre(so, 'fold'); }
     return allinShowdown();
   }
   if (code === 'A') {                               // you 4-bet all-in over the squeeze
@@ -1366,20 +1366,20 @@ function answerSqueeze(hist, code) {
     const sqR = (() => { const t = lib(G.S, 'SQZ|' + q + '|' + (hist === 'SQR' ? hp + ',' + other : other + ',' + hp)); const r = new Float32Array(169); if (t) for (let k = 0; k < 169; k++) t.ac.forEach((c, a) => { if (c[0] === 'R') r[k] += t.F[k][a]; }); return r.some(x => x > 0) ? r : new Float32Array(169).fill(0.1); })();
     const a = actOf(prePolicy(sq, 'vs4bet', { range: sqR }), sq.k);
     if (a === 'call') { applyPre(sq, 'call', G.S); return allinShowdown(); }
-    applyPre(sq, 'fold'); return endHand('Foldea a tu all-in.', true);
+    applyPre(sq, 'fold'); return endHand('Folds to your all-in.', true);
   }
   // you call the squeeze
   applyPre(G.seats[hp], 'call', sq.inv);
   if (hist === 'SQR' && !so.folded) {               // the caller of your open answers the squeeze too
     const t = lib(G.S, 'SQC|' + other + '|' + q + ',' + hp), a = t ? libAct(t, so.k) : 'F';
-    if (a === 'C') { applyPre(so, 'call', sq.inv); if (G.mode === 'pre') return endHand('Fin del preflop (en este modo no se juega el resto).', false, true);
+    if (a === 'C') { applyPre(so, 'call', sq.inv); if (G.mode === 'pre') return endHand('End of preflop (the rest is not played in this mode).', false, true);
       const col = (sp, f) => { const r = new Float32Array(169); if (sp) for (let k = 0; k < 169; k++) sp.ac.forEach((c, a) => { if (f(c)) r[k] += sp.F[k][a] * (sp.W ? sp.W[k] : 1); }); return r; };
       let sqR = col(lib(G.S, 'SQZ|' + q + '|' + hp + ',' + other), c => c[0] === 'R'), cR = col(t, c => c === 'C');
       if (!sqR.some(x => x > 0)) sqR = new Float32Array(169).fill(0.15); if (!cR.some(x => x > 0)) cR = new Float32Array(169).fill(0.3);
       return mwStart([q, other], [sqR, cR], q); }
     applyPre(so, 'fold');
   }
-  if (G.mode === 'pre') return endHand('Fin del preflop (en este modo no se juega el resto).', false, true);
+  if (G.mode === 'pre') return endHand('End of preflop (the rest is not played in this mode).', false, true);
   return toFlop();
 }
 // overcalls: after a call, each player behind may also call the open. Measured in your 11.700 hands: after an open and a
@@ -1397,16 +1397,16 @@ function overcall(players, opener, size) {
 }
 function overRange(q, opener) { const s = G.seats[q], c = prePolicy(s, 'vsopen', { j: q, o: opener, S: G.S }).call; return c.some(x => x > 0) ? c : new Float32Array(169).fill(0.2); }
 function mwPre(vills, ranges, aggr) {
-  const keep = new Set([G.hp, ...vills]); G.seats.forEach(s => { if (!keep.has(s.pos) && !s.folded) { s.folded = true; if (!s.bubble) { s.bubble = 'Fold'; log(who(s) + ' foldea'); } } }); render();
-  if (G.mode === 'pre') return endHand('Fin del preflop (en este modo no se juega el resto).', false, true);
+  const keep = new Set([G.hp, ...vills]); G.seats.forEach(s => { if (!keep.has(s.pos) && !s.folded) { s.folded = true; if (!s.bubble) { s.bubble = 'Fold'; log(who(s) + ' folds'); } } }); render();
+  if (G.mode === 'pre') return endHand('End of preflop (the rest is not played in this mode).', false, true);
   if (vills.concat([G.hp]).some(p => G.seats[p].inv >= G.seats[p].stack - 0.01)) { G.vill = vills[0]; vills.slice(1).forEach(p => { G.seats[p].folded = true; }); return toFlop(); }
   return mwStart(vills, ranges, aggr);
 }
 function foldRest(p) { G.vill = p; foldRestBehind(); }
-function foldRestBehind() { const keep = new Set([G.hp, G.vill]); G.seats.forEach(s => { if (!keep.has(s.pos) && !s.folded) { const was = s.bubble; s.folded = true; if (!was) { s.bubble = 'Fold'; log(who(s) + ' foldea'); } } }); render(); }
+function foldRestBehind() { const keep = new Set([G.hp, G.vill]); G.seats.forEach(s => { if (!keep.has(s.pos) && !s.folded) { const was = s.bubble; s.folded = true; if (!was) { s.bubble = 'Fold'; log(who(s) + ' folds'); } } }); render(); }
 function nextSpot(key) {
   const sp = lib(G.S, key); render();
-  if (!sp) return endHand('Esta línea no está en la librería.', false, true);
+  if (!sp) return endHand('This line is not in the library.', false, true);
   const k = G.seats[G.hp].k; if (sp.W[k] <= 0.001) { /* the library never gets here with this hand */ }
   G.key = key; later(() => (G.mode === 'post' ? autoPreAct() : heroPre()), 350);
 }
@@ -1428,12 +1428,12 @@ function allinShowdown() {
   G.board = G.runout.slice(0, 5); G.reveal = G.vill;
   const eff = Math.min(h.stack, v.stack); h.inv = Math.min(h.inv, eff); v.inv = Math.min(v.inv, eff);
   const hs = ev2(h.cards[0], h.cards[1], G.board), vs = ev2(v.cards[0], v.cards[1], G.board);
-  log('All-in y pago. Mesa: ' + G.board.map(ctext).join(' '), 'st');
-  log(who(v) + ' enseña ' + v.cards.map(ctext).join(' '));
+  log('All-in and call. Board: ' + G.board.map(ctext).join(' '), 'st');
+  log(who(v) + ' shows ' + v.cards.map(ctext).join(' '));
   render();
   const pot = potNow(); let res = hs > vs ? pot - h.inv : hs === vs ? pot / 2 - h.inv : -h.inv;
-  if (hs > vs && bounty() && v.inv >= v.stack - 0.01) { res += bounty(); log('Cobras su bounty: ' + f1(bounty()) + ' bb.'); }
-  endHand(hs > vs ? 'Ganas el bote (' + f1(pot) + ' bb).' : hs === vs ? 'Bote repartido.' : 'Pierdes el bote.', false, false, res);
+  if (hs > vs && bounty() && v.inv >= v.stack - 0.01) { res += bounty(); log('You collect his bounty: ' + f1(bounty()) + ' bb.'); }
+  endHand(hs > vs ? 'You win the pot (' + f1(pot) + ' bb).' : hs === vs ? 'Split pot.' : 'You lose the pot.', false, false, res);
 }
 
 // ------------------------------------------------------------------ postflop
@@ -1480,7 +1480,7 @@ function theoryVillain() {
 }
 function toFlop() {
   const h = G.seats[G.hp], v = G.seats[G.vill];
-  if (G.mode === 'pre') return endHand('Fin del preflop (en este modo no se juega el resto).', false, true);
+  if (G.mode === 'pre') return endHand('End of preflop (the rest is not played in this mode).', false, true);
   if (v.inv >= v.stack - 0.01 || h.inv >= h.stack - 0.01) return allinShowdown();
   const hist0 = G.sc.key.split('|')[0], last = G.key.split('|')[0];
   G.threeBetPot = (hist0 === 'R' && !!G.hero3b) || last === 'R3';
@@ -1522,7 +1522,7 @@ function gtoStreetStart() {
     const hr = normW(H), vr = normW(V);
     return solverCall({ cmd: 'solve', board, r0: hp ? vr : hr, r1: hp ? hr : vr, pot0: potS, eff: effS, keep: [[hp, hi]],
       iters: st === 'flop' ? 400 : st === 'turn' ? 250 : 400, ms: st === 'flop' ? 5000 : st === 'turn' ? 4500 : 2500, K: 5, KT: 4, KR: 3 });
-  }).catch(e => { console.warn('GTO: error al preparar la calle', String(e)); return null; });
+  }).catch(e => { console.warn('GTO: error preparing the street', String(e)); return null; });
 }
 function startStreet() {
   G.hIn = 0; G.vIn = 0; G.nAct = 0; G.lastBet = 0; G.nRaises = 0; G.aggrStreet = null;
@@ -1533,7 +1533,7 @@ function startStreet() {
   for (let i = 0; i < NC; i++) if (G.hw[i] > 0 && G.S2h.sc[i] < 0) G.hw[i] = 0;
   G.rseq = [];
   gtoStreetStart();
-  log({ flop: 'Flop', turn: 'Turn', river: 'River' }[G.street] + ': ' + G.board.map(ctext).join(' ') + ' · bote ' + f1(pot()) + ' bb', 'st');
+  log({ flop: 'Flop', turn: 'Turn', river: 'River' }[G.street] + ': ' + G.board.map(ctext).join(' ') + ' · pot ' + f1(pot()) + ' bb', 'st');
   G.seats.forEach(s => { s.bubble = ''; }); render();
   G.toAct = G.ip ? 'v' : 'h';
   step();
@@ -1558,16 +1558,16 @@ function endStreet() {
 function runout() {
   const dead = Object.assign({}, G.deck); G.board.forEach(c => dead[c] = 1);
   G.board = G.runout.slice(0, 5);
-  log('All-in. Mesa: ' + G.board.map(ctext).join(' '), 'st');
+  log('All-in. Board: ' + G.board.map(ctext).join(' '), 'st');
   showdown();
 }
 function showdown() {
   const h = G.seats[G.hp], v = G.seats[G.vill]; G.reveal = G.vill; render();
   const hs = ev2(h.cards[0], h.cards[1], G.board), vs = ev2(v.cards[0], v.cards[1], G.board);
-  log(who(v) + ' enseña ' + v.cards.map(ctext).join(' ') + ' (' + describe(v.cards[0], v.cards[1], G.board) + ')');
+  log(who(v) + ' shows ' + v.cards.map(ctext).join(' ') + ' (' + describe(v.cards[0], v.cards[1], G.board) + ')');
   const P = G.base, hc = h.stack - G.hStack; let res = hs > vs ? P - hc : hs === vs ? P / 2 - hc : -hc;
-  if (hs > vs && bounty() && G.vStack <= 0.01) { res += bounty(); log('Cobras su bounty: ' + f1(bounty()) + ' bb.'); }
-  endHand(hs > vs ? 'Ganas en el showdown con ' + describe(h.cards[0], h.cards[1], G.board) + '.' : hs === vs ? 'Bote repartido.' : 'Pierdes en el showdown.', false, false, res);
+  if (hs > vs && bounty() && G.vStack <= 0.01) { res += bounty(); log('You collect his bounty: ' + f1(bounty()) + ' bb.'); }
+  endHand(hs > vs ? 'You win at showdown with ' + describe(h.cards[0], h.cards[1], G.board) + '.' : hs === vs ? 'Split pot.' : 'You lose at showdown.', false, false, res);
 }
 // ------------------------------------------------------------------ pots with three players after the flop
 // The solver is heads-up, so a three-way pot is played against how these two rivals play (their policies, scaled for
@@ -1586,7 +1586,7 @@ function mwStart(vills, ranges, aggr) {
   G.vill = null; G.ip = false;
   G.board = G.runout.slice(0, 3); G.street = 'flop';
   G.seats.forEach(s => { s.bubble = ''; });
-  log('<b>Bote a tres</b>: ' + vills.map(p => who(G.seats[p])).join(' y ') + ' contigo. Sin solución GTO (el solver es a dos): te corrijo contra cómo juegan ellos.', 'st');
+  log('<b>Three-way pot</b>: ' + vills.map(p => who(G.seats[p])).join(' y ') + ' with you. No GTO solution (the solver is heads-up): I review you against how they actually play.', 'st');
   mwStreet();
 }
 function mwStreet() {
@@ -1595,7 +1595,7 @@ function mwStreet() {
   const dead = {}; G.seats[G.hp].cards.forEach(c => dead[c] = 1); G.board.forEach(c => dead[c] = 1);
   G.S2 = strength(G.board, dead);
   for (const p of M.ps) { const w = M.w[p]; if (w) for (let i = 0; i < NC; i++) if (w[i] > 0 && G.S2.sc[i] < 0) w[i] = 0; }
-  log({ flop: 'Flop', turn: 'Turn', river: 'River' }[G.street] + ': ' + G.board.map(ctext).join(' ') + ' · bote ' + f1(mwPot()) + ' bb', 'st');
+  log({ flop: 'Flop', turn: 'Turn', river: 'River' }[G.street] + ': ' + G.board.map(ctext).join(' ') + ' · pot ' + f1(mwPot()) + ' bb', 'st');
   G.seats.forEach(s => { s.bubble = ''; }); render();
   mwStep();
 }
@@ -1626,8 +1626,8 @@ function mwVillainAct(p) {
     let kc = 1; if (act === 'bet') { const x = rnd(); kc = x < pol.mix[vi * 3] ? 0 : x < pol.mix[vi * 3] + pol.mix[vi * 3 + 1] ? 1 : 2; }
     for (let i = 0; i < NC; i++) if (w[i] > 0) w[i] *= act === 'bet' ? pol.bet[i] * MWL * (pol.mix[i * 3 + kc] || 0) : 1 - pol.bet[i] * MWL;
     if (act === 'bet') { const amt = Math.max(1, Math.round(pol.ratios[kc] * (0.88 + 0.24 * rnd()) * P * 10) / 10); mwPut(p, amt); M.bet = M.inS[p]; M.callers = 0; M.aggr = p;
-      v.bubble = (mwAllin(p) ? 'All-in ' : 'Apuesta ') + f1(M.inS[p]); log(who(v) + ' apuesta ' + f1(M.inS[p]) + ' bb' + (mwAllin(p) ? ' (all-in)' : '')); }
-    else { v.bubble = 'Check'; log(who(v) + ' pasa'); }
+      v.bubble = (mwAllin(p) ? 'All-in ' : 'Bet ') + f1(M.inS[p]); log(who(v) + ' bets ' + f1(M.inS[p]) + ' bb' + (mwAllin(p) ? ' (all-in)' : '')); }
+    else { v.bubble = 'Check'; log(who(v) + ' checks'); }
   } else {
     const nw = normW(w), pol = M.inS[p] > 0 ? polFaceR(v, st, nw, S) : polFace(v, st, facing / Math.max(0.5, P - facing), nw, S);
     const ff = M.callers > 0 ? 1.2 : 1.08;     // multiway: tighter, and tighter still when someone already called
@@ -1636,10 +1636,10 @@ function mwVillainAct(p) {
     const x = rnd(); act = x < fo[vi] ? 'fold' : x < fo[vi] + ra[vi] ? 'raise' : 'call';
     if (act === 'raise' && mwLeft(p) <= facing + 0.01) act = 'call';
     const pk = { fold: fo, call: ca, raise: ra }[act]; for (let i = 0; i < NC; i++) if (w[i] > 0) w[i] *= pk[i];
-    if (act === 'fold') { v.folded = true; v.bubble = 'Fold'; log(who(v) + ' foldea'); }
-    else if (act === 'call') { mwPut(p, M.bet); M.callers++; v.bubble = mwAllin(p) ? 'All-in' : 'Paga'; log(who(v) + ' paga' + (mwAllin(p) ? ' (all-in)' : '')); }
+    if (act === 'fold') { v.folded = true; v.bubble = 'Fold'; log(who(v) + ' folds'); }
+    else if (act === 'call') { mwPut(p, M.bet); M.callers++; v.bubble = mwAllin(p) ? 'All-in' : 'Calls'; log(who(v) + ' calls' + (mwAllin(p) ? ' (all-in)' : '')); }
     else { const to = Math.min(v.stack - (v.inv - M.inS[p]), Math.max(3 * M.bet, M.bet + 0.5 * P)); mwPut(p, to); M.bet = M.inS[p]; M.callers = 0; M.aggr = p;
-      v.bubble = (mwAllin(p) ? 'All-in ' : 'Sube a ') + f1(M.inS[p]); log(who(v) + (mwAllin(p) ? ' va all-in: ' : ' sube a ') + f1(M.inS[p]) + ' bb'); }
+      v.bubble = (mwAllin(p) ? 'All-in ' : 'Raise to ') + f1(M.inS[p]); log(who(v) + (mwAllin(p) ? ' shoves: ' : ' raises to ') + f1(M.inS[p]) + ' bb'); }
   }
   M.acted[p] = true; render();
   later(mwStep, 450);
@@ -1695,12 +1695,12 @@ function mwOptions() {
     opts.push({ label: 'Check', kind: 'check', L: 0, ev: Rf * eqAll * P });
     const R0 = { flop: [0.33, 0.75], turn: [0.6, 1.25], river: [0.33, 0.75, 1.25] }[st];
     const seen = {}; R0.forEach(r => { let L = Math.round(r * P * 10) / 10; if (L >= left * 0.85) L = left; if (seen[L] || L <= 0) return; seen[L] = 1;
-      aggressive(L, L >= left - 0.01 ? 'All-in (' + f1(L) + ' bb)' : 'Apostar ' + f1(L) + ' bb (' + Math.round(100 * L / P) + ' %)', 'bet', r); });
+      aggressive(L, L >= left - 0.01 ? 'All-in (' + f1(L) + ' bb)' : 'Bet ' + f1(L) + ' bb (' + Math.round(100 * L / P) + ' %)', 'bet', r); });
   } else {
     opts.push({ label: 'Fold', kind: 'fold', L: 0, ev: 0 });
     const call = Math.min(facing, left);
-    opts.push({ label: 'Pagar ' + f1(call) + ' bb' + (call >= left - 0.01 ? ' (all-in)' : ''), kind: 'call', L: M.inS[G.hp] + call, ev: Rf * eqAll * (P + call) - call, need: call / (P + call) });
-    if (left > call + 0.01) { const to = Math.min(left + M.inS[G.hp], Math.max(3 * M.bet, M.bet + 0.5 * P)); aggressive(to, to >= left + M.inS[G.hp] - 0.01 ? 'Subir all-in (' + f1(to) + ' bb)' : 'Subir a ' + f1(to) + ' bb', 'raise', 0); }
+    opts.push({ label: 'Call ' + f1(call) + ' bb' + (call >= left - 0.01 ? ' (all-in)' : ''), kind: 'call', L: M.inS[G.hp] + call, ev: Rf * eqAll * (P + call) - call, need: call / (P + call) });
+    if (left > call + 0.01) { const to = Math.min(left + M.inS[G.hp], Math.max(3 * M.bet, M.bet + 0.5 * P)); aggressive(to, to >= left + M.inS[G.hp] - 0.01 ? 'Raise all-in (' + f1(to) + ' bb)' : 'Raise to ' + f1(to) + ' bb', 'raise', 0); }
   }
   return { opts, P, facing, eqAll, act, n: out.length };
 }
@@ -1708,11 +1708,11 @@ function mwHeroAct() {
   G.turn = G.hp; render();
   const o = mwOptions(); G.opts = o;
   const h = G.seats[G.hp];
-  const pr = '<b>Tu turno</b> · ' + { flop: 'Flop', turn: 'Turn', river: 'River' }[ST()] + ' · bote ' + f1(o.P) + ' bb a tres' + (o.facing > 0 ? ' · te toca pagar ' + f1(o.facing) + ' bb' : '') + ' · tienes ' + describe(h.cards[0], h.cards[1], G.board);
+  const pr = '<b>Your turn</b> · ' + { flop: 'Flop', turn: 'Turn', river: 'River' }[ST()] + ' · pot ' + f1(o.P) + ' bb three-way' + (o.facing > 0 ? ' · to call ' + f1(o.facing) + ' bb' : '') + ' · you have ' + describe(h.cards[0], h.cards[1], G.board);
   setActions(o.opts.map((op, i) => ({ label: op.label, cls: op.kind === 'fold' ? 'fold' : '', fn: () => mwHeroPost(i) })), pr);
 }
 function mwHeroPost(i) {
-  setActions([], 'Juegan los rivales…');
+  setActions([], 'Villains to act…');
   const M = G.mw, o = G.opts, op = o.opts[i], P = o.P, h = G.seats[G.hp];
   const best = o.opts.reduce((a, b) => b.ev > a.ev ? b : a), xloss = Math.max(0, best.ev - op.ev);
   const v = xloss <= Math.max(0.1, 0.03 * P) ? 'ok' : xloss <= Math.max(0.4, 0.1 * P) ? 'meh' : 'bad';
@@ -1720,38 +1720,38 @@ function mwHeroPost(i) {
   const rec = { street: ST(), pkey: G.sc.key, hand: N[h.k], choice: op.label, loss: xloss, xloss, v, vt: first ? first.type : 'reg', pot: P, board: G.board.map(ctext).join(' '), basis: 'x', mw: 1 };
   stamp(rec); G.decs.push(rec); saveDec(rec);
   // the correction
-  const rows = o.opts.map((x, a) => '<tr class="' + (x === best ? 'best ' : '') + (a === i ? 'mine' : '') + '"><td>' + x.label + '</td><td class="' + (x.ev >= 0 ? 'pos-n' : 'neg-n') + '">' + f1s(x.ev) + ' bb</td><td>' + (x === best ? 'mejor' : '−' + f1(best.ev - x.ev)) + '</td></tr>').join('');
-  const why = ['Tienes <b>' + describe(h.cards[0], h.cards[1], G.board) + '</b>. Contra los dos rangos a la vez ganas el <b>' + pc(o.eqAll) + '</b> de las veces (' + o.n + ' muestras).'];
-  o.act.forEach(p => { const s = G.seats[p], mix = rangeMix(normW(M.w[p])); why.push(who(s) + ': ' + pc(mix.fuerte) + ' doble pareja o más, ' + pc(mix.alta) + ' pareja alta, ' + pc(mix.baja) + ' pareja media o baja' + (ST() !== 'river' ? ', ' + pc(mix.proy) + ' proyectos' : '') + ', ' + pc(mix.aire) + ' nada.'); });
-  const bets = o.opts.filter(x => x.foldAll != null); if (bets.length) why.push((bets[0].kind === 'raise' ? 'Si subes' : 'Si apuestas') + ', foldean todos ' + bets.map(x => 'el ' + pc(x.foldAll) + ' con ' + x.label.replace(/^(Apostar|Subir a|Subir)\s*/, '').replace(/^all-in/i, 'all-in')).join(' y ') + '. A tres los faroles funcionan mucho menos: hace falta que foldeen todos.');
-  const call = o.opts.find(x => x.kind === 'call'); if (call) why.push('Para pagar necesitas ganar el ' + pc(call.need) + ' contra los que siguen; tienes un ' + pc(o.eqAll) + ' (y a tres se realiza menos).');
-  $('coach').innerHTML = '<div class="verdict"><span class="vchip ' + VCH[v][1] + '">' + VCH[v][0] + '</span><span class="sit">' + { flop: 'Flop', turn: 'Turn', river: 'River' }[ST()] + ' · bote a tres · ' + G.board.map(ctext).join(' ') + ' · bote ' + f1(P) + ' bb</span></div>' +
-    '<p>' + (xloss > 0.05 && v !== 'ok' ? 'Contra estos dos rivales lo mejor es <b>' + best.label + '</b>; tu jugada da ' + f1(xloss) + ' bb menos.' : 'Contra estos dos rivales tu jugada es de las mejores.') + '</p>' +
-    '<table class="ev"><tr><th>Opción</th><th>EV</th><th>Diferencia</th></tr>' + rows + '</table><ul class="why">' + why.map(x => '<li>' + x + '</li>').join('') + '</ul>' +
-    '<p class="small">Botes a tres: el solver GTO del simulador es a dos, así que la nota es la de la explotación (EV contra cómo juegan estos rivales, con muestras de sus rangos y de las cartas que faltan). Es una aproximación: si te suben, cuento que foldeas.</p>';
+  const rows = o.opts.map((x, a) => '<tr class="' + (x === best ? 'best ' : '') + (a === i ? 'mine' : '') + '"><td>' + x.label + '</td><td class="' + (x.ev >= 0 ? 'pos-n' : 'neg-n') + '">' + f1s(x.ev) + ' bb</td><td>' + (x === best ? 'best' : '−' + f1(best.ev - x.ev)) + '</td></tr>').join('');
+  const why = ['You have <b>' + describe(h.cards[0], h.cards[1], G.board) + '</b>. Against both ranges at once you win <b>' + pc(o.eqAll) + '</b> of the time (' + o.n + ' samples).'];
+  o.act.forEach(p => { const s = G.seats[p], mix = rangeMix(normW(M.w[p])); why.push(who(s) + ': ' + pc(mix.fuerte) + ' two pair or better, ' + pc(mix.alta) + ' top pair, ' + pc(mix.baja) + ' middle or low pair' + (ST() !== 'river' ? ', ' + pc(mix.proy) + ' draws' : '') + ', ' + pc(mix.aire) + ' nothing.'); });
+  const bets = o.opts.filter(x => x.foldAll != null); if (bets.length) why.push((bets[0].kind === 'raise' ? 'If you raise' : 'If you bet') + ', everyone folds ' + bets.map(x => 'the ' + pc(x.foldAll) + ' with ' + x.label.replace(/^(Apostar|Subir a|Subir)\s*/, '').replace(/^all-in/i, 'all-in')).join(' y ') + '. Three-way, bluffs work much less: everyone has to fold.');
+  const call = o.opts.find(x => x.kind === 'call'); if (call) why.push('To call you need to win ' + pc(call.need) + ' against the players behind; you have ' + pc(o.eqAll) + ' (and three-way it realises less).');
+  $('coach').innerHTML = '<div class="verdict"><span class="vchip ' + VCH[v][1] + '">' + VCH[v][0] + '</span><span class="sit">' + { flop: 'Flop', turn: 'Turn', river: 'River' }[ST()] + ' · three-way pot · ' + G.board.map(ctext).join(' ') + ' · pot ' + f1(P) + ' bb</span></div>' +
+    '<p>' + (xloss > 0.05 && v !== 'ok' ? 'Against these two villains the best play is <b>' + best.label + '</b>; your play gives ' + f1(xloss) + ' bb less.' : 'Against these two villains your play is among the best.') + '</p>' +
+    '<table class="ev"><tr><th>Option</th><th>EV</th><th>Difference</th></tr>' + rows + '</table><ul class="why">' + why.map(x => '<li>' + x + '</li>').join('') + '</ul>' +
+    '<p class="small">Three-way pots: the simulator\'s GTO solver is heads-up, so the grade is the exploit one (EV against how these villains play, sampling their ranges and the remaining cards). It is an approximation: if they raise you, I count it as a fold.</p>';
   $('rangebox').hidden = true;
-  if (op.kind === 'fold') { h.folded = true; h.bubble = 'Fold'; log('Tú foldeas'); render(); return endHand('Has foldeado.', false, false, -h.inv); }
-  if (op.kind === 'check') { h.bubble = 'Check'; log('Tú pasas'); }
-  else if (op.kind === 'call') { mwPut(G.hp, M.bet); h.bubble = mwAllin(G.hp) ? 'All-in' : 'Paga'; log('Tú pagas' + (mwAllin(G.hp) ? ' (all-in)' : '')); M.callers++; }
-  else { mwPut(G.hp, op.L); M.bet = Math.max(M.bet, M.inS[G.hp]); M.callers = 0; M.aggr = G.hp; h.bubble = (mwAllin(G.hp) ? 'All-in ' : (op.kind === 'raise' ? 'Sube a ' : 'Apuesta ')) + f1(M.inS[G.hp]); log('Tú ' + (op.kind === 'raise' ? 'subes a ' : 'apuestas ') + f1(M.inS[G.hp]) + ' bb' + (mwAllin(G.hp) ? ' (all-in)' : '')); }
+  if (op.kind === 'fold') { h.folded = true; h.bubble = 'Fold'; log('You fold'); render(); return endHand('You folded.', false, false, -h.inv); }
+  if (op.kind === 'check') { h.bubble = 'Check'; log('You check'); }
+  else if (op.kind === 'call') { mwPut(G.hp, M.bet); h.bubble = mwAllin(G.hp) ? 'All-in' : 'Calls'; log('You call' + (mwAllin(G.hp) ? ' (all-in)' : '')); M.callers++; }
+  else { mwPut(G.hp, op.L); M.bet = Math.max(M.bet, M.inS[G.hp]); M.callers = 0; M.aggr = G.hp; h.bubble = (mwAllin(G.hp) ? 'All-in ' : (op.kind === 'raise' ? 'Raise to ' : 'Bet ')) + f1(M.inS[G.hp]); log('You ' + (op.kind === 'raise' ? 'you raise to ' : 'bets ') + f1(M.inS[G.hp]) + ' bb' + (mwAllin(G.hp) ? ' (all-in)' : '')); }
   M.acted[G.hp] = true; render();
   later(mwStep, 400);
 }
 function mwEndStreet() {
   const M = G.mw, A = M.order.filter(p => !G.seats[p].folded);
   if (G.street === 'river') return mwShowdown();
-  if (A.filter(p => !mwAllin(p)).length <= 1) { G.board = G.runout.slice(0, 5); log('All-in. Mesa: ' + G.board.map(ctext).join(' '), 'st'); return mwShowdown(); }
+  if (A.filter(p => !mwAllin(p)).length <= 1) { G.board = G.runout.slice(0, 5); log('All-in. Board: ' + G.board.map(ctext).join(' '), 'st'); return mwShowdown(); }
   G.board = G.runout.slice(0, G.board.length + 1); G.street = G.street === 'flop' ? 'turn' : 'river';
   later(mwStreet, 350);
 }
 function mwWin(p) {
   const res = p === G.hp ? mwPot() - G.seats[G.hp].inv : -G.seats[G.hp].inv;
-  return endHand(p === G.hp ? 'Foldean los dos: te llevas el bote (' + f1(mwPot()) + ' bb).' : 'Gana ' + who(G.seats[p]) + '.', p === G.hp, false, res);
+  return endHand(p === G.hp ? 'Both fold: you win the pot (' + f1(mwPot()) + ' bb).' : 'Wins ' + who(G.seats[p]) + '.', p === G.hp, false, res);
 }
 // showdown with side pots: every level of contribution is a pot that only the players who reached it can win
 function mwShowdown() {
   const M = G.mw, live = M.ps.filter(p => !G.seats[p].folded); M.reveal = true; render();
-  const sc = {}; live.forEach(p => { const s = G.seats[p]; sc[p] = ev2(s.cards[0], s.cards[1], G.board); if (!s.hero) log(who(s) + ' enseña ' + s.cards.map(ctext).join(' ') + ' (' + describe(s.cards[0], s.cards[1], G.board) + ')'); });
+  const sc = {}; live.forEach(p => { const s = G.seats[p]; sc[p] = ev2(s.cards[0], s.cards[1], G.board); if (!s.hero) log(who(s) + ' shows ' + s.cards.map(ctext).join(' ') + ' (' + describe(s.cards[0], s.cards[1], G.board) + ')'); });
   const levels = [...new Set(live.map(p => G.seats[p].inv))].sort((a, b) => a - b);
   let prev = 0, won = 0, extra = ANTE + (G.dead || 0);
   for (const lv of levels) {
@@ -1762,9 +1762,9 @@ function mwShowdown() {
   }
   let res = won - G.seats[G.hp].inv;
   const hb = sc[G.hp], beat = live.filter(p => p !== G.hp && hb > sc[p] && mwAllin(p) && G.seats[p].inv <= G.seats[G.hp].inv + 1e-9);
-  if (bounty() && beat.length) { res += bounty() * beat.length; log('Cobras ' + (beat.length > 1 ? beat.length + ' bounties' : 'su bounty') + ': ' + f1(bounty() * beat.length) + ' bb.'); }
+  if (bounty() && beat.length) { res += bounty() * beat.length; log('You collect ' + (beat.length > 1 ? beat.length + ' bounties' : 'his bounty') + ': ' + f1(bounty() * beat.length) + ' bb.'); }
   const h = G.seats[G.hp];
-  endHand(won > h.inv + 1e-6 ? 'Ganas en el showdown con ' + describe(h.cards[0], h.cards[1], G.board) + '.' : won > 1e-6 ? 'Recuperas parte del bote.' : 'Pierdes en el showdown.', false, false, res);
+  endHand(won > h.inv + 1e-6 ? 'You win at showdown with ' + describe(h.cards[0], h.cards[1], G.board) + '.' : won > 1e-6 ? 'You get part of the pot back.' : 'You lose at showdown.', false, false, res);
 }
 // calibration counters: what the simulated rivals actually do, by type, street and situation (compared with the measured
 // frequencies of your tables in the tests: scratchpad/tests/caltest.js)
@@ -1786,8 +1786,8 @@ function villainAct() {
     const bsz = pol.ratios[kc] * (0.88 + 0.24 * rnd());
     if (G.vT) theoryNarrow(G.vT, G.S2h, 1, 0, pot(), act, 0, G.aggr === G.vill ? 1 : 0, G.ip ? 0 : 1);
     G.rseq.push({ pl: G.ip ? 0 : 1, act, r: 0 });
-    if (act === 'bet') { amt = Math.min(G.vStack, Math.max(1, Math.round(bsz * pot() * 10) / 10)); G.rseq[G.rseq.length - 1].r = amt / potB; G.rseq[G.rseq.length - 1].allin = amt >= Math.min(G.vStack, G.hStack) - 0.01; G.vIn += amt; G.aggrStreet = G.vill; v.bubble = 'Apuesta ' + f1(amt); log(who(v) + ' apuesta ' + f1(amt) + ' bb'); G.vBetInfo = { f: pol.f, l: pol.l, size: pol.size }; }
-    else { v.bubble = 'Check'; log(who(v) + ' pasa'); }
+    if (act === 'bet') { amt = Math.min(G.vStack, Math.max(1, Math.round(bsz * pot() * 10) / 10)); G.rseq[G.rseq.length - 1].r = amt / potB; G.rseq[G.rseq.length - 1].allin = amt >= Math.min(G.vStack, G.hStack) - 0.01; G.vIn += amt; G.aggrStreet = G.vill; v.bubble = 'Bet ' + f1(amt); log(who(v) + ' bets ' + f1(amt) + ' bb'); G.vBetInfo = { f: pol.f, l: pol.l, size: pol.size }; }
+    else { v.bubble = 'Check'; log(who(v) + ' checks'); }
   } else {
     const nw = normW(w);
     const pol = G.vIn > 0 ? polFaceR(v, st, nw, S) : polFace(v, st, facing / (pot() - facing), nw, S);
@@ -1798,9 +1798,9 @@ function villainAct() {
     if (G.vT) theoryNarrow(G.vT, G.S2h, 1, facing, pot(), act, G.vIn, 0, 0);
     G.rseq.push({ pl: G.ip ? 0 : 1, act });
     for (let i = 0; i < NC; i++) if (w[i] > 0) w[i] *= pol[act][i];
-    if (act === 'fold') { v.folded = true; v.bubble = 'Fold'; log(who(v) + ' foldea'); render(); return endHand('El rival foldea: te llevas ' + f1(pot() - (G.hIn - G.vIn)) + ' bb.', true, false, (G.base + G.vIn) - (G.seats[G.hp].stack - G.hStack)); }
-    if (act === 'call') { amt = Math.min(G.hIn, G.vStack) - G.vIn; G.vIn += amt; if (G.vIn < G.hIn) G.hIn = G.vIn; v.bubble = G.vIn >= G.vStack - 0.01 ? 'All-in' : 'Paga'; log(who(v) + ' paga ' + f1(amt) + ' bb' + (G.vIn >= G.vStack - 0.01 ? ' (all-in)' : '')); }
-    if (act === 'raise') { const to = Math.min(G.vStack, G.vIn > 0 ? G.vStack : Math.max(3 * G.hIn, G.hIn + pot() * 0.5)); amt = to - G.vIn; G.vIn = to; G.aggrStreet = G.vill; v.bubble = (to >= G.vStack - 0.01 ? 'All-in ' : 'Sube a ') + f1(to); log(who(v) + (to >= G.vStack - 0.01 ? ' va all-in: ' : ' sube a ') + f1(to) + ' bb'); }
+    if (act === 'fold') { v.folded = true; v.bubble = 'Fold'; log(who(v) + ' folds'); render(); return endHand('The villain folds: you win ' + f1(pot() - (G.hIn - G.vIn)) + ' bb.', true, false, (G.base + G.vIn) - (G.seats[G.hp].stack - G.hStack)); }
+    if (act === 'call') { amt = Math.min(G.hIn, G.vStack) - G.vIn; G.vIn += amt; if (G.vIn < G.hIn) G.hIn = G.vIn; v.bubble = G.vIn >= G.vStack - 0.01 ? 'All-in' : 'Calls'; log(who(v) + ' calls ' + f1(amt) + ' bb' + (G.vIn >= G.vStack - 0.01 ? ' (all-in)' : '')); }
+    if (act === 'raise') { const to = Math.min(G.vStack, G.vIn > 0 ? G.vStack : Math.max(3 * G.hIn, G.hIn + pot() * 0.5)); amt = to - G.vIn; G.vIn = to; G.aggrStreet = G.vill; v.bubble = (to >= G.vStack - 0.01 ? 'All-in ' : 'Raise to ') + f1(to); log(who(v) + (to >= G.vStack - 0.01 ? ' shoves: ' : ' raises to ') + f1(to) + ' bb'); }
   }
   G.nAct++; G.toAct = 'h'; render();
   if (act === 'call' && Math.abs(G.hIn - G.vIn) < 1e-6) return later(endStreet, 400);
@@ -1862,18 +1862,18 @@ function heroOptions() {
     sizes.forEach(r => {
       let B = Math.max(1, Math.round(r * P * 10) / 10); if (B >= effMax * 0.85) B = effMax; if (seen[B]) return; seen[B] = 1;
       const x = evAgainst(B, () => polFace(v, st, B / P, w, S));
-      opts.push({ kind: 'bet', label: B >= effMax - 0.01 ? 'All-in ' + f1(B) + ' bb' : 'Apostar ' + f1(B) + ' bb (' + Math.round(100 * B / P) + ' %)', ev: x.ev, L: B, x, r: B / P });
+      opts.push({ kind: 'bet', label: B >= effMax - 0.01 ? 'All-in ' + f1(B) + ' bb' : 'Bet ' + f1(B) + ' bb (' + Math.round(100 * B / P) + ' %)', ev: x.ev, L: B, x, r: B / P });
     });
     if (!seen[effMax] && effMax <= 2.2 * P) { const x = evAgainst(effMax, () => polFace(v, st, effMax / P, w, S)); opts.push({ kind: 'bet', label: 'All-in ' + f1(effMax) + ' bb', ev: x.ev, L: effMax, x, r: effMax / P }); }
   } else {
     opts.push({ kind: 'fold', label: 'Fold', ev: 0 });
     const callTo = Math.min(G.vIn, G.hIn + hMax); const allinCall = callTo >= effMax - 0.01 || G.vIn >= vMax - 0.01;
     const evCall = sumW(i => w[i] * (E[i] * ((base + 2 * callTo) * realize(st, allinCall) + (allinCall ? BNT : 0)) - (callTo - G.hIn)));
-    opts.push({ kind: 'call', label: 'Pagar ' + f1(callTo - G.hIn) + ' bb', ev: evCall, L: callTo, eq: eqAll, need: (callTo - G.hIn) / (P + (callTo - G.hIn) + (allinCall ? BNT : 0)) });
+    opts.push({ kind: 'call', label: 'Call ' + f1(callTo - G.hIn) + ' bb', ev: evCall, L: callTo, eq: eqAll, need: (callTo - G.hIn) / (P + (callTo - G.hIn) + (allinCall ? BNT : 0)) });
     if (!allinCall && G.nRaises < 2) {
       let L = Math.min(effMax, Math.max(3 * G.vIn, G.vIn + P * 0.8)); if (L >= effMax * 0.8) L = effMax;
       const x = evAgainst(L, () => polFaceR(v, st, w, S));
-      opts.push({ kind: 'raise', label: L >= effMax - 0.01 ? 'All-in ' + f1(L) + ' bb' : 'Subir a ' + f1(L) + ' bb', ev: x.ev, L, x });
+      opts.push({ kind: 'raise', label: L >= effMax - 0.01 ? 'All-in ' + f1(L) + ' bb' : 'Raise to ' + f1(L) + ' bb', ev: x.ev, L, x });
     }
   }
   return { opts, eqAll, P, facing };
@@ -1883,11 +1883,11 @@ function heroAct() {
   const o = heroOptions(); G.opts = o;
   G.gto = null;
   const facing = o.facing;
-  const pr = '<b>Tu turno</b> · ' + { flop: 'Flop', turn: 'Turn', river: 'River' }[ST()] + ' · bote ' + f1(o.P) + ' bb' + (facing > 0 ? ' · te apuestan ' + f1(facing) + ' bb' : '') + ' · tienes ' + describe(G.seats[G.hp].cards[0], G.seats[G.hp].cards[1], G.board) + (drawText(G.seats[G.hp].cards[0], G.seats[G.hp].cards[1], G.board) ? ' + ' + drawText(G.seats[G.hp].cards[0], G.seats[G.hp].cards[1], G.board) : '');
+  const pr = '<b>Your turn</b> · ' + { flop: 'Flop', turn: 'Turn', river: 'River' }[ST()] + ' · pot ' + f1(o.P) + ' bb' + (facing > 0 ? ' · bet into you ' + f1(facing) + ' bb' : '') + ' · you have ' + describe(G.seats[G.hp].cards[0], G.seats[G.hp].cards[1], G.board) + (drawText(G.seats[G.hp].cards[0], G.seats[G.hp].cards[1], G.board) ? ' + ' + drawText(G.seats[G.hp].cards[0], G.seats[G.hp].cards[1], G.board) : '');
   setActions(o.opts.map((op, i) => ({ label: op.label, cls: op.kind === 'fold' ? 'fold' : '', fn: () => heroPostAct(i) })), pr);
 }
 function heroPostAct(i) {
-  setActions([], 'Juega el rival…');
+  setActions([], 'Villain to act…');
   const o = G.opts, op = o.opts[i]; const best = o.opts.reduce((a, b) => b.ev > a.ev ? b : a);
   const xloss = Math.max(0, best.ev - op.ev); const P = o.P;
   op.allin = op.L >= Math.min(G.hStack, G.vStack) - 0.01;
@@ -1902,16 +1902,16 @@ function heroPostAct(i) {
     const head = $('gtohead'); if (head && head.dataset.di === String(di)) head.innerHTML = gtoHead(rec, q, op, st0, board0, P, best);
     const line = $('dec-' + di); if (line) line.outerHTML = decLine(rec, di);
   };
-  (gp || Promise.resolve(null)).then(res => { if (!res || !res.ok) console.warn('GTO: sin solución', res); return res && res.ok ? solverCall({ cmd: 'query', sid: res.id, seq, pl: hpl, h: hi }) : null; })
-    .then(r => { const q = r && r.res && r.res.acts ? r.res : null; if (!q) console.warn('GTO: consulta fallida', JSON.stringify(r && r.res), JSON.stringify(seq), hpl); finish(q); }).catch(e => { console.warn('GTO: error', e); finish(null); });
+  (gp || Promise.resolve(null)).then(res => { if (!res || !res.ok) console.warn('GTO: no solution', res); return res && res.ok ? solverCall({ cmd: 'query', sid: res.id, seq, pl: hpl, h: hi }) : null; })
+    .then(r => { const q = r && r.res && r.res.acts ? r.res : null; if (!q) console.warn('GTO: query failed', JSON.stringify(r && r.res), JSON.stringify(seq), hpl); finish(q); }).catch(e => { console.warn('GTO: error', e); finish(null); });
   setTimeout(() => finish(null), 120000);
   const h = G.seats[G.hp];
   heroNarrow(op, o);
-  if (op.kind === 'fold') { h.folded = true; h.bubble = 'Fold'; log('Tú foldeas'); render(); return endHand('Has foldeado.', false, false, -(h.stack - G.hStack + G.hIn)); }
-  if (op.kind === 'check') { h.bubble = 'Check'; log('Tú pasas'); }
-  if (op.kind === 'call') { const add = op.L - G.hIn; G.hIn = op.L; if (G.vIn > G.hIn) G.vIn = G.hIn; h.bubble = 'Paga'; log('Tú pagas ' + f1(add) + ' bb'); }
-  if (op.kind === 'bet' || op.kind === 'raise') { G.hIn = op.L; G.aggrStreet = G.hp; G.nRaises = (G.nRaises || 0) + (op.kind === 'raise' ? 1 : 0); h.bubble = (op.L >= G.hStack - 0.01 ? 'All-in ' : op.kind === 'bet' ? 'Apuesta ' : 'Sube a ') + f1(op.L); log('Tú ' + (op.kind === 'bet' ? 'apuestas ' : 'subes a ') + f1(op.L) + ' bb'); }
-  G.nAct++; G.toAct = 'v'; setActions([], 'Juega el rival…'); render();
+  if (op.kind === 'fold') { h.folded = true; h.bubble = 'Fold'; log('You fold'); render(); return endHand('You folded.', false, false, -(h.stack - G.hStack + G.hIn)); }
+  if (op.kind === 'check') { h.bubble = 'Check'; log('You check'); }
+  if (op.kind === 'call') { const add = op.L - G.hIn; G.hIn = op.L; if (G.vIn > G.hIn) G.vIn = G.hIn; h.bubble = 'Calls'; log('You call ' + f1(add) + ' bb'); }
+  if (op.kind === 'bet' || op.kind === 'raise') { G.hIn = op.L; G.aggrStreet = G.hp; G.nRaises = (G.nRaises || 0) + (op.kind === 'raise' ? 1 : 0); h.bubble = (op.L >= G.hStack - 0.01 ? 'All-in ' : op.kind === 'bet' ? 'Bet ' : 'Raise to ') + f1(op.L); log('You ' + (op.kind === 'bet' ? 'bets ' : 'you raise to ') + f1(op.L) + ' bb'); }
+  G.nAct++; G.toAct = 'v'; setActions([], 'Villain to act…'); render();
   if (op.kind === 'call') return later(endStreet, 400);
   if (op.kind === 'check' && G.ip) return later(endStreet, 400);
   later(step, 450);
@@ -1936,22 +1936,22 @@ function heroNarrow(op, o) {
 }
 
 // ------------------------------------------------------------------ coach
-function coachIdle() { $('coach').innerHTML = '<h2>Corrección</h2><p class="small">Decide en la mesa. Al momento te digo si era lo mejor, cuánto cuesta cada opción y por qué.</p>'; $('rangebox').hidden = true; }
-const VCH = { ok: ['Correcto', 'v-ok'], meh: ['Imprecisión', 'v-meh'], bad: ['Error', 'v-bad'] };
+function coachIdle() { $('coach').innerHTML = '<h2>Review</h2><p class="small">Decide at the table. I tell you right away whether it was best, what each option costs and why.</p>'; $('rangebox').hidden = true; }
+const VCH = { ok: ['Correct', 'v-ok'], meh: ['Inaccuracy', 'v-meh'], bad: ['Mistake', 'v-bad'] };
 function coachPre(sp, k, i, g) {
   const L = sp.L[k] || sp.ac.map(() => 0), F = sp.F[k];
   const bestI = L.indexOf(Math.min(...L));
-  const rows = sp.ac.map((code, a) => '<tr class="' + (a === bestI ? 'best ' : '') + (a === i ? 'mine' : '') + '"><td>' + acLabel(code, sp) + '</td><td>' + pc(F[a]) + '</td><td class="' + (L[a] < 0.05 ? 'pos-n' : 'neg-n') + '">' + (L[a] < 0.05 ? 'mejor' : '−' + f1(L[a]) + ' bb') + '</td></tr>').join('');
+  const rows = sp.ac.map((code, a) => '<tr class="' + (a === bestI ? 'best ' : '') + (a === i ? 'mine' : '') + '"><td>' + acLabel(code, sp) + '</td><td>' + pc(F[a]) + '</td><td class="' + (L[a] < 0.05 ? 'pos-n' : 'neg-n') + '">' + (L[a] < 0.05 ? 'best' : '−' + f1(L[a]) + ' bb') + '</td></tr>').join('');
   const why = [];
   const mixed = F.filter(x => x >= 0.1).length > 1;
-  why.push('Con <b>' + N[k] + '</b> la tabla ' + (mixed ? 'mezcla: ' + sp.ac.map((c, a) => F[a] >= 0.1 ? acLabel(c, sp).replace(/ \d.*$/, '') + ' ' + pc(F[a]) : '').filter(Boolean).join(', ') : 'hace siempre <b>' + acLabel(sp.ac[bestI], sp) + '</b>') + '.');
-  if (SET.strat === 'pure' && mixed) { const ti = F.indexOf(Math.max(...F)); why.push('En estrategia pura juegas siempre la opción más frecuente: <b>' + acLabel(sp.ac[ti], sp) + '</b>. Pierdes poco frente a la mezcla y es mucho más fácil de aplicar en la mesa.'); }
+  why.push('With <b>' + N[k] + '</b> the chart ' + (mixed ? 'mix: ' + sp.ac.map((c, a) => F[a] >= 0.1 ? acLabel(c, sp).replace(/ \d.*$/, '') + ' ' + pc(F[a]) : '').filter(Boolean).join(', ') : 'always plays <b>' + acLabel(sp.ac[bestI], sp) + '</b>') + '.');
+  if (SET.strat === 'pure' && mixed) { const ti = F.indexOf(Math.max(...F)); why.push('In pure strategy you always play the most frequent option: <b>' + acLabel(sp.ac[ti], sp) + '</b>. You lose little against the mix and it is much easier to apply at the table.'); }
   const vsx = (G.key.split('|')[2] || '').split(',').filter(x => x !== '').map(Number);
-  if (vsx.length) { const vv = G.seats[vsx[0]].st; why.push('Este rival (' + TNAME(G.seats[vsx[0]].type) + '): VPIP ' + Math.round(vv.vpip) + ' · PFR ' + Math.round(vv.pfr) + ' · limp ' + Math.round(vv.limp) + ' · 3-bet ' + Math.round(vv.three) + ' · foldea al 3-bet ' + Math.round(vv.f3) + ' %.'); }
+  if (vsx.length) { const vv = G.seats[vsx[0]].st; why.push('This villain (' + TNAME(G.seats[vsx[0]].type) + '): VPIP ' + Math.round(vv.vpip) + ' · PFR ' + Math.round(vv.pfr) + ' · limp ' + Math.round(vv.limp) + ' · 3-bet ' + Math.round(vv.three) + ' · folds to 3-bet ' + Math.round(vv.f3) + ' %.'); }
   preTips(sp, k).forEach(x => why.push(x));
   $('coach').innerHTML = '<div class="verdict"><span class="vchip ' + VCH[g.v][1] + '">' + VCH[g.v][0] + '</span><span class="sit">Preflop · ' + spotTitle(G.key) + ' · ' + G.S + ' bb</span></div>' +
-    (g.loss > 0.05 ? '<p>Tu jugada pierde <b>' + f1(g.loss) + ' bb</b> frente a lo mejor.</p>' : '') +
-    '<table class="ev"><tr><th>Opción</th><th>Tabla</th><th>EV frente a la mejor</th></tr>' + rows + '</table><ul class="why">' + why.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+    (g.loss > 0.05 ? '<p>Your play loses <b>' + f1(g.loss) + ' bb</b> vs the best option.</p>' : '') +
+    '<table class="ev"><tr><th>Option</th><th>Chart</th><th>EV vs the best</th></tr>' + rows + '</table><ul class="why">' + why.map(x => '<li>' + x + '</li>').join('') + '</ul>';
   showLibRange(sp);
 }
 function nearest(arr, x) { return arr.reduce((a, b) => Math.abs(b - x) < Math.abs(a - x) ? b : a); }
@@ -1963,41 +1963,41 @@ function preTips(sp, k) {
     if (hp >= 2 && hp <= 4) {
       const t = hp === 4 ? bb.type : bb.type; const S0 = nearest([20, 30, 50], G.S); const r = M.rlab[S0 + '|' + hp + '|' + t];
       if (r) { const best = r.rows.reduce((a, b) => b.ev > a.ev ? b : a); const gain = 100 * (best.ev - r.gto_ev);
-        tips.push('Contra esta BB (<b>' + TNAME(t) + '</b>), en el laboratorio de robos lo mejor fue abrir ' + (best.size ? 'a ' + f1(best.size) + ' bb ' : '') + 'jugando el ' + pc(best.play) + ' de tus manos (la tabla, ' + pc(r.gto_play) + '): ' + f1s(gain) + ' bb/100' + (Math.abs(gain) < 0.5 ? ', casi lo mismo' : '') + '.'); }
+        tips.push('Against this BB (<b>' + TNAME(t) + '</b>), in the steal lab the best play was to open ' + (best.size ? 'a ' + f1(best.size) + ' bb ' : '') + 'playing ' + pc(best.play) + ' of your hands (the chart, ' + pc(r.gto_play) + '): ' + f1s(gain) + ' bb/100' + (Math.abs(gain) < 0.5 ? ', almost the same' : '') + '.'); }
     }
     const fishBlind = [4, 5].filter(p => p !== hp && G.seats[p].type === 'fish');
-    if (fishBlind.length) tips.push('Hay un recreativo en las ciegas: defiende mucho (' + pc(rate('fish', 'st_c', 'st_n')) + ' de calls contra robos) y casi no resube. Abre algo más de manos con valor y menos faroles puros.');
-    if (G.seats[5].type === 'nit' && hp !== 5) tips.push('La BB es nit: foldea a los robos más que nadie. Roba más ancho.');
+    if (fishBlind.length) tips.push('There\'s a recreational player in the blinds: he defends a lot (' + pc(rate('fish', 'st_c', 'st_n')) + ' of steals) and hardly 3-bets. Open a few more value hands and fewer pure bluffs.');
+    if (G.seats[5].type === 'nit' && hp !== 5) tips.push('The BB is a nit: he folds to steals more than anyone. Steal wider.');
   }
   if (hist === 'R' && vt) {
     const o = vs[0], S0 = nearest([20, 30, 50, 100], G.S);
-    if (vt === 'fish' && M.fish.open[S0 + '|' + o] && M.fish.open[S0 + '|' + o].resp[hp]) { const r = M.fish.open[S0 + '|' + o].resp[hp]; tips.push('Cuando un recreativo sube, lleva sobre todo manos buenas (abre solo el ' + pc(M.fish.open[S0 + '|' + o].raise_share) + ' desde ' + POS[o] + '). En el laboratorio, contra su open lo mejor fue jugar el ' + pc(1 - (r.exp.fold || 0)) + ' (la tabla, ' + pc(1 - (r.gto.fold || 0)) + '): ' + f1s(r.gain) + ' bb/100.'); }
-    else if (vt === 'nit') tips.push('Un nit abre muy pocas manos: paga y resube menos que la tabla; resube solo valor.');
-    else if (vt === 'maniac') tips.push('Un maníaco abre muchísimo (PFR ' + Math.round(G.seats[o].prof.pfr) + ' %): defiende más ancho y haz 3-bet de valor con más manos (y pagará).');
-    else if (vt === 'lag') tips.push('Un LAG abre más que la tabla: puedes defender algo más y hacer 3-bet algo más ancho por valor.');
-    else tips.push('Un regular abre parecido a la tabla: juega la tabla.');
+    if (vt === 'fish' && M.fish.open[S0 + '|' + o] && M.fish.open[S0 + '|' + o].resp[hp]) { const r = M.fish.open[S0 + '|' + o].resp[hp]; tips.push('When a recreational player raises, it\'s mostly good hands (he only opens ' + pc(M.fish.open[S0 + '|' + o].raise_share) + ' from ' + POS[o] + '). In the lab, against his open the best play was to play ' + pc(1 - (r.exp.fold || 0)) + ' (the chart, ' + pc(1 - (r.gto.fold || 0)) + '): ' + f1s(r.gain) + ' bb/100.'); }
+    else if (vt === 'nit') tips.push('A nit opens very few hands: call and 3-bet less than the chart; 3-bet only value.');
+    else if (vt === 'maniac') tips.push('A maniac opens a huge amount (PFR ' + Math.round(G.seats[o].prof.pfr) + '%): defend wider and 3-bet for value with more hands (he will call).');
+    else if (vt === 'lag') tips.push('A LAG opens more than the chart: you can defend a bit more and 3-bet a bit wider for value.');
+    else tips.push('A regular opens close to the chart: play the chart.');
   }
   if ((hist === 'ROL' || hist === 'L') && vt) {
     const l = vs[0], S0 = nearest([20, 30, 50, 100], G.S);
     const key = Object.keys(M.fish.iso).find(x => x === S0 + '|' + l + '|' + hp) || null;
-    if (vt === 'fish' && key) { const rows = M.fish.iso[key], best = rows.reduce((a, b) => b.ev > a.ev ? b : a); tips.push('Contra el limp de un recreativo, en el laboratorio lo mejor fue aislar a <b>' + f1(best.size) + ' bb</b> subiendo el ' + pc(1 - (best.freq.fold || 0) - (best.freq.call || 0)) + ' de tus manos.'); }
-    else if (vt === 'fish') tips.push('Contra un recreativo que hace limp: aísla grande (4–5 bb) con un rango de valor amplio; paga mucho y foldea poco.');
-    else tips.push('Un ' + TNAME(vt) + ' casi nunca hace limp: su limp puede llevar manos fuertes. No aísles con basura.');
+    if (vt === 'fish' && key) { const rows = M.fish.iso[key], best = rows.reduce((a, b) => b.ev > a.ev ? b : a); tips.push('Against a recreational player\'s limp, in the lab the best play was to isolate to <b>' + f1(best.size) + ' bb</b> raising ' + pc(1 - (best.freq.fold || 0) - (best.freq.call || 0)) + ' of your hands.'); }
+    else if (vt === 'fish') tips.push('Against a recreational player who limps: isolate big (4–5 bb) with a wide value range; he calls a lot and folds little.');
+    else tips.push('A ' + TNAME(vt) + ' almost never limps: his limp can hold strong hands. Don\'t isolate with trash.');
   }
   if (['S', 'RJ', 'R3J', 'ROLJ', 'LJ', 'LRJ', 'OVC', 'R34J'].includes(hist)) {
-    tips.push('En las mesas reales la gente va all-in con menos manos que la tabla (laboratorio de all-in). ' + (vt === 'fish' || vt === 'maniac' ? 'Pero un ' + TNAME(vt) + ' va all-in con más manos: paga algo más ancho.' : 'Contra un ' + (vt ? TNAME(vt) : 'rival normal') + ', paga justo lo de la tabla o algo menos con las manos del límite.'));
+    tips.push('At real tables people shove with fewer hands than the chart (all-in lab). ' + (vt === 'fish' || vt === 'maniac' ? 'But a ' + TNAME(vt) + ' shoves with more hands: call a little wider.' : 'Against a ' + (vt ? TNAME(vt) : 'normal villain') + ', call exactly the chart or slightly less with the borderline hands.'));
   }
   if ((hist === 'R3' || hist === 'R34') && vt) {
-    const th = G.seats[vs[0]].prof.three; tips.push('Este ' + TNAME(vt) + ' hace 3-bet el ' + (th != null ? Math.round(th) + ' %' : '?') + ' de las veces. ' + (vt === 'nit' || vt === 'reg' ? 'Su 3-bet es fuerte: foldea las manos del límite.' : 'Resube mucho: defiende más ancho de lo normal.'));
+    const th = G.seats[vs[0]].prof.three; tips.push('This ' + TNAME(vt) + ' 3-bets ' + (th != null ? Math.round(th) + '%' : '?') + ' of the time. ' + (vt === 'nit' || vt === 'reg' ? 'His 3-bet is strong: fold the borderline hands.' : '3-bets a lot: defend wider than usual.'));
   }
   return tips;
 }
 function showLibRange(sp) {
   if (!SET.range) { $('rangebox').hidden = true; return; }
-  $('rangebox').hidden = false; $('rangetitle').textContent = 'La tabla para esta situación';
+  $('rangebox').hidden = false; $('rangetitle').textContent = 'The chart for this spot';
   const k0 = G.seats[G.hp].k;
   $('rng').innerHTML = N.map((h, k) => { const F = sp.F[k], W = sp.W[k]; const play = W * (1 - (sp.ac[0] === 'F' ? F[0] : 0)); const a = Math.max(0.06, play); return '<div style="background:color-mix(in srgb, var(--accent) ' + Math.round(100 * play) + '%, var(--bg))' + (k === k0 ? ';outline:2px solid var(--chip)' : '') + ';color:' + (play > 0.55 ? 'var(--accent-ink)' : 'var(--ink2)') + '">' + h.replace(/[so]$/, '') + '</div>'; }).join('');
-  $('rangecap').textContent = 'Más oscuro: se juega más (todo lo que no es fold). Tu mano va marcada.';
+  $('rangecap').textContent = 'Darker: played more often (anything but fold). Your hand is marked.';
 }
 function showVillRange(w, title) {
   if (!SET.range) { $('rangebox').hidden = true; return; }
@@ -2006,7 +2006,7 @@ function showVillRange(w, title) {
   let mx = 0; for (let k = 0; k < 169; k++) { cls[k] /= CMB[k]; mx = Math.max(mx, cls[k]); }
   $('rangebox').hidden = false; $('rangetitle').textContent = title;
   $('rng').innerHTML = N.map((h, k) => { const x = mx > 0 ? cls[k] / mx : 0; return '<div style="background:color-mix(in srgb, var(--t-' + G.seats[G.vill].type + ') ' + Math.round(100 * x) + '%, var(--bg));color:' + (x > 0.55 ? '#fff' : 'var(--ink2)') + '">' + h.replace(/[so]$/, '') + '</div>'; }).join('');
-  $('rangecap').textContent = 'Manos que puede tener ahora, según su tipo y todo lo que ha hecho en la mano (más color: más combinaciones).';
+  $('rangecap').textContent = 'Hands he can hold now, by his type and everything he has done this hand (more colour: more combos).';
 }
 function rangeMix(w) {
   const o = { fuerte: 0, alta: 0, baja: 0, proy: 0, aire: 0 }; let s = 0;
@@ -2024,7 +2024,7 @@ function mapAct(acts, op) {
 // the grade: EV lost against the equilibrium with the hero's exact hand; an action the equilibrium plays often enough counts as correct
 function gradeGTO(rec, q, op, P) {
   const ai = q ? mapAct(q.acts, op) : -1;
-  if (q && ai < 0) console.warn('GTO: acción sin equivalente', op.kind, op.label, q.acts.map(x => x.name).join(','));
+  if (q && ai < 0) console.warn('GTO: action with no equivalent', op.kind, op.label, q.acts.map(x => x.name).join(','));
   if (!q || ai < 0) { rec.loss = rec.xloss; rec.basis = 'x'; rec.v = rec.xloss <= Math.max(0.1, 0.03 * P) ? 'ok' : rec.xloss <= Math.max(0.4, 0.1 * P) ? 'meh' : 'bad'; return; }
   const bestEV = Math.max(...q.acts.map(a => a.ev)), mine = q.acts[ai];
   rec.loss = Math.max(0, bestEV - mine.ev); rec.basis = 'gto'; rec.gf = mine.f;
@@ -2033,44 +2033,44 @@ function gradeGTO(rec, q, op, P) {
   rec.v = rec.loss <= okT || (mine.f >= 0.25 && rec.loss <= 2 * okT) ? 'ok' : rec.loss <= Math.max(T[2], T[3] * P) ? 'meh' : 'bad';
   if (SET.strat === 'pure') { const top = Math.max(...q.acts.map(a => a.f)); rec.v = mine.f >= top - 0.02 ? 'ok' : rec.loss <= Math.max(T[2], T[3] * P) ? 'meh' : 'bad'; }
 }
-const ACTN = (a, P) => a.name === 'check' ? 'Check' : a.name === 'fold' ? 'Fold' : a.name === 'call' ? 'Pagar' : a.name === 'bet' ? (a.allin ? 'All-in' : 'Apostar ' + Math.round(100 * a.size) + ' %') : (a.allin ? 'Subir all-in' : 'Subir');
+const ACTN = (a, P) => a.name === 'check' ? 'Check' : a.name === 'fold' ? 'Fold' : a.name === 'call' ? 'Call' : a.name === 'bet' ? (a.allin ? 'All-in' : 'Bet ' + Math.round(100 * a.size) + '%') : (a.allin ? 'Raise all-in' : 'Raise');
 function gtoHead(rec, q, op, st, board, P, xbest) {
-  const sit = '<span class="sit">' + { flop: 'Flop', turn: 'Turn', river: 'River' }[st] + ' · ' + board.map(ctext).join(' ') + ' · bote ' + f1(P) + ' bb</span>';
-  if (!q) return '<div class="verdict"><span class="vchip ' + VCH[rec.v][1] + '">' + VCH[rec.v][0] + '</span>' + sit + '</div><p class="small">No he podido calcular el GTO de este spot; la nota es la de la explotación (abajo).</p>';
+  const sit = '<span class="sit">' + { flop: 'Flop', turn: 'Turn', river: 'River' }[st] + ' · ' + board.map(ctext).join(' ') + ' · pot ' + f1(P) + ' bb</span>';
+  if (!q) return '<div class="verdict"><span class="vchip ' + VCH[rec.v][1] + '">' + VCH[rec.v][0] + '</span>' + sit + '</div><p class="small">I couldn\'t compute GTO for this spot; the grade is the exploit one (below).</p>';
   const best = q.acts.reduce((a, b) => b.ev > a.ev ? b : a), ai = mapAct(q.acts, op);
-  const rows = q.acts.map((a, j) => '<tr class="' + (a === best ? 'best ' : '') + (j === ai ? 'mine' : '') + '"><td>' + ACTN(a) + '</td><td>' + pc(a.f) + '</td><td class="' + (a.ev >= 0 ? 'pos-n' : 'neg-n') + '">' + f1s(a.ev) + ' bb</td><td>' + (a === best ? 'mejor' : '−' + f1(best.ev - a.ev)) + '</td><td>' + pc(a.fr) + '</td></tr>').join('');
+  const rows = q.acts.map((a, j) => '<tr class="' + (a === best ? 'best ' : '') + (j === ai ? 'mine' : '') + '"><td>' + ACTN(a) + '</td><td>' + pc(a.f) + '</td><td class="' + (a.ev >= 0 ? 'pos-n' : 'neg-n') + '">' + f1s(a.ev) + ' bb</td><td>' + (a === best ? 'best' : '−' + f1(best.ev - a.ev)) + '</td><td>' + pc(a.fr) + '</td></tr>').join('');
   const mixed = q.acts.filter(a => a.f >= 0.15);
-  const how = st === 'river' ? 'exacto para este árbol de apuestas' : st === 'turn' ? 'con ' + q.runs + ' rivers de muestra y un river simplificado' : 'aproximado: con ' + q.runs + ' turns de muestra (con apuestas en el turn) y el river como showdown';
+  const how = st === 'river' ? 'exact for this bet tree' : st === 'turn' ? 'with ' + q.runs + ' sample rivers and a simplified river' : 'approximate: with ' + q.runs + ' sample turns (with turn betting) and the river as showdown';
   const xb = xbest && mapAct(q.acts, xbest);
   return '<div class="verdict"><span class="vchip ' + VCH[rec.v][1] + '">' + VCH[rec.v][0] + '</span>' + sit + '</div>' +
-    '<p>' + (mixed.length > 1 ? 'La teoría mezcla con tu mano: ' + mixed.map(a => '<b>' + ACTN(a) + '</b> ' + pc(a.f)).join(', ') + '.' : 'Según la teoría (GTO) lo mejor con tu mano es <b>' + ACTN(best) + '</b>.') + (rec.loss > 0.05 && rec.v !== 'ok' ? ' Tu jugada pierde <b>' + f1(rec.loss) + ' bb</b> frente al equilibrio.' : '') + '</p>' +
-    '<div style="overflow-x:auto"><table class="ev"><tr><th>Acción (GTO)</th><th>Con tu mano</th><th>EV</th><th>Diferencia</th><th>Con todo tu rango</th></tr>' + rows + '</table></div>' +
-    '<p class="small" style="margin-top:6px">Equilibrio entre tu rango y el suyo en teoría (librería preflop y el propio equilibrio en las calles anteriores), ' + how + '; ' + q.iters + ' iteraciones. Cuenta como correcta si pierde muy poco EV frente a la mejor (con algo más de margen si el equilibrio la usa a menudo con tu mano).' +
-    (xb >= 0 && xb !== q.acts.indexOf(best) && !(q.acts[xb].f >= 0.15) ? ' <b>Contra este rival concreto</b> gana más ' + xbest.label.toLowerCase() + ' (explotación, abajo).' : '') + '</p>';
+    '<p>' + (mixed.length > 1 ? 'Theory mixes with your hand: ' + mixed.map(a => '<b>' + ACTN(a) + '</b> ' + pc(a.f)).join(', ') + '.' : 'According to theory (GTO) the best play with your hand is <b>' + ACTN(best) + '</b>.') + (rec.loss > 0.05 && rec.v !== 'ok' ? ' Your play loses <b>' + f1(rec.loss) + ' bb</b> against equilibrium.' : '') + '</p>' +
+    '<div style="overflow-x:auto"><table class="ev"><tr><th>Action (GTO)</th><th>With your hand</th><th>EV</th><th>Difference</th><th>With your whole range</th></tr>' + rows + '</table></div>' +
+    '<p class="small" style="margin-top:6px">Equilibrium between your range and his in theory (preflop library and the equilibrium itself on earlier streets), ' + how + '; ' + q.iters + ' iterations. It counts as correct if it loses very little EV against the best option (with a bit more margin if equilibrium uses it often with your hand).' +
+    (xb >= 0 && xb !== q.acts.indexOf(best) && !(q.acts[xb].f >= 0.15) ? ' <b>Against this specific villain</b> it wins more ' + xbest.label.toLowerCase() + ' (exploit, below).' : '') + '</p>';
 }
 function coachPost(o, i, best, loss) {
   const op = o.opts[i], st = ST(), t = G.seats[G.vill].type, P = o.P, h = G.seats[G.hp];
   const nw = normW(G.vw), mix = rangeMix(nw);
-  const rows = o.opts.map((x, a) => '<tr class="' + (x === best ? 'best ' : '') + (a === i ? 'mine' : '') + '"><td>' + x.label + '</td><td class="' + (x.ev >= 0 ? 'pos-n' : 'neg-n') + '">' + f1s(x.ev) + ' bb</td><td>' + (x === best ? 'mejor' : '−' + f1(best.ev - x.ev)) + '</td></tr>').join('');
+  const rows = o.opts.map((x, a) => '<tr class="' + (x === best ? 'best ' : '') + (a === i ? 'mine' : '') + '"><td>' + x.label + '</td><td class="' + (x.ev >= 0 ? 'pos-n' : 'neg-n') + '">' + f1s(x.ev) + ' bb</td><td>' + (x === best ? 'best' : '−' + f1(best.ev - x.ev)) + '</td></tr>').join('');
   const why = [];
-  why.push('Tienes <b>' + describe(h.cards[0], h.cards[1], G.board) + '</b>' + (drawText(h.cards[0], h.cards[1], G.board) ? ' con ' + drawText(h.cards[0], h.cards[1], G.board) : '') + '. Contra todo su rango ahora tienes un <b>' + pc(o.eqAll) + '</b> de equity' + (st !== 'river' && !G.ip ? ' (fuera de posición cuenta menos: no ves sus decisiones del resto de calles)' : '') + '.');
-  why.push('Su rango ahora (' + TNAME(t) + '): ' + pc(mix.fuerte) + ' doble pareja o más, ' + pc(mix.alta) + ' pareja alta, ' + pc(mix.baja) + ' pareja media o baja' + (st !== 'river' ? ', ' + pc(mix.proy) + ' proyectos' : '') + ', ' + pc(mix.aire) + ' nada.');
+  why.push('You have <b>' + describe(h.cards[0], h.cards[1], G.board) + '</b>' + (drawText(h.cards[0], h.cards[1], G.board) ? ' with ' + drawText(h.cards[0], h.cards[1], G.board) : '') + '. Against his whole range now you have <b>' + pc(o.eqAll) + '</b> equity' + (st !== 'river' && !G.ip ? ' (out of position counts for less: you don\'t see his decisions on later streets)' : '') + '.');
+  why.push('His range now (' + TNAME(t) + '): ' + pc(mix.fuerte) + ' two pair or better, ' + pc(mix.alta) + ' top pair, ' + pc(mix.baja) + ' middle or low pair' + (st !== 'river' ? ', ' + pc(mix.proy) + ' draws' : '') + ', ' + pc(mix.aire) + ' nothing.');
   if (o.facing > 0) {
     const call = o.opts.find(x => x.kind === 'call');
-    if (call) why.push('Para pagar ' + f1(o.facing) + ' bb en un bote de ' + f1(P) + ' necesitas ganar el <b>' + pc(call.need) + '</b>; tienes ' + pc(o.eqAll) + '.');
+    if (call) why.push('To call ' + f1(o.facing) + ' bb into a pot of ' + f1(P) + ' you need to win <b>' + pc(call.need) + '</b>; tienes ' + pc(o.eqAll) + '.');
   } else {
     const bets = o.opts.filter(x => x.kind === 'bet' && x.x);
-    if (bets.length) why.push('Si apuestas, este ' + TNAME(t) + ' foldea ' + bets.map(x => pc(x.x.fold) + ' a ' + Math.round(100 * x.r) + ' %').join(', ') + '. Cuando paga, tu equity contra lo que paga: ' + bets.map(x => pc(x.x.eqc)).join(' / ') + '.');
-    if (!G.ip && G.checkInfo) why.push('Si pasas, apuesta el ' + pc(G.checkInfo.bm) + ' de las veces (' + f1(G.checkInfo.vb) + ' bb) y contra esa apuesta tendrías un ' + pc(G.checkInfo.eqb) + ' de equity.');
+    if (bets.length) why.push('If you bet, this ' + TNAME(t) + ' folds ' + bets.map(x => pc(x.x.fold) + ' a ' + Math.round(100 * x.r) + '%').join(', ') + '. When he calls, your equity against his calling range: ' + bets.map(x => pc(x.x.eqc)).join(' / ') + '.');
+    if (!G.ip && G.checkInfo) why.push('If you check, he bets ' + pc(G.checkInfo.bm) + ' of the time (' + f1(G.checkInfo.vb) + ' bb) and against that bet you would have ' + pc(G.checkInfo.eqb) + ' equity.');
   }
-  const vs = G.seats[G.vill].st; why.push('Este rival (' + (G.seats[G.vill].pid ? 'jugador ' + G.seats[G.vill].pid + ', ' : '') + TNAME(t) + '): VPIP ' + Math.round(vs.vpip) + ' · PFR ' + Math.round(vs.pfr) + ' · c-bet ' + Math.round(vs.cb) + ' % · foldea a la c-bet ' + Math.round(vs.fc) + ' % · llega al showdown ' + Math.round(vs.wtsd) + ' % · agresión ' + vs.af.toFixed(1) + '.');
-  if (bounty() && o.opts.some(x => x.L >= Math.min(G.hStack, G.vStack) - 0.01 && x.kind !== 'fold' && x.kind !== 'check')) why.push('PKO y le cubres: si los stacks entran y ganas, cobras su bounty (unos ' + f1(bounty()) + ' bb). Por eso ir all-in o pagar un all-in necesita menos equity de lo normal.');
+  const vs = G.seats[G.vill].st; why.push('This villain (' + (G.seats[G.vill].pid ? 'player ' + G.seats[G.vill].pid + ', ' : '') + TNAME(t) + '): VPIP ' + Math.round(vs.vpip) + ' · PFR ' + Math.round(vs.pfr) + ' · c-bet ' + Math.round(vs.cb) + '% · folds to c-bet ' + Math.round(vs.fc) + '% · goes to showdown ' + Math.round(vs.wtsd) + '% · aggression ' + vs.af.toFixed(1) + '.');
+  if (bounty() && o.opts.some(x => x.L >= Math.min(G.hStack, G.vStack) - 0.01 && x.kind !== 'fold' && x.kind !== 'check')) why.push('PKO and you cover him: if the stacks go in and you win, you collect his bounty (about ' + f1(bounty()) + ' bb). That is why shoving or calling a shove needs less equity than usual.');
   postTips(st, t, o, op, best).forEach(x => why.push(x));
-  $('coach').innerHTML = '<div id="gtohead" data-di="' + (G.decs.length - 1) + '"><div class="verdict"><span class="vchip v-meh">Calculando…</span><span class="sit">' + { flop: 'Flop', turn: 'Turn', river: 'River' }[st] + ' · ' + G.board.map(ctext).join(' ') + ' · bote ' + f1(P) + ' bb</span></div><p class="small">Calculando el equilibrio GTO de esta calle (unos segundos)…</p></div>' +
-    '<h2 style="margin-top:12px">Contra este rival tal como juega (explotación)</h2>' +
-    '<p>Lo que más EV da contra él: <b>' + best.label + '</b>' + (loss > 0.05 ? '; tu jugada le da ' + f1(loss) + ' bb menos' : '') + '.</p>' +
-    '<table class="ev"><tr><th>Opción</th><th>EV</th><th>Diferencia</th></tr>' + rows + '</table><ul class="why">' + why.map(x => '<li>' + x + '</li>').join('') + '</ul>';
-  showVillRange(G.vw, 'Rango del rival ahora');
+  $('coach').innerHTML = '<div id="gtohead" data-di="' + (G.decs.length - 1) + '"><div class="verdict"><span class="vchip v-meh">Calculando…</span><span class="sit">' + { flop: 'Flop', turn: 'Turn', river: 'River' }[st] + ' · ' + G.board.map(ctext).join(' ') + ' · pot ' + f1(P) + ' bb</span></div><p class="small">Computing the GTO equilibrium for this street (a few seconds)…</p></div>' +
+    '<h2 style="margin-top:12px">Against this villain as he plays (exploit)</h2>' +
+    '<p>What earns the most EV against him: <b>' + best.label + '</b>' + (loss > 0.05 ? '; your play gives him ' + f1(loss) + ' bb less' : '') + '.</p>' +
+    '<table class="ev"><tr><th>Option</th><th>EV</th><th>Difference</th></tr>' + rows + '</table><ul class="why">' + why.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+  showVillRange(G.vw, 'Villain\'s range now');
 }
 // flop texture, the same classes as the measurements (flop_texture.py)
 function texLabel(flop) {
@@ -2083,55 +2083,55 @@ function texLabel(flop) {
   const wet = suit === 'mono' || (conn && suit === 'dos') || (conn && !pair);
   if (suit === 'mono') return 'monocolor';
   if (pair) return 'doblada';
-  if (wet) return (hi === 'A' || hi === 'KQ' ? 'alta' : 'media/baja') + ' conectada';
-  return { A: 'A alta seca', KQ: 'K/Q alta seca', JT: 'J/T alta seca', baja: 'baja seca' }[hi];
+  if (wet) return (hi === 'A' || hi === 'KQ' ? 'alta' : 'media/baja') + ' connected';
+  return { A: 'Ace-high dry', KQ: 'K/Q-high dry', JT: 'J/T-high dry', baja: 'low dry' }[hi];
 }
 function postTips(st, t, o, op, best) {
   const tips = [], RV = M.river, K = RV.kinds[t] || null, P = o.P;
   if (st === 'flop' && M.tex) { const lab = texLabel(G.board.slice(0, 3)), d = M.tex[lab];
     if (d && d.pop.n >= 40) {
-      if (o.facing <= 0 && G.aggr === G.hp) tips.push('Mesa <b>' + lab + '</b>: a la c-bet pequeña foldean el ' + pc(d.pop_small.fold) + ' y a la grande el ' + pc(d.pop_big.fold) + ' (un farol pequeño necesita ~23 %, uno grande ~40 %); suben el ' + pc(d.pop.raise_) + '.' + (d.pop_small.fold < 0.23 ? ' Aquí la c-bet pequeña de farol pierde: o pasas o apuestas grande.' : ''));
-      else if (o.facing > 0 && G.aggr === G.vill) tips.push('En mesas ' + lab + ' los rivales hacen c-bet el ' + pc(d.cbet_pop) + ' de las veces' + (d.cbet_pop > 0.75 ? ': apuestan casi siempre, así que su rango de c-bet es ancho; defiende más.' : ': aquí su c-bet ya filtra algo; defiende con manos con equity.'));
+      if (o.facing <= 0 && G.aggr === G.hp) tips.push('Board <b>' + lab + '</b>: they fold to a small c-bet ' + pc(d.pop_small.fold) + ' and to the big one ' + pc(d.pop_big.fold) + ' (a small bluff needs ~23%, a big one ~40%); they raise ' + pc(d.pop.raise_) + '.' + (d.pop_small.fold < 0.23 ? ' Here the small bluff c-bet loses: either check or bet big.' : ''));
+      else if (o.facing > 0 && G.aggr === G.vill) tips.push('At ' + lab + ' players c-bet ' + pc(d.cbet_pop) + ' of the time' + (d.cbet_pop > 0.75 ? ': they bet almost always, so their c-bet range is wide; defend more.' : ': here their c-bet already filters a bit; defend with hands that have equity.'));
     } }
   if (st === 'river' && o.facing > 0) {
     const r = o.facing / (P - o.facing); const sz = r < 0.4 ? 'pequeña' : r < 0.8 ? 'media' : r < 1.3 ? 'grande' : 'sobreapuesta'; const pp = RV.pop[sz];
-    tips.push('En las mesas reales, las apuestas ' + (sz === 'sobreapuesta' ? 'de más del 130 % del bote' : sz + 's') + ' de river pierden contra una pareja alta el ' + pc(pp.farol + pp.par_baja) + ' de las veces (para pagar hace falta ' + pc(pp.need_call) + ').' + (K && K.sd >= 10 ? ' Un ' + TNAME(t) + ' va de farol el ' + pc(K.farol) + ' de sus apuestas de river.' : ''));
-    if (G.vIn > 0 && G.hIn > 0) tips.push('Ojo: si te suben en el river, es fuerte el ' + pc(RV.raises.pop.fuerte) + ' de las veces.');
+    tips.push('At real tables, bets ' + (sz === 'sobreapuesta' ? 'over 130% of the pot' : sz + 's') + ' of river bets lose to a top pair ' + pc(pp.farol + pp.par_baja) + ' of the time (to call you need ' + pc(pp.need_call) + ').' + (K && K.sd >= 10 ? ' A ' + TNAME(t) + ' bluffs ' + pc(K.farol) + ' of his river bets.' : ''));
+    if (G.vIn > 0 && G.hIn > 0) tips.push('Careful: if they raise you on the river, it\'s strong ' + pc(RV.raises.pop.fuerte) + ' of the time.');
   }
-  if (st === 'river' && o.facing <= 0) tips.push('A una apuesta de river los rivales foldean: pequeña ' + pc(RV.pop['pequeña'].fold) + ', media ' + pc(RV.pop.media.fold) + ', grande ' + pc(RV.pop.grande.fold) + '. Un farol necesita ' + pc(RV.pop['pequeña'].need_bluff) + ', ' + pc(RV.pop.media.need_bluff) + ' y ' + pc(RV.pop.grande.need_bluff) + '. Con valor, apuesta el tamaño que pagan las manos peores.');
+  if (st === 'river' && o.facing <= 0) tips.push('Facing a river bet, players fold: small ' + pc(RV.pop['pequeña'].fold) + ', medium ' + pc(RV.pop.media.fold) + ', big ' + pc(RV.pop.grande.fold) + '. A bluff needs ' + pc(RV.pop['pequeña'].need_bluff) + ', ' + pc(RV.pop.media.need_bluff) + ' y ' + pc(RV.pop.grande.need_bluff) + '. With value, bet the size worse hands will call.');
   const SLd = M.street[st];
   if (SLd && o.facing <= 0) {
-    if (G.aggr === G.hp && st === 'flop') tips.push('C-bet en el flop: a una pequeña (un tercio) foldean el ' + pc(SLd.cbet['pequeña'].fold) + '; un farol necesita ' + pc(SLd.cbet['pequeña'].need) + '.');
-    if (G.aggr === G.hp && st === 'turn') tips.push('Segundo barril: a uno pequeño solo foldean el ' + pc(SLd.cbet['pequeña'].fold) + ' y a uno grande el ' + pc(SLd.cbet.grande.fold) + '. Sin equity, mejor pasar.');
-    if (G.aggr === G.vill) tips.push('El agresor ha pasado: una apuesta media hace foldear al ' + pc(SLd.other.media.fold) + ' en el ' + st + '.');
-    if (SLd.kinds[t]) tips.push('Un ' + TNAME(t) + ' foldea a una apuesta en el ' + st + ' el ' + pc(SLd.kinds[t].fold) + ' de las veces (la media, ' + pc((SLd.cbet.todas.fold + SLd.other.todas.fold) / 2) + ').');
+    if (G.aggr === G.hp && st === 'flop') tips.push('Flop c-bet: to a small one (a third) they fold ' + pc(SLd.cbet['pequeña'].fold) + '; a bluff needs ' + pc(SLd.cbet['pequeña'].need) + '.');
+    if (G.aggr === G.hp && st === 'turn') tips.push('Second barrel: to a small one they only fold ' + pc(SLd.cbet['pequeña'].fold) + ' and to a big one ' + pc(SLd.cbet.grande.fold) + '. With no equity, better to check.');
+    if (G.aggr === G.vill) tips.push('The aggressor checked: a medium bet gets folds ' + pc(SLd.other.media.fold) + ' on the ' + st + '.');
+    if (SLd.kinds[t]) tips.push('A ' + TNAME(t) + ' folds to a bet on the ' + st + ' ' + pc(SLd.kinds[t].fold) + ' of the time (the average, ' + pc((SLd.cbet.todas.fold + SLd.other.todas.fold) / 2) + ').');
   }
-  if (SLd && o.facing > 0 && G.hIn > 0) tips.push('Te han subido: en el ' + st + ', quien sube sigue apostando en la calle siguiente el ' + pc((SLd.raises.cr.barrel || 0.65)) + ' de las veces. Paga con manos que aguanten.');
-  if (op.kind === 'raise' && st !== 'river' && G.hIn === 0) tips.push('Check-raise de farol: en las mesas reales solo foldean el ' + pc(SLd ? SLd.raises.cr.fold : 0.34) + ' (haría falta más del ' + pc(SLd ? SLd.raises.cr.need : 0.46) + '). Haz check-raise con manos fuertes y proyectos fuertes.');
+  if (SLd && o.facing > 0 && G.hIn > 0) tips.push('You\'ve been raised: on the ' + st + ', the raiser keeps betting the next street ' + pc((SLd.raises.cr.barrel || 0.65)) + ' of the time. Call with hands that hold up.');
+  if (op.kind === 'raise' && st !== 'river' && G.hIn === 0) tips.push('Bluff check-raise: at real tables they only fold ' + pc(SLd ? SLd.raises.cr.fold : 0.34) + ' (you\'d need more than ' + pc(SLd ? SLd.raises.cr.need : 0.46) + '). Check-raise with strong hands and strong draws.');
   return tips;
 }
 
 // ------------------------------------------------------------------ end of hand and practice record
-function decLine(d, i) { return '<div class="dec ' + (d.v === 'pend' ? 'meh' : d.v) + '" id="dec-' + i + '">' + { pre: 'Preflop', flop: 'Flop', turn: 'Turn', river: 'River' }[d.street] + ': ' + d.choice + ' — ' + (d.v === 'pend' ? 'calculando el GTO…' : VCH[d.v][0] + (d.loss > 0.05 ? ' (−' + f1(d.loss) + ' bb)' : '') + (d.basis === 'gto' ? ' · GTO' : d.street !== 'pre' ? ' · explotación' : '')) + '</div>'; }
+function decLine(d, i) { return '<div class="dec ' + (d.v === 'pend' ? 'meh' : d.v) + '" id="dec-' + i + '">' + { pre: 'Preflop', flop: 'Flop', turn: 'Turn', river: 'River' }[d.street] + ': ' + d.choice + ' — ' + (d.v === 'pend' ? 'computing GTO…' : VCH[d.v][0] + (d.loss > 0.05 ? ' (−' + f1(d.loss) + ' bb)' : '') + (d.basis === 'gto' ? ' · GTO' : d.street !== 'pre' ? ' · exploit' : '')) + '</div>'; }
 function endHand(msg, won, skip, res) {
   if (G.fixed && !G.obsDone) { G.obsDone = true; G.seats.forEach(s => { if (!s.pid || !s.acted) return; const p = TABLE.players.find(x => x.id === s.pid); if (!p) return; p.obs.n++; p.obs.v += s.vp ? 1 : 0; p.obs.p += s.pr ? 1 : 0; }); saveTable(); }
   const hidden = G.vill != null && G.reveal !== G.vill && G.seats[G.vill] && !G.seats[G.vill].hero;
   G.street = 'end'; G.turn = null; if (G.vill != null) G.reveal = G.vill; render();
-  if (res != null) log((res >= 0 ? 'Ganas ' : 'Pierdes ') + f1(Math.abs(res)) + ' bb en la mano.', 'st');
+  if (res != null) log((res >= 0 ? 'You win ' : 'You lose ') + f1(Math.abs(res)) + ' bb in the hand.', 'st');
   log(msg);
   const tot = G.decs.reduce((a, d) => a + d.loss, 0);
   const dl = G.decs.map((d, i) => decLine(d, i)).join('');
-  const vill = G.vill != null && G.reveal !== G.vill && G.seats[G.vill] && !G.seats[G.vill].hero ? '<p class="small">El rival tenía ' + G.seats[G.vill].cards.map(ctext).join(' ') + '.</p>' : '';
+  const vill = G.vill != null && G.reveal !== G.vill && G.seats[G.vill] && !G.seats[G.vill].hero ? '<p class="small">The villain had ' + G.seats[G.vill].cards.map(ctext).join(' ') + '.</p>' : '';
   if (G.decs.length) {
     const sum = document.createElement('div'); sum.style.marginTop = '12px';
     const worst = G.decs.reduce((a, d) => (d.loss || 0) > (a.loss || 0) ? d : a);
-    sum.innerHTML = '<h2>Resumen de la mano</h2>' + dl + (G.vill != null && G.seats[G.vill] && !G.seats[G.vill].hero ? '<p class="small" style="margin-top:6px">El rival (' + TNAME(G.seats[G.vill].type) + ') tenía <b>' + G.seats[G.vill].cards.map(ctext).join(' ') + '</b>' + (G.board.length ? ' · mesa ' + G.board.map(ctext).join(' ') : '') + '.</p>' : '') +
-      (worst.loss > 0.3 ? '<p style="margin-top:6px">Lo más importante de esta mano: <b>' + { pre: 'preflop', flop: 'flop', turn: 'turn', river: 'river' }[worst.street] + '</b>, ' + worst.choice + ' te costó ' + f1(worst.loss) + ' bb. Repítela desde «Últimos fallos».</p>' : '<p class="small" style="margin-top:6px">Mano bien jugada: EV regalado ' + f1(tot) + ' bb.</p>');
+    sum.innerHTML = '<h2>Hand summary</h2>' + dl + (G.vill != null && G.seats[G.vill] && !G.seats[G.vill].hero ? '<p class="small" style="margin-top:6px">The villain (' + TNAME(G.seats[G.vill].type) + ') had <b>' + G.seats[G.vill].cards.map(ctext).join(' ') + '</b>' + (G.board.length ? ' · board ' + G.board.map(ctext).join(' ') : '') + '.</p>' : '') +
+      (worst.loss > 0.3 ? '<p style="margin-top:6px">The key point of this hand: <b>' + { pre: 'preflop', flop: 'flop', turn: 'turn', river: 'river' }[worst.street] + '</b>, ' + worst.choice + ' cost you ' + f1(worst.loss) + ' bb. Replay it from «Recent mistakes».</p>' : '<p class="small" style="margin-top:6px">Well-played hand: EV given away ' + f1(tot) + ' bb.</p>');
     $('coach').appendChild(sum);
   }
-  $('prompt').innerHTML = '<b>' + msg + '</b>' + (res != null ? ' Resultado: ' + f1s(res) + ' bb.' : '') + ' Decisiones de la mano: ' + G.decs.length + ' · EV regalado ' + f1(tot) + ' bb.';
-  setActions([{ label: 'Siguiente mano', cls: 'pri', fn: startHand }], $('prompt').innerHTML);
-  if (hidden) log('El rival tenía ' + G.seats[G.vill].cards.map(ctext).join(' '));
+  $('prompt').innerHTML = '<b>' + msg + '</b>' + (res != null ? ' Result: ' + f1s(res) + ' bb.' : '') + ' Decisions this hand: ' + G.decs.length + ' · EV given away ' + f1(tot) + ' bb.';
+  setActions([{ label: 'Next hand', cls: 'pri', fn: startHand }], $('prompt').innerHTML);
+  if (hidden) log('The villain had ' + G.seats[G.vill].cards.map(ctext).join(' '));
   if (!G.decs.length) coachIdle();
   renderSess(); renderReads();
   if (G.mode === 'post' && !G.decs.length) { const g = G; setTimeout(() => { if (G === g) startHand(); }, 900); }
@@ -2142,23 +2142,23 @@ function saveDec(d) { d.t = Date.now(); stamp(d); HIST.push(d); if (HIST.length 
 function leakTable() {
   if (!M || !M.leaks) return '';
   const L = Object.entries(M.leaks).sort((a, b) => b[1][1] - a[1][1]).slice(0, 8);
-  return '<h2 style="margin-top:14px">Tus fugas reales en torneos (preflop)</h2><p class="small">Dónde más EV regalas según tus manos de Winamax (las tres últimas semanas cuentan doble). «Practicar» te da solo esa situación; «Mis fugas» en los ajustes las mezcla según lo que más fallas.</p>' +
-    '<div class="tablewrap" style="overflow-x:auto"><table class="ev"><tr><th>Situación</th><th>Decisiones</th><th>Fallos</th><th>bb regalados</th><th></th></tr>' +
+  return '<h2 style="margin-top:14px">Your real tournament leaks (preflop)</h2><p class="small">Where you give away the most EV according to your Winamax hands (the last three weeks count double). «Practise» gives you only that spot; «My leaks» in the settings mixes them by how often you miss them.</p>' +
+    '<div class="tablewrap" style="overflow-x:auto"><table class="ev"><tr><th>Spot</th><th>Decisions</th><th>Mistakes</th><th>bb given away</th><th></th></tr>' +
     L.map(([k, v]) => '<tr><td>' + keyName(k) + '<br><span class="small">' + Object.entries(v[3] || {}).sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]).join(' · ') + '</span></td><td>' + Math.round(v[0]) + '</td><td>' + pc(v[2] / v[0]) + '</td><td>' + f1(v[1]) + '</td><td><button class="btn" style="padding:2px 8px;font-size:12px" type="button" data-focus="' + k + '">Practicar</button></td></tr>').join('') + '</table></div>';
 }
 function renderSess() {
   const H = HIST; const n = H.length;
   const ok = H.filter(d => d.v === 'ok').length, lost = H.reduce((a, d) => a + d.loss, 0);
   const S1 = H.filter(d => d.t >= T0), n1 = S1.length, ok1 = S1.filter(d => d.v === 'ok').length, l1 = S1.reduce((a, d) => a + d.loss, 0);
-  $('stats').innerHTML = '<span class="stat"><b>' + n1 + '</b>decisiones hoy</span><span class="stat"><b>' + (n1 ? pc(ok1 / n1) : '–') + '</b>correctas hoy</span><span class="stat"><b>' + (n1 ? f1(l1 / n1) : '–') + '</b>bb regalados por decisión</span>' + (n > n1 ? '<span class="stat"><b>' + n + '</b>en total · ' + pc(ok / n) + ' correctas</span>' : '');
-  if (!n) { $('sess').innerHTML = '<p class="small">Todavía no hay decisiones. Cada decisión que tomes se guarda en este navegador.</p>' + leakTable(); $('sess').querySelectorAll('[data-focus]').forEach(b => b.addEventListener('click', () => { setFocus(b.dataset.focus); window.scrollTo({ top: 0, behavior: 'smooth' }); startHand(); })); return; }
+  $('stats').innerHTML = '<span class="stat"><b>' + n1 + '</b>decisions today</span><span class="stat"><b>' + (n1 ? pc(ok1 / n1) : '–') + '</b>correct today</span><span class="stat"><b>' + (n1 ? f1(l1 / n1) : '–') + '</b>bb given away per decision</span>' + (n > n1 ? '<span class="stat"><b>' + n + '</b>in total · ' + pc(ok / n) + ' correct</span>' : '');
+  if (!n) { $('sess').innerHTML = '<p class="small">No decisions yet. Every decision you make is saved in this browser.</p>' + leakTable(); $('sess').querySelectorAll('[data-focus]').forEach(b => b.addEventListener('click', () => { setFocus(b.dataset.focus); window.scrollTo({ top: 0, behavior: 'smooth' }); startHand(); })); return; }
   const grp = (f, labels) => Object.entries(labels).map(([k, lab]) => { const X = H.filter(d => f(d) === k); if (!X.length) return ''; const o = X.filter(d => d.v === 'ok').length / X.length, l = X.reduce((a, d) => a + d.loss, 0) / X.length; return '<tr><td>' + lab + '</td><td>' + X.length + '</td><td>' + pc(o) + '</td><td>' + f1(l) + '</td></tr>'; }).join('');
   const EL = H.map((d, i) => [d, i]).filter(([d]) => d.v !== 'ok' && !d.replay).slice(-10).reverse();
-  const errs = EL.map(([d, i]) => '<div class="dec ' + d.v + '">' + { pre: 'Preflop', flop: 'Flop', turn: 'Turn', river: 'River' }[d.street] + ' · ' + d.hand + (d.board ? ' en ' + d.board : '') + (d.vt && TYPES[d.vt] ? ' contra ' + TNAME(d.vt) : '') + ': ' + d.choice + ' (−' + f1(d.loss) + ' bb)' + (d.seed != null && d.cfg ? ' <button class="btn" style="padding:2px 8px;font-size:12px" type="button" data-rep="' + i + '">Repetir</button>' : '') + '</div>').join('');
-  $('sess').innerHTML = '<table class="ev"><tr><th>Calle</th><th>Decisiones</th><th>Correctas</th><th>bb regalados</th></tr>' + grp(d => d.street, { pre: 'Preflop', flop: 'Flop', turn: 'Turn', river: 'River' }) + '</table>' +
-    '<table class="ev" style="margin-top:8px"><tr><th>Rival</th><th>Decisiones</th><th>Correctas</th><th>bb regalados</th></tr>' + grp(d => d.vt, Object.fromEntries(Object.entries(TYPES).map(([k, v]) => [k, v[0]]))) + '</table>' +
-    (errs ? '<h2 style="margin-top:12px">Últimos fallos</h2>' + errs : '') + leakTable() +
-    '<p style="margin-top:10px"><button class="btn" type="button" id="reset">Borrar mi práctica</button></p>';
+  const errs = EL.map(([d, i]) => '<div class="dec ' + d.v + '">' + { pre: 'Preflop', flop: 'Flop', turn: 'Turn', river: 'River' }[d.street] + ' · ' + d.hand + (d.board ? ' in ' + d.board : '') + (d.vt && TYPES[d.vt] ? ' vs ' + TNAME(d.vt) : '') + ': ' + d.choice + ' (−' + f1(d.loss) + ' bb)' + (d.seed != null && d.cfg ? ' <button class="btn" style="padding:2px 8px;font-size:12px" type="button" data-rep="' + i + '">Replay</button>' : '') + '</div>').join('');
+  $('sess').innerHTML = '<table class="ev"><tr><th>Street</th><th>Decisions</th><th>Correct</th><th>bb given away</th></tr>' + grp(d => d.street, { pre: 'Preflop', flop: 'Flop', turn: 'Turn', river: 'River' }) + '</table>' +
+    '<table class="ev" style="margin-top:8px"><tr><th>Villain</th><th>Decisions</th><th>Correct</th><th>bb given away</th></tr>' + grp(d => d.vt, Object.fromEntries(Object.entries(TYPES).map(([k, v]) => [k, v[0]]))) + '</table>' +
+    (errs ? '<h2 style="margin-top:12px">Recent mistakes</h2>' + errs : '') + leakTable() +
+    '<p style="margin-top:10px"><button class="btn" type="button" id="reset">Clear my practice</button></p>';
   $('reset').addEventListener('click', () => { HIST = []; store.set('hist', HIST); renderSess(); });
   $('sess').querySelectorAll('[data-focus]').forEach(b => b.addEventListener('click', () => { setFocus(b.dataset.focus); window.scrollTo({ top: 0, behavior: 'smooth' }); startHand(); }));
   $('sess').querySelectorAll('[data-rep]').forEach(b => b.addEventListener('click', () => replay(HIST[+b.dataset.rep])));
@@ -2166,46 +2166,46 @@ function renderSess() {
 
 // ------------------------------------------------------------------ boot
 function fillStacks() {
-  const e = $('s-stackx'); const cur = SET.stackx; e.innerHTML = '<option value="auto">Al azar dentro del rango</option>' + STACKS().filter(x => x >= 3).map(x => '<option value="' + x + '">' + x + ' bb</option>').join(''); e.value = STACKS().includes(+cur) ? cur : 'auto';
+  const e = $('s-stackx'); const cur = SET.stackx; e.innerHTML = '<option value="auto">Random within the range</option>' + STACKS().filter(x => x >= 3).map(x => '<option value="' + x + '">' + x + ' bb</option>').join(''); e.value = STACKS().includes(+cur) ? cur : 'auto';
 }
 function renderPrinciples() {
   const R = M.river, P = R.pop, F = M.street.flop, T = M.street.turn, K = R.kinds;
   const fishSt = rate('fish', 'st_c', 'st_n'), fishSr = rate('fish', 'st_r', 'st_n');
   const groups = [
-    ['Antes del flop', [
-      'Juega la tabla de tu contexto (ChipEV, PKO, ICM...). Las tablas fuera de equilibrio te dicen cómo seguir cuando el rival se sale de lo normal.',
-      'Con un recreativo en las ciegas: defiende pagando el ' + pc(fishSt) + ' de los robos y resube solo el ' + pc(fishSr) + '. Abre algo más de manos con valor y menos faroles puros.',
-      'Contra el limp de un recreativo: aísla grande (4 bb en posición, más desde las ciegas) con un rango de valor amplio. Hace limp con el ' + pc(rate('fish', 'rfi_l', 'rfi_n')) + ' de sus manos.',
-      'Cuando un recreativo sube, lleva casi siempre manos buenas: juega bastante menos que contra un open normal.',
-      'All-ins: en las mesas reales se va all-in y se paga con menos manos que la tabla. Contra recreativos y maníacos, paga algo más ancho.',
-      'Con 3-bets: un regular o un nit resube fuerte (foldea lo del límite); un LAG o un maníaco resube mucho (defiende más).']],
-    ['Flop y turn', [
-      'C-bet pequeña (un tercio del bote) con casi todo: foldean el ' + pc(F.cbet['pequeña'].fold) + ' y un farol necesita ' + pc(F.cbet['pequeña'].need) + '.',
-      'Segundo barril solo con valor o proyecto: a uno pequeño foldean el ' + pc(T.cbet['pequeña'].fold) + ' (necesitas ' + pc(T.cbet['pequeña'].need) + ') y a uno grande el ' + pc(T.cbet.grande.fold) + ' (necesitas ' + pc(T.cbet.grande.need) + ').',
-      'Cuando el agresor pasa, apuesta tú: una apuesta media hace foldear al ' + pc(F.other.media.fold) + ' en el flop y al ' + pc(T.other.media.fold) + ' en el turn.',
-      'No hagas check-raise de farol: foldean el ' + pc(F.raises.cr.fold) + ' y haría falta ' + pc(F.raises.cr.need) + '. Quien te hace check-raise sigue apostando el turn el ' + pc(F.raises.cr.barrel) + ' de las veces.',
-      'A los regulares, faroles (foldean ' + pc(F.kinds.reg.fold) + ' en el flop y ' + pc(T.kinds.reg.fold) + ' en el turn); a los LAG y maníacos, valor (' + pc(F.kinds.lag.fold) + ' y ' + pc(T.kinds.lag.fold) + ').']],
+    ['Preflop', [
+      'Play the chart for your context (ChipEV, PKO, ICM...). The off-equilibrium charts tell you how to adjust when a villain leaves the norm.',
+      'With a recreational player in the blinds: he defends by calling ' + pc(fishSt) + ' of steals and 3-bets only ' + pc(fishSr) + '. Open a few more value hands and fewer pure bluffs.',
+      'Against a recreational player\'s limp: isolate big (4 bb in position, more from the blinds) with a wide value range. He limps ' + pc(rate('fish', 'rfi_l', 'rfi_n')) + ' of his hands.',
+      'When a recreational player raises, he almost always has a good hand: play far less than against a normal open.',
+      'All-ins: at real tables players shove and call with fewer hands than the chart. Against recreational players and maniacs, call a little wider.',
+      'Facing 3-bets: a regular or a nit 3-bets strong (fold the borderline hands); a LAG or a maniac 3-bets a lot (defend more).']],
+    ['Flop and turn', [
+      'Small c-bet (a third of the pot) with almost everything: they fold ' + pc(F.cbet['pequeña'].fold) + ' and a bluff needs ' + pc(F.cbet['pequeña'].need) + '.',
+      'Second barrel only with value or a draw: to a small one they fold ' + pc(T.cbet['pequeña'].fold) + ' (you need ' + pc(T.cbet['pequeña'].need) + ') and to a big one ' + pc(T.cbet.grande.fold) + ' (you need ' + pc(T.cbet.grande.need) + ').',
+      'When the aggressor checks, bet: a medium bet gets folds ' + pc(F.other.media.fold) + ' on the flop and ' + pc(T.other.media.fold) + ' on the turn.',
+      'Don\'t check-raise as a bluff: they fold ' + pc(F.raises.cr.fold) + ' and you\'d need ' + pc(F.raises.cr.need) + '. Whoever check-raises you keeps betting the turn ' + pc(F.raises.cr.barrel) + ' of the time.',
+      'Against regulars, bluffs (they fold ' + pc(F.kinds.reg.fold) + ' on the flop and ' + pc(T.kinds.reg.fold) + ' on the turn); against LAGs and maniacs, value (' + pc(F.kinds.lag.fold) + ' y ' + pc(T.kinds.lag.fold) + ').']],
     ['River', [
-      'Apuestas pequeñas y medianas: paga con pareja. Pierden contra una pareja alta el ' + pc(P['pequeña'].farol + P['pequeña'].par_baja) + ' y el ' + pc(P.media.farol + P.media.par_baja) + ' (necesitas ' + pc(P['pequeña'].need_call) + ' y ' + pc(P.media.need_call) + ').',
-      'Apuestas grandes, all-ins y tres calles apostadas: la pareja alta va justa (' + pc(P.grande.farol + P.grande.par_baja) + ' pierden contra ella, necesitas ' + pc(P.grande.need_call) + '). Paga con doble pareja o mejor.',
-      'Regulares van de farol en el river el ' + pc(K.reg.farol) + ' de sus apuestas; recreativos el ' + pc(K.fish.farol) + '. Contra regulares foldea más; contra recreativos paga más.',
-      'Si te suben el river, créetelo: es doble pareja o mejor el ' + pc(R.raises.pop.fuerte) + ' de las veces.',
-      'Farolea apostando cuando te pasan (foldean ' + pc(P['pequeña'].fold) + ' a una pequeña, ' + pc(P.media.fold) + ' a una media), no subiendo.']]];
-  if (M.tex) groups.splice(2, 0, ['El flop según la mesa', Object.entries(M.tex).filter(([, d]) => d.pop.n >= 40).sort((a, b) => b[1].pop.n - a[1].pop.n).map(([lab, d]) =>
-    '<b>' + lab + '</b>: a la c-bet pequeña foldean ' + pc(d.pop_small.fold) + ', a la grande ' + pc(d.pop_big.fold) + '; suben ' + pc(d.pop.raise_) + '.' + (d.pop_small.fold < 0.23 ? ' La c-bet pequeña de farol no funciona aquí: pasa o apuesta grande.' : d.pop_small.fold >= 0.3 ? ' Buena mesa para c-bet pequeña con casi todo.' : ''))]);
+      'Small and medium bets: call with a pair. They lose to a top pair ' + pc(P['pequeña'].farol + P['pequeña'].par_baja) + ' and ' + pc(P.media.farol + P.media.par_baja) + ' (you need ' + pc(P['pequeña'].need_call) + ' y ' + pc(P.media.need_call) + ').',
+      'Big bets, all-ins and three streets of betting: top pair is marginal (' + pc(P.grande.farol + P.grande.par_baja) + ' lose to it, you need ' + pc(P.grande.need_call) + '). Call with two pair or better.',
+      'Regulars bluff the river ' + pc(K.reg.farol) + ' of their bets; recreational players ' + pc(K.fish.farol) + '. Fold more against regulars; call more against recreational players.',
+      'If they raise the river, believe it: it\'s two pair or better ' + pc(R.raises.pop.fuerte) + ' of the time.',
+      'Bluff by betting when checked to (they fold ' + pc(P['pequeña'].fold) + ' to a small one, ' + pc(P.media.fold) + ' to a medium one), not by raising.']]];
+  if (M.tex) groups.splice(2, 0, ['The flop by table', Object.entries(M.tex).filter(([, d]) => d.pop.n >= 40).sort((a, b) => b[1].pop.n - a[1].pop.n).map(([lab, d]) =>
+    '<b>' + lab + '</b>: they fold to a small c-bet ' + pc(d.pop_small.fold) + ', to the big one ' + pc(d.pop_big.fold) + '; suben ' + pc(d.pop.raise_) + '.' + (d.pop_small.fold < 0.23 ? ' A small bluff c-bet does not work here: check or bet big.' : d.pop_small.fold >= 0.3 ? ' Good table for a small c-bet with almost everything.' : ''))]);
   if (M.postleaks && M.postleaks.all) {
     // the GTO check of your own real hands after the flop (post_gto): how often you match the equilibrium and the costliest patterns
     const PL = M.postleaks, ST = { flop: 'flop', turn: 'turn', river: 'river' };
-    const W = x => ({ check: 'pasar', fold: 'foldear', call: 'pagar', raise: 'subir', allin: 'all-in' })[x] || (/^bet(\d+)$/.test(x) ? 'apostar ' + x.slice(3) + ' %' : x);
-    groups.push(['Tus manos reales según el solver', ['En tus manos reales a dos después del flop aciertas el ' + pc(PL.all.ok) + ' de las decisiones y pierdes ' + PL.all.loss.toFixed(2).replace('.', ',') + ' bb por decisión frente al equilibrio (' +
-      ['flop', 'turn', 'river'].filter(s => PL.streets[s]).map(s => ST[s] + ' ' + pc(PL.streets[s].ok)).join(', ') + ' correctas).'].concat(
-      (PL.patterns || []).slice(0, 5).map(p => '<b>' + ST[p.st] + ', ' + (p.facing ? 'cuando te apuestan' : 'cuando eres el primero o te pasan') + '</b>: ' + W(p.did) + ' cuando el equilibrio prefiere ' + W(p.best) + ' (' + p.n + ' veces, ' + Math.round(p.total) + ' bb perdidos; por ejemplo ' + p.hands.slice(0, 3).join(', ') + ').'))]);
+    const W = x => ({ check: 'pasar', fold: 'foldear', call: 'pagar', raise: 'subir', allin: 'all-in' })[x] || (/^bet(\d+)$/.test(x) ? 'bet ' + x.slice(3) + '%' : x);
+    groups.push(['Your real hands according to the solver', ['In your real heads-up hands after the flop you are right ' + pc(PL.all.ok) + ' of decisions and you lose ' + PL.all.loss.toFixed(2).replace('.', '.') + ' bb per decision against equilibrium (' +
+      ['flop', 'turn', 'river'].filter(s => PL.streets[s]).map(s => ST[s] + ' ' + pc(PL.streets[s].ok)).join(', ') + ' correct).'].concat(
+      (PL.patterns || []).slice(0, 5).map(p => '<b>' + ST[p.st] + ', ' + (p.facing ? 'when they bet into you' : 'when you\'re first or checked to') + '</b>: ' + W(p.did) + ' when equilibrium prefers ' + W(p.best) + ' (' + p.n + ' times, ' + Math.round(p.total) + ' bb lost; for example ' + p.hands.slice(0, 3).join(', ') + ').'))]);
   }
   $('princ-body').innerHTML = groups.map(([t, xs]) => '<h2 style="margin-top:10px">' + t + '</h2><ul class="why">' + xs.map(x => '<li>' + x + '</li>').join('') + '</ul>').join('');
 }
 // «Elegir spot»: pick the exact first decision to practise (who did what before you, your seat, the stack, the format).
 // Only spots the loaded library has are offered; the choice becomes SET.focus (the library key) and SET.fstack.
-const PTYPES = [['', 'Abrir (nadie ha entrado)'], ['R', 'Contra un open'], ['SQZ', 'Squeeze: open y call delante'], ['ROL', 'Contra un limp'], ['S', 'Contra un all-in'], ['OVC', 'Contra all-in y call']];
+const PTYPES = [['', 'Open (nobody in)'], ['R', 'Facing an open'], ['SQZ', 'Squeeze: open and call in front'], ['ROL', 'Facing a limp'], ['S', 'Facing an all-in'], ['OVC', 'Vs all-in and call']];
 function pickKeys() { const d = LIB[LIBKEY] || {}, out = {}; STACKS().forEach(x => { const t = d[x]; if (!t || x < 3) return; for (const k in t) { const h = k.split('|')[0]; if (k === 'ROL|5|4') continue; if (PTYPES.some(p => p[0] === h) || h === 'L') (out[k] = out[k] || []).push(x); } }); return out; }
 function pickBuild(keep) {
   const K = pickKeys(), ty = $('p-type'), v1 = $('p-v1'), v2 = $('p-v2'), he = $('p-hero'), st = $('p-stack');
@@ -2221,16 +2221,16 @@ function pickBuild(keep) {
     const two = T === 'SQZ' || T === 'OVC', one = T !== '';
     $('p-v1l').hidden = !one; $('p-v2l').hidden = !two;
     if (!one) v1.innerHTML = ''; if (!two) v2.innerHTML = '';
-    $('p-v1t').textContent = { R: 'Abre', SQZ: 'Abre', ROL: 'Hace limp', S: 'All-in', OVC: 'All-in' }[T] || 'Rival';
+    $('p-v1t').textContent = { R: 'Opens', SQZ: 'Opens', ROL: 'Limps', S: 'All-in', OVC: 'All-in' }[T] || 'Villain';
     let ok = ks;
     if (one) { if (lvl <= 1) opts(v1, [...new Set(ks.map(o => o.a))].sort(), cur && lvl === 0 ? cur[2].split(',')[0] : v1.value); ok = ok.filter(o => o.a === +v1.value); }
     if (two) { if (lvl <= 2) opts(v2, [...new Set(ok.map(o => o.b))].sort(), cur && lvl === 0 ? cur[2].split(',')[1] : v2.value); ok = ok.filter(o => o.b === +v2.value); }
     if (lvl <= 3) opts(he, [...new Set(ok.map(o => o.h))].sort(), cur && lvl === 0 ? cur[1] : he.value);
     ok = ok.filter(o => o.h === +he.value);
     const k = ok[0] && ok[0].k, ss = k ? K[k] : [], sv = lvl === 0 ? String(SET.fstack || '') : st.value;
-    st.innerHTML = '<option value="">Al azar (' + (ss.length ? ss[0] + '–' + ss[ss.length - 1] + ' bb' : '—') + ')</option>' + ss.map(x => '<option value="' + x + '">' + x + ' bb</option>').join(''); st.value = ss.includes(+sv) ? sv : '';
+    st.innerHTML = '<option value="">Random (' + (ss.length ? ss[0] + '–' + ss[ss.length - 1] + ' bb' : '—') + ')</option>' + ss.map(x => '<option value="' + x + '">' + x + ' bb</option>').join(''); st.value = ss.includes(+sv) ? sv : '';
     $('p-go').disabled = !k; $('p-go').dataset.key = k || '';
-    $('p-msg').textContent = k ? keyName(k) + ' · ' + $('p-ctx').selectedOptions[0].textContent : 'Esa combinación no está en la librería de este formato.';
+    $('p-msg').textContent = k ? keyName(k) + ' · ' + $('p-ctx').selectedOptions[0].textContent : 'That combination is not in the library for this format.';
   };
   ty.onchange = () => sub(1); v1.onchange = () => sub(2); v2.onchange = () => sub(3); he.onchange = () => sub(4); st.onchange = () => sub(5);
   sub(0);
@@ -2243,7 +2243,7 @@ function pickInit() {
 // play a past hand again: same settings and seed, so the seats, cards and board are the same
 function replay(d) {
   REPLAY = d; const keep = Object.assign({}, SET); Object.assign(SET, { focus: '' }, d.cfg, { ctx: d.cfg.ctx });
-  const go = () => { HANDS = parseHands(SET.hands).list; startHand(d.seed, !!d.sub); Object.assign(SET, keep); HANDS = parseHands(SET.hands).list; window.scrollTo({ top: 0, behavior: 'smooth' }); log('Repites una mano en la que fallaste: ' + d.choice + ' (' + { pre: 'preflop', flop: 'flop', turn: 'turn', river: 'river' }[d.street] + ').', 'st'); };
+  const go = () => { HANDS = parseHands(SET.hands).list; startHand(d.seed, !!d.sub); Object.assign(SET, keep); HANDS = parseHands(SET.hands).list; window.scrollTo({ top: 0, behavior: 'smooth' }); log('You are replaying a hand you got wrong: ' + d.choice + ' (' + { pre: 'preflop', flop: 'flop', turn: 'turn', river: 'river' }[d.street] + ').', 'st'); };
   LIBKEY = d.cfg.ctx;
   if (LIB[LIBKEY]) go(); else fetch('/data/lib-' + LIBKEY + '.json').then(r => r.json()).then(x => { LIB[LIBKEY] = x; go(); });
 }
@@ -2251,27 +2251,27 @@ function loadLib() {
   LIBKEY = SET.ctx;
   $('p-ctx').value = LIBKEY;
   if (LIB[LIBKEY]) { fillStacks(); pickBuild(true); startHand(); return; }
-  setActions([], 'Cargando las tablas de ' + $('s-ctx').selectedOptions[0].textContent + '…');
+  setActions([], 'Loading the charts for ' + $('s-ctx').selectedOptions[0].textContent + '…');
   fetch('/data/lib-' + LIBKEY + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { LIB[LIBKEY] = d; fillStacks(); pickBuild(true); startHand(); })
-    .catch(() => setActions([{ label: 'Reintentar', cls: 'pri', fn: loadLib }], 'No he podido cargar las tablas. Reintenta.'));
+    .catch(() => setActions([{ label: 'Try again', cls: 'pri', fn: loadLib }], 'I couldn\'t load the charts. Try again.'));
 }
 // ------------------------------------------------------------------ your real hands as exercises
 // The decisions of your real heads-up postflop hands, reviewed with this same solver (post_gto.js): the same spot with
 // your exact cards, the EV of every action and what the equilibrium does. Errors come up more often than correct ones.
 let REAL = null;
-const RV = s => s === 'fish' ? 'recreativo' : TYPES[s] ? TNAME(s) : 'sin perfil';
+const RV = s => s === 'fish' ? 'recreativo' : TYPES[s] ? TNAME(s) : 'no profile';
 function realLine(sp) {
   const H = POS[sp.hp], V = POS[sp.vp], agg = sp.ha === 'raise' ? H : sp.va === 'raise' ? V : null, oth = agg === H ? V : H;
-  if (sp.line === '3bp') return (agg || H) + ' resube (3-bet) y ' + (agg === H ? V : H) + ' paga';
-  if (sp.line === 'limp') return (sp.ha === 'limp' ? H : V) + ' hace limp y ' + (sp.ha === 'limp' ? V : H) + ' pasa';
-  if (sp.line === 'limp-raise') return (agg === H ? V : H) + ' hace limp, ' + (agg || V) + ' sube y ' + (agg === H ? V : H) + ' paga';
-  return (agg || V) + ' abre y ' + oth + ' paga';
+  if (sp.line === '3bp') return (agg || H) + ' 3-bets and ' + (agg === H ? V : H) + ' calls';
+  if (sp.line === 'limp') return (sp.ha === 'limp' ? H : V) + ' limps and ' + (sp.ha === 'limp' ? V : H) + ' checks';
+  if (sp.line === 'limp-raise') return (agg === H ? V : H) + ' limps, ' + (agg || V) + ' raises and ' + (agg === H ? V : H) + ' calls';
+  return (agg || V) + ' opens and ' + oth + ' calls';
 }
 function realTok(sp, t) {
   const me = t[0] === 1, a = t[1], b = t[2], ai = t[3] ? ' (all-in)' : '';
-  const w = me ? { check: 'pasas', bet: 'apuestas ' + f1(b) + ' bb', call: 'pagas ' + f1(b) + ' bb', raise: 'subes a ' + f1(b) + ' bb', fold: 'foldeas' }
-    : { check: 'pasa', bet: 'apuesta ' + f1(b) + ' bb', call: 'paga ' + f1(b) + ' bb', raise: 'sube a ' + f1(b) + ' bb', fold: 'foldea' };
-  return (me ? 'tú ' : 'él ') + (w[a] || a) + ai;
+  const w = me ? { check: 'pasas', bet: 'bets ' + f1(b) + ' bb', call: 'you call ' + f1(b) + ' bb', raise: 'you raise to ' + f1(b) + ' bb', fold: 'foldeas' }
+    : { check: 'pasa', bet: 'bets ' + f1(b) + ' bb', call: 'calls ' + f1(b) + ' bb', raise: 'raises to ' + f1(b) + ' bb', fold: 'foldea' };
+  return (me ? 'you ' : 'him ') + (w[a] || a) + ai;
 }
 function realPool() { const f = SET.realf || ''; return f ? REAL.filter(s => s.fk === f) : REAL; }
 function realNext() {
@@ -2283,35 +2283,35 @@ function realNext() {
 }
 function startReal() {
   if (!REAL) {
-    setActions([], 'Cargando tus manos reales…');
+    setActions([], 'Loading your real hands…');
     fetch('/data/real_spots.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { REAL = d.filter(s => s.acts && s.acts.length > 1); REAL.forEach(s => { s.fk = s.st + '|' + (s.acts.some(a => a[0] === 'fold') ? 'facing' : 'first'); }); startReal(); })
-      .catch(() => setActions([{ label: 'Reintentar', cls: 'pri', fn: startReal }], 'Todavía no he podido cargar tus manos reales revisadas.'));
+      .catch(() => setActions([{ label: 'Try again', cls: 'pri', fn: startReal }], 'I still couldn\'t load your reviewed real hands.'));
     return;
   }
-  if (!REAL.length) { setActions([], 'Aún no hay decisiones reales revisadas.'); return; }
+  if (!REAL.length) { setActions([], 'No real decisions reviewed yet.'); return; }
   const fsel = $('rb-filter'); fsel.value = SET.realf || '';
   if (!fsel.dataset.bound) { fsel.dataset.bound = 1; fsel.addEventListener('change', () => { SET.realf = fsel.value; store.set('set', SET); startReal(); }); }
   if (!realPool().length) { SET.realf = ''; fsel.value = ''; }
   { const pool = realPool(), dn = store.get('real', {}), seen = pool.filter(s => dn[s.id]), okS = seen.filter(s => dn[s.id][2] === 'ok').length, errs = pool.filter(s => s.v !== 'ok').length;
-    $('rb-count').textContent = pool.length + ' decisiones (' + errs + ' fallaste en la partida)' + (seen.length ? ' · llevas ' + seen.length + ', aciertas el ' + pc(okS / seen.length) : ''); }
+    $('rb-count').textContent = pool.length + ' decisions (' + errs + ' you missed in a game)' + (seen.length ? ' · you\'ve put in ' + seen.length + ', you are right ' + pc(okS / seen.length) : ''); }
   const sp = realNext(), last = sp.s[sp.s.length - 1], STN = { flop: 'Flop', turn: 'Turn', river: 'River' };
   const c = [0, 0]; last.t.forEach(t => { const p = t[0] ? 0 : 1; if (t[1] === 'raise') c[p] = t[2]; else if (t[1] === 'bet' || t[1] === 'call') c[p] += t[2]; });
   const toCall = Math.max(0, c[1] - c[0]), potNow = last.p + c[0] + c[1];
-  $('stake').textContent = 'Tu mano real · ' + sp.tour + ' · ' + sp.d.split('-').reverse().join('/') + ' · stack efectivo ' + f1(sp.S) + ' bb al empezar la mano';
+  $('stake').textContent = 'Your real hand · ' + sp.tour + ' · ' + sp.d.split('-').reverse().join('/') + ' · effective stack ' + f1(sp.S) + ' bb at the start of the hand';
   $('rb-board').innerHTML = last.b.map(x => cardHTML(x)).join('');
   $('rb-hand').innerHTML = sp.c.map(x => cardHTML(x)).join('');
-  $('rb-info').textContent = 'Tú en ' + POS[sp.hp] + (sp.hip ? ' (en posición)' : ' (fuera de posición)') + ' contra ' + POS[sp.vp] + ', ' + RV(sp.vk);
-  $('rb-pot').textContent = 'Bote ' + f1(potNow) + ' bb' + (toCall > 0 ? ' · te toca pagar ' + f1(toCall) + ' bb' : '') + ' · te quedan ' + f1(last.e - c[0]) + ' bb';
-  const lines = ['<div class="st"><b>Mano real</b> · ' + sp.tour + ' · tú en ' + POS[sp.hp] + ' con ' + sp.c.map(ctext).join(' ') + '</div>', '<div>Preflop: ' + realLine(sp) + '.</div>'];
-  sp.s.forEach((s, k) => lines.push('<div>' + STN[['flop', 'turn', 'river'][k]] + ' ' + s.b.slice(k === 0 ? 0 : 2 + k).map(ctext).join(' ') + ' (bote ' + f1(s.p) + ' bb): ' + (s.t.length ? s.t.map(t => realTok(sp, t)).join(', ') : '') + (k === sp.s.length - 1 ? (s.t.length ? ', ' : '') + '<b>¿tú?</b>' : '') + '</div>'));
+  $('rb-info').textContent = 'You in ' + POS[sp.hp] + (sp.hip ? ' (in position)' : ' (out of position)') + ' vs ' + POS[sp.vp] + ', ' + RV(sp.vk);
+  $('rb-pot').textContent = 'Pot ' + f1(potNow) + ' bb' + (toCall > 0 ? ' · to call ' + f1(toCall) + ' bb' : '') + ' · you have left ' + f1(last.e - c[0]) + ' bb';
+  const lines = ['<div class="st"><b>Real hand</b> · ' + sp.tour + ' · you in ' + POS[sp.hp] + ' with ' + sp.c.map(ctext).join(' ') + '</div>', '<div>Preflop: ' + realLine(sp) + '.</div>'];
+  sp.s.forEach((s, k) => lines.push('<div>' + STN[['flop', 'turn', 'river'][k]] + ' ' + s.b.slice(k === 0 ? 0 : 2 + k).map(ctext).join(' ') + ' (pot ' + f1(s.p) + ' bb): ' + (s.t.length ? s.t.map(t => realTok(sp, t)).join(', ') : '') + (k === sp.s.length - 1 ? (s.t.length ? ', ' : '') + '<b>you?</b>' : '') + '</div>'));
   $('log').innerHTML = lines.join(''); $('log').scrollTop = 1e6;
   const lab = a => { const n = a[0], amt = a[3], allin = amt >= last.e - 0.01;
-    return n === 'call' ? 'Pagar ' + f1(toCall) + ' bb' : n === 'raise' ? (allin ? 'Subir all-in (' + f1(amt) + ' bb)' : 'Subir a ' + f1(amt) + ' bb') : n === 'allin' ? 'All-in (' + f1(amt) + ' bb)' :
-      /^bet/.test(n) ? 'Apostar ' + n.slice(3) + ' % (' + f1(amt) + ' bb)' : { check: 'Check', fold: 'Fold' }[n] || n; };
+    return n === 'call' ? 'Call ' + f1(toCall) + ' bb' : n === 'raise' ? (allin ? 'Raise all-in (' + f1(amt) + ' bb)' : 'Raise to ' + f1(amt) + ' bb') : n === 'allin' ? 'All-in (' + f1(amt) + ' bb)' :
+      /^bet/.test(n) ? 'Bet ' + n.slice(3) + ' % (' + f1(amt) + ' bb)' : { check: 'Check', fold: 'Fold' }[n] || n; };
   coachIdle();
   const done = store.get('real', {}), n = Object.keys(done).length, okN = Object.values(done).filter(x => x[2] === 'ok').length;
   setActions(sp.acts.map((a, i) => ({ label: lab(a), fn: () => realAnswer(sp, i, lab, potNow) })),
-    '<b>' + STN[sp.st] + '</b> · ¿qué haces? <span class="small">(' + (n ? n + ' repasadas, ' + okN + ' correctas' : 'tus decisiones reales, revisadas con el solver') + ')</span>');
+    '<b>' + STN[sp.st] + '</b> · what do you do? <span class="small">(' + (n ? n + ' reviewed, ' + okN + ' correct' : 'your real decisions, reviewed with the solver') + ')</span>');
 }
 function realAnswer(sp, i, lab, potNow) {
   const a = sp.acts[i], P = sp.pot, loss = Math.max(0, -a[2]);
@@ -2320,22 +2320,22 @@ function realAnswer(sp, i, lab, potNow) {
   if (SET.strat === 'pure') { const top = Math.max(...sp.acts.map(x => x[1])); v = a[1] >= top - 0.02 ? 'ok' : loss <= Math.max(T[2], T[3] * P) ? 'meh' : 'bad'; }
   const done = store.get('real', {}); done[sp.id] = [a[0], +loss.toFixed(2), v]; store.set('real', done);
   const bi = sp.acts.findIndex(x => x[2] === 0), ri = sp.acts.findIndex(x => x[0] === sp.did), mixed = sp.acts.filter(x => x[1] >= 0.15);
-  const rows = sp.acts.map((x, j) => '<tr class="' + (j === bi ? 'best ' : '') + (j === i ? 'mine' : '') + '"><td>' + lab(x) + (j === ri ? ' <span class="small">· lo que jugaste</span>' : '') + '</td><td>' + pc(x[1]) + '</td><td>' + (j === bi ? 'mejor' : '−' + f1(-x[2])) + '</td></tr>').join('');
+  const rows = sp.acts.map((x, j) => '<tr class="' + (j === bi ? 'best ' : '') + (j === i ? 'mine' : '') + '"><td>' + lab(x) + (j === ri ? ' <span class="small">· what you played</span>' : '') + '</td><td>' + pc(x[1]) + '</td><td>' + (j === bi ? 'best' : '−' + f1(-x[2])) + '</td></tr>').join('');
   const real = ri >= 0 ? sp.acts[ri] : null;
-  $('coach').innerHTML = '<div class="verdict"><span class="vchip ' + VCH[v][1] + '">' + VCH[v][0] + '</span><span class="sit">' + { flop: 'Flop', turn: 'Turn', river: 'River' }[sp.st] + ' · bote ' + f1(potNow) + ' bb</span></div>' +
-    '<p>' + (mixed.length > 1 ? 'La teoría mezcla con tu mano: ' + mixed.map(x => '<b>' + lab(x) + '</b> ' + pc(x[1])).join(', ') + '.' : 'Según la teoría (GTO) lo mejor con tu mano es <b>' + lab(sp.acts[bi]) + '</b>.') +
-    (loss > 0.05 && v !== 'ok' ? ' Tu respuesta pierde <b>' + f1(loss) + ' bb</b> frente al equilibrio.' : '') + '</p>' +
-    (real ? '<p>En la partida jugaste <b>' + lab(real) + '</b>' + (sp.v === 'ok' ? ', que era correcto.' : ' y perdiste ' + f1(sp.loss) + ' bb de EV frente al equilibrio.') + (ri === i ? ' Hoy has repetido la misma jugada.' : '') + '</p>' : '') +
-    '<div style="overflow-x:auto"><table class="ev"><tr><th>Acción (GTO)</th><th>Con tu mano</th><th>Diferencia</th></tr>' + rows + '</table></div>' +
-    '<p class="small" style="margin-top:6px">Revisado con el mismo solver del simulador: rangos de teoría de la librería preflop para la línea de cada uno y el equilibrio calle a calle. Las apuestas reales se asignan al tamaño más cercano del árbol. Rival en la partida: ' + RV(sp.vk) + '.</p>';
+  $('coach').innerHTML = '<div class="verdict"><span class="vchip ' + VCH[v][1] + '">' + VCH[v][0] + '</span><span class="sit">' + { flop: 'Flop', turn: 'Turn', river: 'River' }[sp.st] + ' · pot ' + f1(potNow) + ' bb</span></div>' +
+    '<p>' + (mixed.length > 1 ? 'Theory mixes with your hand: ' + mixed.map(x => '<b>' + lab(x) + '</b> ' + pc(x[1])).join(', ') + '.' : 'According to theory (GTO) the best play with your hand is <b>' + lab(sp.acts[bi]) + '</b>.') +
+    (loss > 0.05 && v !== 'ok' ? ' Your answer loses <b>' + f1(loss) + ' bb</b> against equilibrium.' : '') + '</p>' +
+    (real ? '<p>In the game you played <b>' + lab(real) + '</b>' + (sp.v === 'ok' ? ', which was correct.' : ' and you lost ' + f1(sp.loss) + ' bb of EV against equilibrium.') + (ri === i ? ' Today you repeated the same play.' : '') + '</p>' : '') +
+    '<div style="overflow-x:auto"><table class="ev"><tr><th>Action (GTO)</th><th>With your hand</th><th>Difference</th></tr>' + rows + '</table></div>' +
+    '<p class="small" style="margin-top:6px">Reviewed with the same solver as the simulator: theory ranges from the preflop library for each player\'s line and the equilibrium street by street. Real bets are mapped to the nearest size in the tree. Villain in the game: ' + RV(sp.vk) + '.</p>';
   $('rangebox').hidden = true;
-  setActions([{ label: 'Siguiente mano', cls: 'pri', fn: startReal }], VCH[v][0] + ': ' + lab(a) + (v === 'ok' ? '' : ' · mejor: ' + lab(sp.acts[bi])));
+  setActions([{ label: 'Next hand', cls: 'pri', fn: startReal }], VCH[v][0] + ': ' + lab(a) + (v === 'ok' ? '' : ' · best: ' + lab(sp.acts[bi])));
 }
 function bindSettings() {
   const map = { 's-ctx': 'ctx', 's-stack': 'stack', 's-stackx': 'stackx', 's-pos': 'pos', 's-mix': 'mix', 's-mode': 'mode', 's-table': 'table', 's-hud': 'hud' };
   $('s-newtable').addEventListener('click', () => { TABLE = newTable(); saveTable(); SET.table = 'fixed'; $('s-table').value = 'fixed'; store.set('set', SET); renderReads(); startHand(); });
   $('s-table').addEventListener('change', () => { if (SET.table === 'fixed' && !TABLE) { TABLE = newTable(); saveTable(); } renderReads(); });
-  const hi = $('s-hands'); hi.value = SET.hands || ''; const ph = () => { const r = parseHands(hi.value); HANDS = r.list; $('s-hands-msg').textContent = hi.value.trim() ? (r.list.length ? r.list.length + ' manos' : 'No reconozco esas manos') + (r.bad.length ? ' · no entiendo: ' + r.bad.join(' ') : '') : ''; };
+  const hi = $('s-hands'); hi.value = SET.hands || ''; const ph = () => { const r = parseHands(hi.value); HANDS = r.list; $('s-hands-msg').textContent = hi.value.trim() ? (r.list.length ? r.list.length + ' hands' : 'I don\'t recognise those hands') + (r.bad.length ? ' · I don\'t understand: ' + r.bad.join(' ') : '') : ''; };
   ph(); hi.addEventListener('change', () => { SET.hands = hi.value; store.set('set', SET); ph(); startHand(); });
   Object.entries(map).forEach(([id, k]) => { const e = $(id); e.value = String(SET[k]); e.addEventListener('change', () => { SET[k] = e.value; store.set('set', SET); if (k === 'ctx') loadLib(); else startHand(); }); });
   $('s-strat').value = SET.strat || 'gto'; $('s-strat').addEventListener('change', e => { SET.strat = e.target.value; store.set('set', SET); }); $('s-easy').checked = SET.easy; $('s-easy').addEventListener('change', e => { SET.easy = e.target.checked; store.set('set', SET); });
@@ -2350,7 +2350,7 @@ document.addEventListener('keydown', e => {
   else if ((e.key === 'Enter' || e.key === ' ') && bs[0].dataset.next) { e.preventDefault(); bs[0].click(); }
 });
 bindSettings(); pickInit(); renderSess();
-fetch('/data/model.json').then(r => r.json()).then(d => { M = d; prepModel(); prepProfiles(); renderPrinciples(); renderSess(); setFocus(SET.focus); if (SET.table === 'fixed' && !TABLE) { TABLE = newTable(); saveTable(); } renderReads(); loadLib(); }).catch(() => { $('coach').innerHTML = '<p>No he podido cargar el modelo de rivales. Recarga la página.</p>'; });
+fetch('/data/model.json').then(r => r.json()).then(d => { M = d; prepModel(); prepProfiles(); renderPrinciples(); renderSess(); setFocus(SET.focus); if (SET.table === 'fixed' && !TABLE) { TABLE = newTable(); saveTable(); } renderReads(); loadLib(); }).catch(() => { $('coach').innerHTML = '<p>I couldn\'t load the villain model. Reload the page.</p>'; });
 window.SIM = { g: () => G, cal: () => CAL, model: () => M, genPlayer, prePolicy, CMB, solverCore, solverCall, COMBOS, NC, dbg: () => { const cls = new Float32Array(169); let tot = 0; for (let i = 0; i < NC; i++) { cls[COMBOS[i][2]] += G.vw[i]; tot += G.vw[i]; } const top = [...cls.keys()].filter(k => cls[k] > 0).sort((a, b) => cls[b] - cls[a]).slice(0, 25).map(k => N[k] + ':' + cls[k].toFixed(1)); return { key: G.sc.key, now: G.key, hero: G.seats[G.hp].cards.map(ctext).join(''), board: G.board.map(ctext).join(''), vill: POS[G.vill] + ' ' + G.seats[G.vill].type, tot: tot.toFixed(1), top, three: G.threeBetPot, iso: G.isoPot, limp: G.limpPot, aggr: G.aggr }; }, start: () => startHand(), get G() { return G; }, evalCards, ev2, heroOptions, act: i => { const b = $('actions').querySelectorAll('button'); if (b[i]) b[i].click(); } };
 })();
 </script>
