@@ -2,7 +2,7 @@
 :root {
   --bg: #0f0f0f; --bg2: #161616; --card: #1a1a1a; --ink: #ffffff; --ink2: #c9c9c9; --muted: #9a9a9a; --line: rgba(255, 255, 255, .12);
   --felt: #1f4a3d; --felt2: #12261f; --on-felt: #eef6f2; --brass: #dafa9c; --brass-ink: #0f0f0f; --accent: #dafa9c; --brass-text: #dafa9c;
-  --raise: #c8432c; --call: #287f4f; --fold: #34383a; --allin: #c23a70; --limp: #d9a93a; --good: #7fd49a; --warn: #e6b450; --bad: #ff8a7a;
+  --raise: #c8432c; --call: #287f4f; --fold: #34383a; --allin: #c23a70; --limp: #d9a93a; --check: #4f7a99; --good: #7fd49a; --warn: #e6b450; --bad: #ff8a7a;
   --shadow: none;
   --display: 'Host Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif; --body: 'Host Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif; --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
   --r: 12px; --max: 1280px; color-scheme: dark;

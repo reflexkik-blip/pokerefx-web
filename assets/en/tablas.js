@@ -20,7 +20,7 @@
   ];
   function keyName(key) {
     const [h, p, v] = key.split('|'); const P = POS[+p]; const vs = (v || '').split(',').filter(x => x !== '').map(x => POS[+x]);
-    return ({ '': 'Open from ' + P, R: P + ' vs open from ' + vs[0], ROL: P + ' vs limp from ' + vs[0], L: 'BB vs the SB limp', S: P + ' vs all-in from ' + vs[0],
+    return ({ '': 'Open from ' + P, R: P + ' vs open from ' + vs[0], ROL: P + ' vs limp from ' + vs[0], L: P + ' vs limp from ' + vs[0], S: P + ' vs all-in from ' + vs[0],
       SQZ: P + ' vs open from ' + vs[0] + ' and call from ' + vs[1], OVC: P + ' vs all-in from ' + vs[0] + ' and call from ' + vs[1], R3: P + ' vs 3-bet from ' + vs[0], RJ: P + ' vs 3-bet all-in from ' + vs[0],
       R34: P + ' vs 4-bet from ' + vs[0], R3J: P + ' vs 4-bet all-in from ' + vs[0], R34J: P + ' vs 5-bet all-in from ' + vs[0], ROL3: P + ' vs limp-reraise from ' + vs[0], ROLJ: P + ' vs limp and all-in from ' + vs[0],
       LR: 'SB: limp and the BB raises', LJ: 'SB: limp and the BB shoves', LRJ: 'BB: you raise the limp and the SB shoves', LR3: 'BB: you raise the limp and the SB 3-bets', LR3J: 'SB: you 3-bet and the BB shoves',
@@ -35,7 +35,9 @@
     return sp;
   }
   const kind = c => c === 'F' ? 'F' : c === 'C' ? 'C' : c === 'L' ? 'L' : c === 'A' ? 'A' : 'R';
-  const actName = c => c === 'F' ? 'Fold' : c === 'C' ? 'Call' : c === 'L' ? 'Limp' : c === 'A' ? 'All-in' : 'Raise to ' + c.slice(1).replace('.', '.') + ' bb';
+  // CHK: the BB facing only limps checks rather than calls (set in draw for the current spot)
+  let CHK = false;
+  const actName = c => c === 'F' ? 'Fold' : c === 'C' ? (CHK ? 'Check' : 'Call') : c === 'L' ? 'Limp' : c === 'A' ? 'All-in' : 'Raise to ' + c.slice(1).replace('.', '.') + ' bb';
   const COLOR = { F: 'var(--fold)', C: 'var(--call)', L: 'var(--limp)', A: 'var(--allin)', R: 'var(--raise)' };
   const st = FP.store, LIB = {};
   const S = Object.assign({ ctx: 'chipev-eq', stack: 25, fam: 'open', hero: 3, vil: null, key: null, filter: null, pure: false }, st.get('tablas2', {}));
@@ -94,6 +96,7 @@
   function main(k) { let b = 0; sp.F[k].forEach((f, a) => { if (f > sp.F[k][b]) b = a; }); return b; }
   function draw() {
     sp = decode(lib()[S.stack][S.key]);
+    CHK = /^(L|ROL)\|5\|/.test(S.key); COLOR.C = CHK ? 'var(--check)' : 'var(--call)';
     const tot = sp.ac.map(() => 0); let all = 0;
     for (let k = 0; k < 169; k++) { const w = sp.W[k] * CMB[k]; all += w; if (S.pure) tot[main(k)] += w; else sp.F[k].forEach((f, a) => tot[a] += f * w); }
     $('t-title').textContent = keyName(S.key) + ' · ' + S.stack + ' bb';

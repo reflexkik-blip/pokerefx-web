@@ -6,7 +6,7 @@
   const $ = id => document.getElementById(id), box = $('demo');
   if (!box) return;
   const kind = c => c === 'F' ? 'F' : c === 'C' ? 'C' : c === 'L' ? 'L' : c === 'A' ? 'A' : 'R';
-  const name = c => ({ F: 'Fold', C: 'Call', L: 'Limp', A: 'All-in' })[c] || 'Raise to ' + c.slice(1).replace('.', '.');
+  const name = (c, sp) => c === 'C' && sp && (/^bb-vs-limp/.test(sp.slug || '') || /^BB (contra limp|vs (the )?SB limp|vs limp)/.test(sp.t || '')) ? 'Check' : ({ F: 'Fold', C: 'Call', L: 'Limp', A: 'All-in' })[c] || 'Raise to ' + c.slice(1).replace('.', '.');
   const COL = { F: 'var(--k-F)', C: 'var(--k-C)', L: 'var(--k-L)', A: 'var(--k-A)', R: 'var(--k-R)' };
   let D = null, cur = null, score = [0, 0];
   const rnd = n => Math.floor(Math.random() * n);
@@ -39,7 +39,7 @@
       if (p === hero) { st = 'You'; cls += ' me'; } else if (p === vil) { st = va; cls += ' on'; } else if (pi < h && p !== 'SB' && p !== 'BB') { st = 'Fold'; cls += ' out'; } else if (p === 'SB' && pi < h) { st = 'Fold'; cls += ' out'; } else st = p === 'SB' ? '0,5' : p === 'BB' ? '1' : '';
       seats += '<span class="' + cls + '"><b>' + p + '</b>' + (st ? '<em>' + st + '</em>' : '') + '</span>';
     }
-    return '<div class="tbl" aria-hidden="true"><div class="felt"><span class="btnd">D</span><div class="dc">' + cards.map(card).join('') + '</div></div>' + seats + '</div>';
+    return '<div class="tbl" aria-hidden="true"><div class="felt"><div class="dc">' + cards.map(card).join('') + '</div></div><span class="btnd d' + dslot + '">D</span>' + seats + '</div>';
   }
   function render(choice) {
     const { sp, k, cards } = cur, f = sp.F[k];
@@ -49,12 +49,12 @@
       const ok = fr >= .5 || choice === best, mix = !ok && fr >= .15;
       score[1]++; if (ok) score[0]++;
       v = '<div class="dv ' + (ok ? 'ok' : mix ? 'mx' : 'ko') + '"><b>' + (ok ? 'Correct' : mix ? 'Acceptable' : 'Mistake') + '</b> — the solver with ' + N[k] + ': ' +
-        sp.ac.map((c, a) => f[a] > .005 ? name(c) + ' ' + Math.round(100 * f[a]) + '%' : '').filter(Boolean).join(' · ') + '</div>' +
+        sp.ac.map((c, a) => f[a] > .005 ? name(c, sp) + ' ' + Math.round(100 * f[a]) + '%' : '').filter(Boolean).join(' · ') + '</div>' +
         grid(sp, k) + '<div class="acts"><button class="btn btn--secondary" type="button" id="dnext">Deal another hand</button><a class="link" href="rangos/' + sp.slug + '/">See the full chart</a></div>';
     }
     box.innerHTML = '<div class="dh"><span class="chip2">ChipEV · ' + sp.S + ' bb</span><span class="small2">' + (score[1] ? 'Correct ' + score[0] + '/' + score[1] : 'Blinds 0.5/1 · ante 1') + '</span></div>' +
       table(sp, cards) + '<p class="dt">' + sp.t + '</p><p class="small2">' + sp.sub + ' What do you do?</p>' +
-      (choice == null ? '<div class="acts">' + sp.ac.map((c, a) => '<button class="act" type="button" data-a="' + a + '" style="--c:' + COL[kind(c)] + '">' + name(c) + '</button>').join('') + '</div>' : v);
+      (choice == null ? '<div class="acts">' + sp.ac.map((c, a) => '<button class="act" type="button" data-a="' + a + '" style="--c:' + (name(c, sp) === 'Check' ? '#4f7a99' : COL[kind(c)]) + '">' + name(c, sp) + '</button>').join('') + '</div>' : v);
     box.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => render(+b.dataset.a)));
     const nx = $('dnext'); if (nx) nx.addEventListener('click', deal);
   }
@@ -66,7 +66,7 @@
   const box = document.getElementById('daily'); if (!box) return;
   const RK = 'AKQJT98765432', N = []; for (let i = 0; i < 13; i++) for (let j = 0; j < 13; j++) N.push(i === j ? RK[i] + RK[j] : i < j ? RK[i] + RK[j] + 's' : RK[j] + RK[i] + 'o');
   const kind = c => c === 'F' ? 'F' : c === 'C' ? 'C' : c === 'L' ? 'L' : c === 'A' ? 'A' : 'R';
-  const name = c => ({ F: 'Fold', C: 'Call', L: 'Limp', A: 'All-in' })[c] || 'Raise to ' + c.slice(1).replace('.', '.');
+  const name = (c, sp) => c === 'C' && sp && (/^bb-vs-limp/.test(sp.slug || '') || /^BB (contra limp|vs (the )?SB limp|vs limp)/.test(sp.t || '')) ? 'Check' : ({ F: 'Fold', C: 'Call', L: 'Limp', A: 'All-in' })[c] || 'Raise to ' + c.slice(1).replace('.', '.');
   const COL = { F: 'var(--k-F)', C: 'var(--k-C)', L: 'var(--k-L)', A: 'var(--k-A)', R: 'var(--k-R)' };
   const d = new Date(), key = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
   let seed = key; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
@@ -93,11 +93,11 @@
     box.innerHTML = '<div class="row" style="justify-content:space-between;align-items:center"><span class="tag">Daily challenge · ' + (i + 1) + '/10</span><span class="small">' + res.map(x => x ? '🟩' : '🟥').join('') + '</span></div>' +
       '<h3 style="margin:10px 0 2px">' + sp.t + ' · ' + sp.S + ' bb</h3><p class="small" style="margin:0">' + sp.sub + '</p>' +
       '<div class="dc" style="margin:12px 0">' + c.map(([r, s]) => '<span class="pc ' + s[1] + '">' + (r === 'T' ? '10' : r) + '<small>' + s[0] + '</small></span>').join('') + '</div>' +
-      '<div class="row">' + sp.ac.map((a, j) => '<button class="act" type="button" data-a="' + j + '" style="--c:' + COL[kind(a)] + '">' + name(a) + '</button>').join('') + '</div><p class="small" id="dl-r" style="min-height:1.4em;margin-top:8px"></p>';
+      '<div class="row">' + sp.ac.map((a, j) => '<button class="act" type="button" data-a="' + j + '" style="--c:' + (name(a, sp) === 'Check' ? '#4f7a99' : COL[kind(a)]) + '">' + name(a, sp) + '</button>').join('') + '</div><p class="small" id="dl-r" style="min-height:1.4em;margin-top:8px"></p>';
     box.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => {
       const f = sp.F[k], a = +b.dataset.a; let m = 0; f.forEach((v, j) => { if (v > f[m]) m = j; });
       const ok = f[a] >= .25 || a === m; res.push(ok);
-      document.getElementById('dl-r').textContent = (ok ? '✓ Correct. ' : '✗ ') + 'Solver: ' + sp.ac.map((x, j) => f[j] > .005 ? name(x) + ' ' + Math.round(100 * f[j]) + '%' : '').filter(Boolean).join(' · ');
+      document.getElementById('dl-r').textContent = (ok ? '✓ Correct. ' : '✗ ') + 'Solver: ' + sp.ac.map((x, j) => f[j] > .005 ? name(x, sp) + ' ' + Math.round(100 * f[j]) + '%' : '').filter(Boolean).join(' · ');
       box.querySelectorAll('[data-a]').forEach(x => { x.disabled = true; });
       i++; setTimeout(show, ok ? 1000 : 2200);
     }));
