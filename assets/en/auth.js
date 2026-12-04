@@ -51,6 +51,14 @@
     box.querySelector('b').textContent = user.email || '';
     $('acc-sync').addEventListener('click', async () => { $('acc-cmsg').textContent = 'Sincronizando…'; await sync(); $('acc-cmsg').textContent = 'Progress saved in the cloud.'; });
     $('acc-out').addEventListener('click', async () => { await sb.auth.signOut(); try { localStorage.removeItem('fp.plan'); } catch (e) { /* storage blocked */ } location.reload(); });
+    // Email news opt-in: unticked by default (GDPR). Saved in fp.news, which travels with the synced progress.
+    let news = null; try { news = JSON.parse(localStorage.getItem('fp.news') || 'null'); } catch (e) { /* storage blocked */ }
+    box.insertAdjacentHTML('beforeend', '<label class="small news-opt"><input type="checkbox" id="acc-news"> ' + 'Send me PokerEFX news by email: new tools and guides, at most twice a month. You can unsubscribe at any time.' + '</label>');
+    $('acc-news').checked = !!(news && news.opt);
+    $('acc-news').addEventListener('change', async ev => {
+      try { localStorage.setItem('fp.news', JSON.stringify({ opt: ev.target.checked, at: new Date().toISOString(), lang: document.documentElement.lang || 'es' })); } catch (e) { /* storage blocked */ }
+      $('acc-cmsg').textContent = 'Saving your preference…'; await sync(); $('acc-cmsg').textContent = ev.target.checked ? 'Done: we\'ll let you know about what\'s new.' : 'Done: we won\'t send you news.';
+    });
   }
   function plans(p) {
     const box = $('acc-plans'); if (!box) return;

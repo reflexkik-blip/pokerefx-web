@@ -436,3 +436,5 @@ body:has(header.top) .card:not(.back) { background: #ffffff !important; border-c
 body:has(header.top) { --s-s: #e8e8e8; --s-c: #4cc17a; --s-h: #ff6b5c; --s-d: #6aa0ff }
 body:has(header.top) .card:not(.back) { --s-s: #141414; --s-c: #1f7a43; --s-h: #cf3626; --s-d: #2463c9 }
 .fp-lang { font-weight: 600 !important; letter-spacing: .02em }
+
+.news-opt{display:flex;gap:8px;align-items:flex-start;margin-top:14px;max-width:62ch;cursor:pointer}.news-opt input{margin-top:3px;accent-color:#dafa9c}
