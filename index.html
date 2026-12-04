@@ -177,6 +177,12 @@
   @media (min-width: 640px) and (max-width: 1023px) { .rcs .rc { grid-column: span 6 !important; } .rcs .mg { width: min(100%, 250px); } .rcs p { display: none; } #rangos .span-6.start-7 > p:not(:has(a)) { display: none; } }
   @media (max-width: 639px) { .footer__legal > span { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; } .footer__legal > span br { display: none; } #rangos .span-6.start-7 > p.muted { display: none; } .rcs p { display: none; } .rcs .rc { grid-column: span 6; } .flash { grid-template-columns: 110px 1fr; gap: 16px; } .app__side { display: none; } #daily { min-height: 460px; } #reto .stack-4 > p:not(:has(a)) { display: none; } #herramientas .card > p { display: none; } }
   @media (max-width: 1023px) { .app { grid-template-columns: 1fr; } .app__list { display: none; } }
+  /* Nothing is cut: each section is at least one screen tall but grows with its content (on short laptop
+     screens the hero quiz lost its answer buttons and the BTN chart lost its last rows) */
+  main > section, footer.closing { height: auto !important; min-height: calc(var(--h, 1) * 100vh); }
+  main > section > .wrap, footer.closing > .wrap { height: auto !important; }
+  main > section > .wrap > .fill, .group > .fill { flex: 0 0 auto !important; }
+  @media (max-width: 1023px) { .hero > .wrap > .hero-text { height: auto !important; } .hero--split .hero__media { flex: 0 0 auto !important; } }
   @media (max-width: 639px) { .app__open { grid-template-columns: 1fr; padding: 16px; } .rg i { font-size: 7px; } #herramientas .panel { --p-h: 200px; } .app__side .bar:nth-of-type(n+3) { display: none; } }
 </style>
 <link rel="alternate" hreflang="es" href="https://pokerefx.com/"><link rel="alternate" hreflang="en" href="https://pokerefx.com/en/"><link rel="alternate" hreflang="x-default" href="https://pokerefx.com/en/"></head>
