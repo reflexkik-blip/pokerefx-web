@@ -37,9 +37,9 @@
       const p = POS[(h + i) % 6], pi = POS.indexOf(p); if (p === 'BTN') dslot = i;
       let st = '', cls = 'seat ' + slots[i];
       if (p === hero) { st = 'Tú'; cls += ' me'; } else if (p === vil) { st = va; cls += ' on'; } else if (pi < h && p !== 'SB' && p !== 'BB') { st = 'Fold'; cls += ' out'; } else if (p === 'SB' && pi < h) { st = 'Fold'; cls += ' out'; } else st = p === 'SB' ? '0,5' : p === 'BB' ? '1' : '';
-      seats += '<span class="' + cls + '"><b>' + p + '</b>' + (st ? '<em>' + st + '</em>' : '') + '</span>';
+      seats += '<span class="' + cls + '"><b>' + p + (p === 'BTN' ? ' <i class="btnd" title="Botón del dealer">D</i>' : '') + '</b>' + (st ? '<em>' + st + '</em>' : '') + '</span>';
     }
-    return '<div class="tbl" aria-hidden="true"><div class="felt"><div class="dc">' + cards.map(card).join('') + '</div></div><span class="btnd d' + dslot + '">D</span>' + seats + '</div>';
+    return '<div class="tbl" aria-hidden="true"><div class="felt"><div class="dc">' + cards.map(card).join('') + '</div></div>' + seats + '</div>';
   }
   function render(choice) {
     const { sp, k, cards } = cur, f = sp.F[k];
