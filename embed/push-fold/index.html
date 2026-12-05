@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tabla push/fold gratis (widget) — PokerEFX</title>
+<meta name="description" content="Widget gratuito con la tabla push/fold de torneos de 2 a 14 ciegas, calculada con el solver de PokerEFX. Puedes ponerlo en tu web.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://pokerefx.com/aprende/rangos-push-fold.html">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0f0f0f;--card:#1a1a1a;--ink:#fff;--muted:#9a9a9a;--line:rgba(255,255,255,.12);--accent:#dafa9c;
+--raise:#c8432c;--call:#287f4f;--fold:#34383a;--allin:#c23a70;--limp:#d9a93a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif}
+.w{max-width:520px;margin:0 auto;padding:12px}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.hd b{font-size:15px}.hd span{color:var(--muted);font-size:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.ctl label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--muted);flex:1 1 140px}
+select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 8px;font:inherit}
+.rg{display:grid;grid-template-columns:repeat(13,1fr);gap:2px}
+.rg i{aspect-ratio:1;display:grid;place-items:center;border-radius:3px;font:600 clamp(7px,2.1vw,10.5px)/1 ui-monospace,Menlo,Consolas,monospace;font-style:normal;color:#fff}
+.rg i.F{background:var(--fold);color:#8f8f8f}.rg i.A{background:var(--allin)}.rg i.R{background:var(--raise)}.rg i.L{background:var(--limp);color:#2a1d05}.rg i.C{background:var(--call)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 4px;font-size:12px}
+.lg span{display:inline-flex;align-items:center;gap:5px}.lg s{width:10px;height:10px;border-radius:2px;display:inline-block}
+.ft{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--muted)}
+.ft a{color:var(--accent);text-underline-offset:2px}
+</style>
+<link rel="alternate" hreflang="es" href="https://pokerefx.com/embed/push-fold/"><link rel="alternate" hreflang="en" href="https://pokerefx.com/en/embed/push-fold/"><link rel="alternate" hreflang="x-default" href="https://pokerefx.com/en/embed/push-fold/"></head>
+<body>
+<div class="w">
+  <div class="hd"><b id="e-title">Tabla push/fold</b><span id="e-sub">ChipEV · 6-max · ante 1 bb</span></div>
+  <div class="ctl">
+    <label><span id="e-lpos">Situación</span><select id="e-pos"></select></label>
+    <label><span id="e-lstack">Stack efectivo</span><select id="e-stack"></select></label>
+  </div>
+  <div class="rg" id="e-grid" role="img" aria-label="Tabla 13x13 de manos"></div>
+  <div class="lg" id="e-legend"></div>
+  <div class="ft"><span>+18 · <span id="e-resp">juega con responsabilidad</span></span><a id="e-link" href="https://pokerefx.com/aprende/rangos-push-fold.html" target="_blank" rel="noopener">PokerEFX · tablas preflop gratis</a></div>
+</div>
+<script src="/assets/embed.js"></script>
+</body>
+</html>
