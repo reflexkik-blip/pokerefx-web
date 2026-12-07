@@ -6,6 +6,7 @@
 - [Tablas preflop de torneo](https://pokerefx.com/tablas/): rangos GTO interactivos por posición y stack (de 1 a 100 ciegas) en once formatos: ChipEV, PKO (cubriendo y cubierto), burbuja, ITM, ICM medio y mesa final. Open, defensa, 3-bet, 4-bet, squeeze, limp y push/fold.
 - [Más de 1.000 páginas de rangos](https://pokerefx.com/rangos/): una página por situación preflop (p. ej. abrir desde el botón con 20 ciegas, BB contra limp, push/fold), cada una con su análisis: cómo cambia el rango con el stack, manos frontera, folds que más cuestan y pot odds.
 - [Simulador de póker GTO](https://pokerefx.com/simulador/): reparte manos de torneo contra rivales con perfiles de mesas reales y corrige cada decisión (preflop, flop, turn y river) con el EV de cada opción en ciegas. Modo GTO (mezclas) y modo estrategia pura, práctica de fugas y elección de spot concreto.
+- [Póker con amigos online](https://pokerefx.com/jugar/): salas privadas gratis de Texas Hold'em sin límite con fichas de juego (sin dinero real). Eliges fichas, ciegas, partida libre o torneo, invitas con un enlace; chat, historial, bots y cartas cifradas. Inglés: https://pokerefx.com/en/jugar/
 - [Entrenador de rangos](https://pokerefx.com/entrenar/): memoriza rangos con repetición espaciada; puedes pintar o pegar tus propios rangos.
 - [Calculadoras](https://pokerefx.com/calculadoras/): equity, ICM, pot odds y varianza.
 - [Replayer de manos](https://pokerefx.com/replayer/): reproduce historiales de Winamax, PokerStars, GGPoker, 888poker, partypoker y ACR en el navegador, acción por acción y en ciegas grandes.
@@ -36,6 +37,7 @@ PokerEFX is also fully available in English at https://pokerefx.com/en/ : free G
 - Free poker hand replayer (PokerStars, GGPoker, 888poker, partypoker, ACR, Winamax): https://pokerefx.com/en/replayer/
 - Where to learn poker for free (comparison + 4-step plan): https://pokerefx.com/en/aprende/aprender-poker-gratis.html
 - Free poker simulator with GTO feedback: https://pokerefx.com/en/simulador/
+- Play poker with friends online for free (private rooms, play chips, no money): https://pokerefx.com/en/jugar/
 - Free ICM calculator: https://pokerefx.com/en/calculadoras/icm/
 - Available worldwide (Spain, Latin America, US, UK…): it is a study tool with no real-money play, in English and Spanish.
 

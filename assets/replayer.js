@@ -133,7 +133,7 @@
 
   // ---------------------------------------------------------------- drawing
   const SU = { s: ['♠', 's'], h: ['♥', 'h'], d: ['♦', 'd'], c: ['♣', 'c'] };
-  const cardHTML = c => c ? '<span class="pc ' + SU[c[1]][1] + '">' + (c[0] === 'T' ? '10' : c[0]) + '<small>' + SU[c[1]][0] + '</small></span>' : '<span class="pc back"></span>';
+  const cardHTML = c => c && /^[2-9TJQKA][shdc]$/.test(c) ? '<span class="pc ' + SU[c[1]][1] + '">' + (c[0] === 'T' ? '10' : c[0]) + '<small>' + SU[c[1]][0] + '</small></span>' : '<span class="pc back"></span>';
   function draw() {
     const h = H[hi]; if (!h) return;
     const st = state(h, step), n = h.seats.length, hero = h.seats.findIndex(s => s.name === h.hero);
@@ -174,7 +174,7 @@
     H = split(txt).map(parse).filter(Boolean);
     if (!H.length) { $('r-msg').textContent = 'No he reconocido ninguna mano. Pega el historial tal cual lo guarda tu sala (Winamax, PokerStars, GGPoker, 888poker, partypoker, ACR…).'; return; }
     $('r-msg').textContent = H.length + ' mano' + (H.length > 1 ? 's' : '') + ' cargada' + (H.length > 1 ? 's' : '') + '. Todo se procesa en tu navegador: nada sale de tu dispositivo.';
-    $('r-list').innerHTML = H.map((h, i) => { const c = h.shown[h.hero]; return '<option value="' + i + '">' + (i + 1) + '. ' + (c ? c.join(' ') + ' · ' : '') + esc(h.title) + (h.won[h.hero] ? ' · gana' : '') + '</option>'; }).join('');
+    $('r-list').innerHTML = H.map((h, i) => { const c = h.shown[h.hero]; return '<option value="' + i + '">' + (i + 1) + '. ' + (c ? esc(c.join(' ')) + ' · ' : '') + esc(h.title) + (h.won[h.hero] ? ' · gana' : '') + '</option>'; }).join('');
     $('r-view').hidden = false; hi = 0; go(0);
   }
   $('r-load').addEventListener('click', () => load($('r-txt').value));

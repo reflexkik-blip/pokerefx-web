@@ -32,6 +32,7 @@
       '<div class="fp-col"><p>Analizar</p>' + A('calculadoras/', 'Calculadoras', 'Equity, ICM, pot odds y varianza') + A('replayer/', 'Replayer', 'Revive tus manos de Winamax') + A('laboratorio/', 'Laboratorio', 'Cómo juegan los rivales reales') + '</div>' +
       '<div class="fp-col"><p>Aprender</p>' + A('aprende/', 'Guías', '19 guías con números del solver') + A('rangos/', 'Todos los rangos', '1.061 tablas por stack') + A('aprende/glosario-poker.html', 'Glosario', 'Más de 70 términos explicados') + '</div>' +
       '</div></div></div>' +
+      '<div class="fp-item"><a class="fp-link" href="' + R + 'jugar/"' + cur('jugar') + '>Jugar</a></div>' +
       '<div class="fp-item"><a class="fp-link" href="' + R + 'aprende/"' + cur('aprende') + '>Aprende</a></div>' +
       '<div class="fp-item fp-sheet-only"><a class="fp-link" href="' + R + 'cuenta/">Mi cuenta</a></div></nav>' +
       '<div class="fp-actions">' + '<a class="fp-link fp-lang" href="' + ((document.documentElement.lang === 'en') ? location.pathname.replace(/^\/en(\/|$)/, '/') : '/en' + location.pathname) + '" hreflang="' + ((document.documentElement.lang === 'en') ? 'es' : 'en') + '" lang="' + ((document.documentElement.lang === 'en') ? 'es' : 'en') + '" aria-label="' + ((document.documentElement.lang === 'en') ? 'Ver en español' : 'Read in English') + '">' + ((document.documentElement.lang === 'en') ? 'ES' : 'EN') + '</a>' + '<a class="fp-link" href="' + R + 'cuenta/"' + cur('cuenta') + '>Mi cuenta</a><a class="btn btn--primary fp-cta" href="' + R + 'simulador/">Empezar a entrenar' + ARROW + '</a></div>' +
@@ -47,7 +48,7 @@
       (active === 'simulador' ? '' : '<div class="fp-close"><div><h2>Entrena antes de tu próximo torneo</h2><p>Diez minutos de simulador antes de jugar. Gratis y sin registro.</p></div><a class="btn btn--primary fp-cta fp-cta--wide" href="' + R + 'simulador/">Empezar a entrenar' + ARROW + '</a></div>') +
       '<div class="fp-fgrid"><div class="fp-fbrand"><a class="fp-logo" href="' + R + 'index.html"><img src="/assets/icon.svg" alt="" width="24" height="24">PokerEFX</a>' +
       '<p class="fp-lede">Herramientas gratis para estudiar póker de torneos con un solver. Solo para mayores de 18 años; aquí no se juega dinero (<a href="https://www.jugarbien.es" rel="noopener">jugarbien.es</a>).</p></div>' +
-      col('Practicar', [['simulador/', 'Simulador'], ['entrenar/', 'Entrenar rangos'], ['tablas/', 'Tablas preflop']]) +
+      col('Practicar', [['simulador/', 'Simulador'], ['entrenar/', 'Entrenar rangos'], ['tablas/', 'Tablas preflop'], ['jugar/', 'Jugar con amigos']]) +
       col('Analizar', [['calculadoras/', 'Calculadoras'], ['replayer/', 'Replayer'], ['laboratorio/', 'Laboratorio']]) +
       col('Aprender', [['aprende/', 'Guías'], ['rangos/', 'Todos los rangos'], ['metodologia/', 'Cómo calculamos']]) +
       col('PokerEFX', [['cuenta/', 'Mi cuenta'], ['contacto/', 'Contacto'], ['https://www.instagram.com/pokerefx/', 'Instagram'], ['https://www.youtube.com/@pokerefx', 'YouTube']]) + '</div>' +
