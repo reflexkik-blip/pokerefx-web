@@ -60,10 +60,11 @@
     for (const i of active) H.pl[i] = { seat: i, bet: 0, total: 0, folded: false, allin: false, acted: false, canRaise: true, cards: [] };
     T.hand = H;
     const post = (i, amt, what) => { const P = H.pl[i], s = T.seats[i]; const a = Math.min(amt, s.stack); s.stack -= a; P.bet += a; P.total += a; if (s.stack === 0) P.allin = true; H.log.push({ s: i, a: what, v: a }); return a; };
-    if (T.cfg.ante > 0) for (const i of active) { const s = T.seats[i]; const a = Math.min(T.cfg.ante, s.stack); s.stack -= a; H.pl[i].total += a; H.antes = (H.antes || 0) + a; if (s.stack === 0) H.pl[i].allin = true; H.log.push({ s: i, a: 'ante', v: a }); }
     const hu = active.length === 2;
     const sbSeat = hu ? T.button : active[1], bbSeat = hu ? active[1] : active[2 % active.length];
     H.sbSeat = sbSeat; H.bbSeat = bbSeat;
+    // ante: big blind ante (the BB alone posts it, dead money) when cfg.bbAnte, else every player posts it
+    if (T.cfg.ante > 0) for (const i of (T.cfg.bbAnte ? [bbSeat] : active)) { const s = T.seats[i]; const a = Math.min(T.cfg.ante, s.stack); s.stack -= a; H.pl[i].total += a; H.antes = (H.antes || 0) + a; if (s.stack === 0) H.pl[i].allin = true; H.log.push({ s: i, a: 'ante', v: a }); }
     post(sbSeat, T.cfg.sb, 'sb'); post(bbSeat, T.cfg.bb, 'bb');
     H.curBet = Math.max(H.pl[sbSeat].bet, H.pl[bbSeat].bet, T.cfg.bb);
     // deal two cards each, starting left of the button
@@ -188,7 +189,7 @@
   // public view of the table for everybody (no hole cards unless shown at showdown)
   function view(T) {
     const H = T.hand;
-    const v = { cfg: T.cfg, button: T.button, handNo: T.handNo, seats: T.seats.map(s => s && { id: s.id, name: s.name, av: s.av, stack: s.stack, sitOut: !!s.sitOut, away: !!s.away, bot: !!s.bot }) };
+    const v = { cfg: T.cfg, button: T.button, handNo: T.handNo, seats: T.seats.map(s => s && { id: s.id, name: s.name, av: s.av, stack: s.stack, sitOut: !!s.sitOut, sitOutNext: !!s.sitOutNext, away: !!s.away, bot: !!s.bot }) };
     if (H) {
       v.hand = { no: H.no, board: H.board.map(cardStr), street: H.street, toAct: H.toAct, curBet: H.curBet, minRaise: H.minRaise, pot: potTotal(H), done: H.done, sb: H.sbSeat, bb: H.bbSeat,
                  pl: {}, log: H.log.slice(-40), pots: H.done ? H.pots.map(p => ({ amt: p.amt, win: p.win })) : null };
