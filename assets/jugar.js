@@ -298,6 +298,14 @@
   // ================= NETWORK =================
   let sbClient = null;
   function send(ev, payload) { if (app.ch) app.ch.send({ type: 'broadcast', event: ev, payload }); }
+  // sit, re-announcing ourselves and retrying if the host had not registered us yet (first click right after joining)
+  function trySit(seat, n) {
+    if (n > 0 && !app.isHost) hello();
+    request({ k: 'sit', seat });
+    setTimeout(() => { const st = app.st; if (!st || n >= 3) return; const M = st.meta;
+      const seated = st.v.seats.some(x => x && x.id === app.me.id), waiting = (M.pending || []).some(x => x.id === app.me.id) || (M.kicked || []).includes(app.me.id);
+      if (!seated && !waiting) trySit(seat, n + 1); }, 2000);
+  }
   async function request(r) {
     r.seq = Date.now() * 100 + (++app.seq % 100);
     if (app.isHost) return hostReq(app.me.id, r);
@@ -547,7 +555,7 @@
   }
 
   function bindTable() {
-    root.querySelectorAll('[data-sit]').forEach(b => b.addEventListener('click', () => request({ k: 'sit', seat: +b.dataset.sit })));
+    root.querySelectorAll('[data-sit]').forEach(b => b.addEventListener('click', () => trySit(+b.dataset.sit, 0)));
     root.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => request({ k: b.dataset.r })));
     root.querySelectorAll('[data-cmd]').forEach(b => b.addEventListener('click', () => { if (app.isHost) hostCmd(b.dataset.cmd, b.dataset.id); }));
     root.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { app.logTab = b.dataset.tab; render(); }));
