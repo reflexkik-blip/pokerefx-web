@@ -526,6 +526,7 @@
     const lg = $('#pk-feed'); if (lg) lg.scrollTop = lg.scrollHeight;
     const tb = $('.pk-table'); if (tb) { const r = tb.getBoundingClientRect(); if (r.width) { app.tw = r.width; app.th = r.height; } }
     try { runFx(before, app.rv, st.v); } catch (e) { /* animations are optional */ }
+    if (!app.fxReady) { const rm = $('.pk-room'); if (rm && rm.getBoundingClientRect().top > 90) window.scrollTo(0, scrollY + rm.getBoundingClientRect().top - 70); }
     app.rv = st.v; app.fxReady = true;
     tickTimers();
   }

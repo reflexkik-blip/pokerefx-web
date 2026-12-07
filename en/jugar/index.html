@@ -151,8 +151,9 @@ body.pk-in-room .pk-hero,body.pk-in-room .pk-seo{display:none}
   background-image:repeating-linear-gradient(90deg,transparent 0 3px,rgba(255,255,255,.85) 3px 5px,transparent 5px 8px)}
 .pk-chips i:last-child{height:9px;border-radius:50%;background-image:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.35) 0 28%,transparent 30%),repeating-conic-gradient(var(--cc) 0 30deg,rgba(255,255,255,.9) 30deg 45deg)}
 .c0{--cc:#2f6fd6}.c1{--cc:#e05b9a}.c2{--cc:#e06a1f}.c3{--cc:#e8b923}.c4{--cc:#7b3fbf}.c5{--cc:#25272c}.c6{--cc:#2a9a54}.c7{--cc:#d23b3b}.c8{--cc:#e9e9e9}
-/* actions */
-.pk-actions{position:sticky;bottom:10px;z-index:30;margin:0 auto;max-width:720px;display:grid;gap:10px;padding:12px;border-radius:20px;
+/* actions (sticky only where the table and the bar both fit on screen) */
+@media(min-height:560px){.pk-actions{position:sticky;bottom:8px}}
+.pk-actions{position:relative;z-index:30;margin:0 auto;max-width:720px;display:grid;gap:10px;padding:12px;border-radius:20px;
   background:linear-gradient(180deg,rgba(26,33,42,.94),rgba(11,15,20,.97));backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.11);box-shadow:0 20px 44px rgba(0,0,0,.55)}
 .pk-turn{display:flex;align-items:center;justify-content:center;gap:8px;font:700 14.5px var(--body);color:#dafa9c}.pk-turn b{font-family:var(--mono)}
 .pk-dot{width:9px;height:9px;border-radius:50%;background:#dafa9c;box-shadow:0 0 10px #dafa9c;animation:pk-blink 1s ease-in-out infinite}@keyframes pk-blink{50%{opacity:.25}}
@@ -230,7 +231,7 @@ body.pk-in-room .pk-hero,body.pk-in-room .pk-seo{display:none}
   .pk-chips i{width:16px;height:5px}.pk-chips i:last-child{height:7px}.pk-amt{font-size:11px;padding:1px 6px}.pk-pot .pk-amt{font-size:13px}
   .pk-dealer{width:22px;height:22px;font-size:11px;line-height:22px}.pk-empty{width:58px;height:58px;font-size:10.5px}.pk-empty span{font-size:18px}
   .pk-banner{max-width:88%;font-size:12.5px;padding:8px 10px}.pk-won{font-size:15px}
-  .pk-actions{bottom:6px;padding:9px;border-radius:16px}.pk-b{min-height:52px;font-size:15px}.pk-b kbd{display:none}.pk-slrow{grid-template-columns:36px 1fr 36px 80px}.pk-pre button{font-size:12px;padding:7px 2px}
+  .pk-actions{padding:9px;border-radius:16px}.pk-b{min-height:52px;font-size:15px}.pk-b kbd{display:none}.pk-slrow{grid-template-columns:36px 1fr 36px 80px}.pk-pre button{font-size:12px;padding:7px 2px}
   .pk-setp{position:fixed;left:10px;right:10px;top:70px;width:auto}
   .pk-deco{display:none}
 }
