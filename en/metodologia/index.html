@@ -23,7 +23,7 @@
 <section><div class="wrap prose"><div class="eyebrow">Transparencia</div><h1>How we calculate the charts and how we verify them</h1>
 <p>A chart is only useful if you can trust it. Here we explain which model we use, what assumptions lie behind it and how we check that the numbers match independent sources.</p>
 <h2>The model</h2>
-<ul><li><b>Formato:</b> 6-max tournament, 1 bb ante paid by the big blind (big blind ante), equal stacks.</li>
+<ul><li><b>Format:</b> 6-max tournament, 1 bb ante paid by the big blind (big blind ante), equal stacks.</li>
 <li><b>Equity:</b> exact enumeration of the 1,326 combinations of every hand against every hand, with card removal.</li>
 <li><b>Solver:</b> counterfactual regret minimisation (CFR) over the full preflop tree: open, limp, 3-bet, 4-bet, all-in, squeeze and limped pots. Strategies are solved until no hand can gain more than a few hundredths of a big blind by changing action.</li>
 <li><b>Postflop:</b> the value of reaching the flop is estimated with an equity-realisation model calibrated with 14,000+ real tournament hands. It is the model's main approximation: in spots with a lot of postflop play (deep stacks) the ranges are good starting points, not exact truths.</li>
