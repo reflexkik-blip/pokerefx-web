@@ -35,6 +35,8 @@
     acts: { sb: 'small blind', bb: 'big blind', ante: 'ante', fold: 'folds', check: 'checks', call: 'calls', bet: 'bets', raise: 'raises to', allin: 'all-in', return: 'gets back' },
     pendingSeat: 'Waiting for the host to accept you…', approveOn: 'approval', chipsOnly: 'Play chips only: no real money. 18+.',
     yourCards: 'Your cards', noRoom: 'Invalid room code', rules: 'No-Limit Texas Hold\'em', bbLabel: 'bb', mustName: 'Write your name first',
+    badge: { check: 'Check', call: 'Call', bet: 'Bet', raise: 'Raise', allin: 'All-in', fold: 'Fold' }, totalPot: 'Total pot', settings: 'Settings', feltLbl: 'Table felt', four: '4-colour deck', help: 'Show my hand', anim: 'Animations',
+    keys: 'Keys: F fold · C or space check/call · R raise · ↑↓ adjust the raise', preTitle: 'Before your turn:', preCF: 'Check / Fold', preAny: 'Call any', react: 'React', chatEmpty: 'Say hi to the table 👋', pocketPair: 'Pocket pair', suited: 'Suited', cashShort: 'Cash game',
     dup: 'Someone else is using your player in this room: you joined as a new player.', copyCode: 'Room', hostTag: 'Host', busted: 'No chips', elim: 'Out', stackCol: 'Chips', needTwo: 'Waiting for at least 2 active players (with chips and not sitting out)…'
   } : {
     create: 'Crear una sala', join: 'Entrar en una sala', code: 'Código de la sala', joinBtn: 'Entrar', nick: 'Tu nombre', avatar: 'Avatar',
@@ -55,6 +57,8 @@
     acts: { sb: 'ciega pequeña', bb: 'ciega grande', ante: 'ante', fold: 'se retira', check: 'pasa', call: 'paga', bet: 'apuesta', raise: 'sube a', allin: 'all-in', return: 'recupera' },
     pendingSeat: 'Esperando a que el anfitrión te acepte…', approveOn: 'aprobación', chipsOnly: 'Solo fichas de juego: no se juega dinero. +18.',
     yourCards: 'Tus cartas', noRoom: 'Código de sala no válido', rules: 'Texas Hold\'em sin límite', bbLabel: 'bb', mustName: 'Escribe primero tu nombre',
+    badge: { check: 'Pasa', call: 'Iguala', bet: 'Apuesta', raise: 'Sube', allin: 'All-in', fold: 'Fuera' }, totalPot: 'Bote total', settings: 'Ajustes', feltLbl: 'Tapete', four: 'Baraja de 4 colores', help: 'Ver mi jugada', anim: 'Animaciones',
+    keys: 'Teclado: F retirarse · C o espacio pasar/pagar · R subir · ↑↓ ajustar la subida', preTitle: 'Antes de que te toque:', preCF: 'Pasar / Retirarse', preAny: 'Pagar lo que sea', react: 'Reacción', chatEmpty: 'Saluda a la mesa 👋', pocketPair: 'Pareja', suited: 'Mismo palo', cashShort: 'Partida libre',
     dup: 'Otra persona usa tu jugador en esta sala: has entrado como jugador nuevo.', copyCode: 'Sala', hostTag: 'Anfitrión', busted: 'Sin fichas', elim: 'Eliminado', stackCol: 'Fichas', needTwo: 'Esperando a que haya al menos 2 jugadores activos (con fichas y no ausentes)…'
   };
 
@@ -92,12 +96,29 @@
 
   // ---------------- sound ----------------
   let AC = null, soundOn = LS.get('sound', true);
-  function beep(f, d, v) { if (!soundOn) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = f; g.gain.value = v || 0.05; o.connect(g); g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + d); o.stop(AC.currentTime + d); } catch (e) { /* no audio */ } }
-  const SND = { turn: () => { beep(660, 0.15); setTimeout(() => beep(880, 0.2), 140); }, chip: () => beep(1200, 0.06, 0.03), win: () => { beep(523, 0.15); setTimeout(() => beep(659, 0.15), 120); setTimeout(() => beep(784, 0.3), 240); } };
+  function ac() { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); return AC; }
+  function tone(f, d, v, type, when) { if (!soundOn) return; try { const A = ac(), t = A.currentTime + (when || 0), o = A.createOscillator(), g = A.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v || 0.05, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(A.destination); o.start(t); o.stop(t + d + 0.03); } catch (e) { /* no audio */ } }
+  let NB = null;
+  function noise(d, f, v, type, when) { if (!soundOn) return; try { const A = ac(); if (!NB) { const n = A.sampleRate; NB = A.createBuffer(1, n, n); const x = NB.getChannelData(0); for (let i = 0; i < n; i++) x[i] = Math.random() * 2 - 1; }
+    const t = A.currentTime + (when || 0), src = A.createBufferSource(), fl = A.createBiquadFilter(), g = A.createGain(); src.buffer = NB; fl.type = type || 'bandpass'; fl.frequency.value = f; fl.Q.value = 0.9;
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); src.connect(fl); fl.connect(g); g.connect(A.destination); src.start(t, Math.random() * 0.5); src.stop(t + d + 0.02); } catch (e) { /* no audio */ } }
+  const SND = {
+    turn: () => { tone(784, 0.16, 0.06, 'triangle'); tone(1175, 0.28, 0.05, 'triangle', 0.12); },
+    deal: () => noise(0.06, 3000, 0.09, 'highpass'),
+    flip: () => { noise(0.05, 2200, 0.12, 'bandpass'); tone(320, 0.05, 0.015, 'triangle', 0.01); },
+    chip: () => { noise(0.03, 4600, 0.16, 'bandpass'); tone(3100, 0.05, 0.018, 'triangle', 0.015); noise(0.025, 5200, 0.1, 'bandpass', 0.06); },
+    chips: () => { for (let k = 0; k < 6; k++) noise(0.028, 3800 + Math.random() * 1600, 0.12, 'bandpass', k * 0.045 + Math.random() * 0.02); },
+    check: () => { tone(150, 0.07, 0.14); tone(140, 0.07, 0.11, 'sine', 0.11); },
+    fold: () => noise(0.16, 1400, 0.07, 'lowpass'),
+    allin: () => { tone(196, 0.5, 0.05, 'sawtooth'); tone(294, 0.5, 0.035, 'sawtooth', 0.05); noise(0.3, 600, 0.05, 'lowpass'); },
+    tick: () => { tone(1320, 0.05, 0.035, 'square'); tone(1320, 0.05, 0.03, 'square', 0.18); },
+    win: () => { [523, 659, 784, 1047].forEach((f, k) => tone(f, 0.22, 0.05, 'triangle', k * 0.09)); SND.chips(); }
+  };
 
   // ---------------- app state ----------------
   const app = { code: null, me: null, keys: null, ch: null, isHost: false, hostKey: null, st: null, cards: null, cardsHand: 0, offset: 0, lastRev: -1,
-                hostSeenAt: 0, joinedAt: 0, seq: 0, logTab: 'chat', notes: [], migrated: false };
+                hostSeenAt: 0, joinedAt: 0, seq: 0, logTab: 'chat', notes: [], migrated: false, seen: {}, chatTs: -1, emoAt: {}, baseTitle: document.title };
   const root = document.getElementById('pk-app');
   if (!root || !H) return;
 
@@ -161,7 +182,7 @@
     }
     if (!H.canStart(T)) { host.nextAt = 0; hostPublish(); return; }
     H.startHand(T);
-    host.nextAt = 0; setDeadline(); hostPublish(); SND.chip();
+    host.nextAt = 0; setDeadline(); hostPublish();
   }
   function setDeadline() {
     const Hd = host.T.hand, cfg = host.meta.cfg;
@@ -331,6 +352,7 @@
       if (!app.isHost) return; const p = host.meta.players[payload.id]; if (!p || !p.pub) return;
       try { const k = await sharedKey(app.keys.priv, p.pub); const r = await dec(k, payload); if ((host.seqs[payload.id] || 0) >= r.seq) return; host.seqs[payload.id] = r.seq; hostReq(payload.id, r); } catch (e) { /* forged */ }
     });
+    ch.on('broadcast', { event: 'emo' }, ({ payload }) => { const id = payload && payload.id; if (!id || !EMO.includes(payload.e) || Date.now() - (app.emoAt[id] || 0) < 700) return; app.emoAt[id] = Date.now(); bubble(id, payload.e, 'pk-emo'); });
     ch.on('broadcast', { event: 'closed' }, () => { if (!app.isHost) { app.closed = true; render(); } });
     ch.on('broadcast', { event: 'dup' }, async ({ payload }) => { if (payload.id === app.me.id && !app.isHost) { app.keys = await newKeys(code); app.me.id = app.keys.id; note(S.dup); hello(); } });
     ch.on('presence', { event: 'sync' }, () => {
@@ -387,17 +409,64 @@
     if (!app.isHost && app.me && !m.meta.players[app.me.id] && app.ch) hello();
     // sounds
     const v = m.v, hd = v.hand, mySeat = v.seats.findIndex(s => s && s.id === app.me.id);
-    if (hd && !hd.done && hd.toAct === mySeat && (!prev || !prev.v.hand || prev.v.hand.toAct !== mySeat || prev.v.hand.no !== hd.no)) SND.turn();
-    if (hd && hd.done && prev && prev.v.hand && !prev.v.hand.done && hd.result && hd.result.won[mySeat]) SND.win();
+    const myTurn = hd && !hd.done && hd.toAct === mySeat && mySeat >= 0;
+    const turnStart = myTurn && (!prev || !prev.v.hand || prev.v.hand.toAct !== mySeat || prev.v.hand.no !== hd.no || prev.v.hand.street !== hd.street);
+    const pre = turnStart && app.pre && app.pre.hand === hd.no && hd.legal ? app.pre : null;
+    if (turnStart && !pre) { SND.turn(); if (document.hidden) { if (navigator.vibrate) navigator.vibrate([70, 50, 70]); } }
+    document.title = myTurn && document.hidden ? '▶ ' + S.yourTurn + ' · PokerEFX' : app.baseTitle;
     if (hd && app.cardsHand !== hd.no && mySeat >= 0 && !app.isHost) app.cards = null;
     render();
+    // pre-selected action (check/fold, call, call any…) fires as soon as it is my turn
+    if (pre) { app.pre = null; const L = hd.legal; let a = null;
+      if (pre.t === 'cf') a = L.check ? 'check' : 'fold'; else if (pre.t === 'fold') a = L.fold ? 'fold' : 'check'; else if (pre.t === 'chk') a = L.check ? 'check' : null;
+      else if (pre.t === 'call') a = L.call && L.call === pre.amt ? 'call' : null; else if (pre.t === 'any') a = L.check ? 'check' : 'call';
+      if (a) setTimeout(() => doAct(a), 260); else SND.turn(); }
+    // chat messages pop over the player's seat
+    const chat = (m.meta.chat || []).filter(c => !c.sys);
+    if (app.chatTs >= 0) chat.filter(c => c.ts > app.chatTs).forEach(c => setTimeout(() => bubble(c.id, esc(c.txt.length > 60 ? c.txt.slice(0, 58) + '…' : c.txt), 'pk-say', 4200), 50));
+    app.chatTs = chat.reduce((x, c) => Math.max(x, c.ts || 0), Math.max(0, app.chatTs));
   }
 
   // ================= UI =================
   function note(t) { app.notes.push({ t, at: Date.now() }); render(); }
   const SUITS = { s: '♠', h: '♥', d: '♦', c: '♣' };
-  function cardHTML(c, cls) { if (!c) return '<span class="pk-card pk-back ' + (cls || '') + '"></span>'; const r = c[0] === 'T' ? '10' : c[0], u = c[1];
-    return '<span class="pk-card pk-' + u + ' ' + (cls || '') + '"><b>' + r + '</b><i>' + SUITS[u] + '</i></span>'; }
+  const RKS = '23456789TJQKA', SUS = 'shdc';
+  const cnum = c => RKS.indexOf(c[0]) * 4 + SUS.indexOf(c[1]);
+  const PREF = { felt: LS.get('felt', 'green'), four: LS.get('four', false), help: LS.get('help', true), fx: LS.get('fx', true) };
+  const FELTS = ['green', 'blue', 'red', 'purple', 'black'];
+  const EMO = ['👍', '😂', '😮', '😎', '🔥', '👏', '😭', '😡', '🍀', '🤯'];
+  const motionOK = () => PREF.fx && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // card: big corner index (rank + suit) and a large suit, readable at any size; style = inline animation vars
+  function cardHTML(c, cls, style) {
+    const st = style ? ' style="' + style + '"' : '';
+    if (!c) return '<span class="pk-card pk-back ' + (cls || '') + '"' + st + '></span>';
+    const r = c[0] === 'T' ? '10' : c[0], u = c[1];
+    return '<span class="pk-card pk-' + u + ' ' + (cls || '') + '"' + st + '><b' + (r === '10' ? ' class="x"' : '') + '>' + r + '</b><i>' + SUITS[u] + '</i><em>' + SUITS[u] + '</em></span>';
+  }
+  // the 5 cards that make the best hand (for highlighting at showdown)
+  function bestFive(cards) {
+    const sc = H.evalCards(cards.map(cnum)); if (cards.length <= 5) return cards.slice();
+    let out = null; const pick = [];
+    const rec = i => { if (out) return; if (pick.length === 5) { if (H.evalCards(pick.map(cnum)) === sc) out = pick.slice(); return; }
+      for (let j = i; j < cards.length; j++) { pick.push(cards[j]); rec(j + 1); pick.pop(); } };
+    rec(0); return out || [];
+  }
+  // chip stack graphic (side view), biggest denominations at the bottom
+  const DEN = [100000, 25000, 5000, 1000, 500, 100, 25, 5, 1];
+  function chips(x) {
+    const out = []; x = Math.round(x);
+    for (let d = 0; d < DEN.length && out.length < 9; d++) { let k = Math.floor(x / DEN[d]); x -= k * DEN[d]; while (k-- > 0 && out.length < 9) out.push(d); }
+    return '<span class="pk-chips">' + out.map(d => '<i class="c' + d + '"></i>').join('') + '</span>';
+  }
+  // entrance animations that survive re-renders: the first time a key is seen we note the time, and every render
+  // continues the CSS animation from where it is (negative animation-delay). Returns '' once it has finished.
+  function fresh(key, delay, dur, snd) {
+    let e = app.seen[key];
+    if (!e) { e = app.seen[key] = { t: app.fxReady ? Date.now() : 0, d: delay || 0 }; if (e.t && snd && SND[snd]) setTimeout(SND[snd], e.d); }
+    if (!e.t || !motionOK()) return '';
+    const el = Date.now() - e.t - e.d; if (el > (dur || 450)) return '';
+    return 'animation-delay:' + (-el) + 'ms;';
+  }
 
   function lobbyHTML() {
     const name = esc(LS.get('name', '')), av = LS.get('av', AV[0]), last = LS.get('cfg', {});
@@ -406,7 +475,7 @@
       '<div class="pk-who card-x"><label class="pk-f"><span>' + S.nick + '</span><input id="pk-name" maxlength="18" value="' + name + '" autocomplete="nickname" placeholder="' + (EN ? 'e.g. Alex' : 'p. ej. Lucía') + '"></label>' +
       '<div class="pk-f"><span>' + S.avatar + '</span><div class="pk-avs">' + AV.map(a => '<button type="button" class="pk-av' + (a === av ? ' on' : '') + '" data-av="' + a + '">' + a + '</button>').join('') + '</div></div></div>' +
       '<div class="pk-two">' +
-      '<form id="pk-create" class="card-x"><h2>' + S.create + '</h2>' +
+      '<form id="pk-create" class="card-x"><div class="pk-deco" aria-hidden="true">' + cardHTML('As') + cardHTML('Kh') + '</div><h2>' + S.create + '</h2>' +
       '<label class="pk-f"><span>' + S.mode + '</span>' + sel('mode', [['libre', S.cash], ['torneo', S.tourney]], last.mode || 'libre') + '</label>' +
       '<div class="pk-row"><label class="pk-f"><span>' + S.chips + '</span>' + sel('stack', [[1000, '1.000'], [1500, '1.500'], [2000, '2.000'], [5000, '5.000'], [10000, '10.000'], [20000, '20.000']].map(x => [x[0], EN ? x[1].replace('.', ',') : x[1]]), last.stack || 1500) + '</label>' +
       '<label class="pk-f"><span>' + S.blinds + '</span>' + sel('bl', [['5/10', '5/10'], ['10/20', '10/20'], ['25/50', '25/50'], ['50/100', '50/100'], ['100/200', '100/200']], last.bl || '10/20') + '</label></div>' +
@@ -433,125 +502,252 @@
       if (c.length !== 6) { $('#pk-jerr').textContent = S.noRoom; return; } connect(c, false); });
   }
 
-  function seatPos(k, n) { const a = Math.PI / 2 + (2 * Math.PI * k) / n; return { x: 50 + 44 * Math.cos(a), y: 50 + 40 * Math.sin(a), bx: 50 + 27 * Math.cos(a), by: 50 + 24 * Math.sin(a) }; }
+  function seatPos(k, n) {
+    const a = Math.PI / 2 + (2 * Math.PI * k) / n, c = Math.cos(a), s = Math.sin(a), a2 = a - 0.34;
+    return { x: 50 + 45 * c, y: 50 + 41 * s, bx: 50 + 30 * c, by: 50 + 26 * s, dx: 50 + 33 * Math.cos(a2), dy: 50 + 29 * Math.sin(a2) };
+  }
 
   function render(tickOnly) {
     if (!app.code) { if (!root.dataset.lobby) { root.dataset.lobby = 1; root.innerHTML = lobbyHTML(); bindLobby(); } return; }
     root.dataset.lobby = '';
     if (!app.st || app.closed) app.lastHTML = '';
-    if (app.closed) { root.innerHTML = '<div class="card-x pk-msg"><p>' + S.closed + '</p><a class="btn" href="' + location.pathname + '">' + S.create + '</a></div>'; return; }
+    if (app.closed) { root.innerHTML = '<div class="pk-room pk-msgroom"><div class="pk-msg"><p>' + S.closed + '</p><a class="btn pri" href="' + location.pathname + '">' + S.create + '</a></div></div>'; return; }
     const st = app.st;
-    if (!st) { root.innerHTML = '<div class="card-x pk-msg"><p>' + (Date.now() - app.joinedAt > 9000 && app.joinedAt ? S.noHost : S.waitHost) + '</p>' + (Date.now() - app.joinedAt > 9000 && app.joinedAt ? '<a class="btn" href="' + location.pathname + '">' + S.create + '</a>' : '') + '</div>'; return; }
+    if (!st) { const late = Date.now() - app.joinedAt > 9000 && app.joinedAt; root.innerHTML = '<div class="pk-room pk-msgroom"><div class="pk-msg">' + (late ? '' : '<div class="pk-spin"></div>') + '<p>' + (late ? S.noHost : S.waitHost) + '</p>' + (late ? '<a class="btn pri" href="' + location.pathname + '">' + S.create + '</a>' : '') + '</div></div>'; return; }
     if (tickOnly) { tickTimers(); return; }
     if (app.ptr) { app.pendingRender = true; return; }           // never rebuild under a finger / mouse button
     const html = tableHTML();
     if (html === app.lastHTML) { tickTimers(); return; }          // nothing visible changed (heartbeats)
     app.lastHTML = html;
+    const before = snapFx();
     const focus = document.activeElement && document.activeElement.id; const chatVal = $('#pk-say') ? $('#pk-say').value : '';
     root.innerHTML = html; bindTable();
     if ($('#pk-say')) { $('#pk-say').value = chatVal; if (focus === 'pk-say') $('#pk-say').focus(); }
     const lg = $('#pk-feed'); if (lg) lg.scrollTop = lg.scrollHeight;
+    const tb = $('.pk-table'); if (tb) { const r = tb.getBoundingClientRect(); if (r.width) { app.tw = r.width; app.th = r.height; } }
+    try { runFx(before, app.rv, st.v); } catch (e) { /* animations are optional */ }
+    app.rv = st.v; app.fxReady = true;
     tickTimers();
   }
   function now() { return Date.now() + app.offset; }
   function tickTimers() {
     const st = app.st; if (!st) return;
-    const bar = $('#pk-tbar'); if (bar && st.deadline) { const cfg = st.meta.cfg; const tot = (cfg.timer || 20) * 1000; const left = Math.max(0, st.deadline - now()); bar.style.width = (100 * Math.min(1, left / tot)) + '%'; bar.classList.toggle('low', left < 5000); }
+    const ring = $('#pk-ring'), tl = $('#pk-tleft');
+    if (st.deadline && (ring || tl)) { const tot = (st.meta.cfg.timer || 20) * 1000, left = Math.max(0, st.deadline - now()), f = Math.min(1, left / tot);
+      if (ring) { ring.style.setProperty('--p', f.toFixed(3)); ring.style.setProperty('--rc', f > 0.5 ? '#7fe3a0' : f > 0.25 ? '#ffd166' : '#ff6b6b'); }
+      if (tl) { tl.textContent = Math.ceil(left / 1000) + ' s'; tl.classList.toggle('low', left < 6000); }
+      const v = st.v, hd = v.hand, ms = v.seats.findIndex(s => s && s.id === (app.me && app.me.id));
+      if (hd && hd.toAct === ms && left < 5500 && left > 0 && app.warned !== hd.no + '-' + hd.street + '-' + hd.curBet) { app.warned = hd.no + '-' + hd.street + '-' + hd.curBet; SND.tick(); }
+    }
     const nx = $('#pk-next'); if (nx && st.nextAt) nx.textContent = S.nextHand + ' ' + Math.max(0, Math.ceil((st.nextAt - now()) / 1000)) + ' ' + S.sec;
     const lv = $('#pk-lvl'); if (lv && st.meta.levelEndsAt) { const s = Math.max(0, Math.round((st.meta.levelEndsAt - now()) / 1000)); lv.textContent = s > 0 ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : S.nextHandUp; }
     app.notes = app.notes.filter(n => Date.now() - n.at < 6000);
-    const nt = $('#pk-notes'); if (nt) nt.innerHTML = app.notes.map(n => '<div>' + esc(n.t) + '</div>').join('');
+    const nt = $('#pk-notes'); if (nt) { const h = app.notes.map(n => '<div>' + esc(n.t) + '</div>').join(''); if (nt.innerHTML !== h) nt.innerHTML = h; }
   }
+  setInterval(() => { if (app.st && app.st.deadline) tickTimers(); }, 200);
 
   function logLine(e, v, M) {
     const nm = j => { const s = v.seats[j]; return s ? esc(s.name) : '?'; };
-    if (e.a === 'street') return '<div class="pk-ls">— ' + S.street[e.v] + ': ' + e.board.map(c => cardHTML(c, 'pk-mini')).join('') + '</div>';
+    if (e.a === 'street') return '<div class="pk-ls">— ' + S.street[e.v] + ': ' + e.board.map(c => cardHTML(typeof c === 'number' ? RKS[c >> 2] + SUS[c & 3] : c, 'pk-mini')).join('') + '</div>';
     if (e.a === 'win') return Object.keys(e.won).map(j => '<div><b>' + nm(j) + '</b> ' + S.wins + ' ' + fmt(e.won[j]) + '</div>').join('');
     const t = S.acts[e.a] || e.a; return '<div>' + nm(e.s) + ' ' + t + (e.v != null && e.a !== 'check' && e.a !== 'fold' ? ' ' + fmt(e.v) : '') + '</div>';
   }
 
   function tableHTML() {
-    const st = app.st, v = st.v, M = st.meta, hd = v.hand, n = v.seats.length, cfg = M.cfg;
+    const st = app.st, v = st.v, M = st.meta, hd = v.hand, n = v.seats.length, cfg = M.cfg, bb = v.cfg.bb || 20;
     const mySeat = v.seats.findIndex(s => s && s.id === app.me.id), meHost = M.hostId === app.me.id;
-    const rot = mySeat >= 0 ? mySeat : 0;
+    const rot = mySeat >= 0 ? mySeat : 0, tw = app.tw || 900, th = app.th || 540;
     const link = location.origin + location.pathname + '?sala=' + app.code;
-    let seats = '';
+    if (hd && app.seenHand !== hd.no) { app.seen = {}; app.seenHand = hd.no; }
+    if (!hd) app.seen = app.seen || {};
+    // ---- board (first: it decides when the showdown is revealed) ----
+    let board = '', revealAt = 0;
+    const grp = j => j < 3 ? 0 : j - 2;
+    if (hd) {
+      const fresh0 = hd.board.map((c, j) => j).filter(j => !app.seen['b' + hd.no + '-' + j]);
+      const g0 = fresh0.length ? grp(fresh0[0]) : 0;
+      hd.board.forEach((c, j) => { const q = fresh0.indexOf(j); const d = q < 0 ? 0 : 280 + (grp(j) - g0) * 950 + (j < 3 ? q * 140 : 0);
+        fresh('b' + hd.no + '-' + j, d, 480, 'flip'); const e = app.seen['b' + hd.no + '-' + j]; if (e.t) revealAt = Math.max(revealAt, e.t + e.d + 520); });
+    }
+    const show = !hd || !hd.done || Date.now() >= revealAt;
+    app.show = show;
+    if (hd && hd.done && !show) { clearTimeout(app.revT); app.revT = setTimeout(() => { app.lastHTML = ''; render(); }, revealAt - Date.now() + 30); }
+    // winning cards at showdown
+    const won = hd && hd.done && show && hd.result ? hd.result.won : {};
+    const hi = new Set();
+    if (hd && hd.done && show && hd.result && hd.result.showdown && hd.shown) for (const j in won) if (hd.shown[j]) bestFive(hd.shown[j].concat(hd.board)).forEach(c => hi.add(c));
+    if (hd) board = hd.board.map((c, j) => { const fa = fresh('b' + hd.no + '-' + j); return cardHTML(c, 'pk-bd' + (fa ? ' pk-a-flip' : '') + (hi.size ? (hi.has(c) ? ' pk-hi' : ' pk-lo') : ''), fa); }).join('');
+    // ---- last action of each player on this street (badges) ----
+    const last = {};
+    if (hd) hd.log.forEach((e, ix) => { if (e.a === 'street') { for (const k in last) if (last[k].a !== 'fold' && last[k].a !== 'allin') delete last[k]; }
+      else if (e.s != null && S.badge[e.a]) last[e.s] = { a: e.a, ix }; });
+    // ---- seats ----
+    const inHand = hd ? Object.keys(hd.pl).map(Number).sort((a, b) => ((a - v.button - 1 + n) % n) - ((b - v.button - 1 + n) % n)) : [];
+    let seats = '', bets = '', dealer = '';
     for (let i = 0; i < n; i++) {
       const s = v.seats[i], k = (i - rot + n) % n, p = seatPos(k, n);
-      if (!s) { seats += '<button class="pk-seat pk-empty" type="button" data-sit="' + i + '" style="left:' + p.x + '%;top:' + p.y + '%"' + (mySeat >= 0 || (cfg.mode === 'torneo' && M.started) || (M.kicked || []).includes(app.me.id) ? ' disabled' : '') + '>' + (mySeat >= 0 ? '' : S.sit) + '</button>'; continue; }
-      const P = hd && hd.pl[i], acting = hd && !hd.done && hd.toAct === i, won = hd && hd.done && hd.result && hd.result.won[i];
+      if (!s) { const dis = mySeat >= 0 || (cfg.mode === 'torneo' && M.started) || (M.kicked || []).includes(app.me.id);
+        seats += '<button class="pk-seat pk-empty" type="button" data-sit="' + i + '" style="left:' + p.x + '%;top:' + p.y + '%"' + (dis ? ' disabled' : '') + '>' + (dis ? '' : '<span>+</span>' + S.sit) + '</button>'; continue; }
+      const P = hd && hd.pl[i], acting = hd && !hd.done && hd.toAct === i, w = won[i];
+      const slot = inHand.indexOf(i), cdx = Math.round((50 - p.x) / 100 * tw) + 'px', cdy = Math.round((46 - p.y) / 100 * th) + 'px';
+      const mk = (c, r, cls) => { const fa = P ? fresh('d' + hd.no + '-' + i + '-' + r, (r * inHand.length + slot) * 90, 430, 'deal') : '';
+        return cardHTML(c, cls + (fa ? ' pk-a-deal' : ''), fa ? fa + '--dx:' + cdx + ';--dy:' + cdy : ''); };
+      const hcls = c => w && hi.size ? (hi.has(c) ? ' pk-hi' : ' pk-lo') : '';
       let cards = '';
       if (P && !P.folded) {
-        if (i === mySeat && app.cards && app.cardsHand === hd.no) cards = app.cards.map(c => cardHTML(c, 'pk-mine')).join('');
-        else if (hd.shown && hd.shown[i]) cards = hd.shown[i].map(c => cardHTML(c)).join('');
-        else cards = cardHTML(null) + cardHTML(null);
-      } else if (hd && hd.done && hd.shown && hd.shown[i]) cards = hd.shown[i].map(c => cardHTML(c)).join('');
-      const best = hd && hd.done && hd.best && hd.best[i] != null ? '<span class="pk-best">' + H.handName(hd.best[i], EN ? 'en' : 'es') + '</span>' : '';
+        const mine = i === mySeat ? 'pk-mine' : '';
+        if (i === mySeat && app.cards && app.cardsHand === hd.no) cards = app.cards.map((c, r) => mk(c, r, mine + hcls(c))).join('');
+        else if (hd.shown && hd.shown[i]) cards = hd.shown[i].map((c, r) => mk(c, r, mine + hcls(c))).join('');
+        else cards = mk(null, 0, mine) + mk(null, 1, mine);
+      } else if (hd && hd.done && hd.shown && hd.shown[i]) cards = hd.shown[i].map(c => cardHTML(c, '')).join('');
+      // what I hold right now (learning aid)
+      let hint = '';
+      if (PREF.help && i === mySeat && P && !P.folded && !hd.done && app.cards && app.cardsHand === hd.no) {
+        if (hd.board.length >= 3) hint = H.handName(H.evalCards(app.cards.concat(hd.board).map(cnum)), EN ? 'en' : 'es');
+        else if (app.cards[0][0] === app.cards[1][0]) hint = S.pocketPair; else if (app.cards[0][1] === app.cards[1][1]) hint = S.suited;
+      }
+      const la = P && last[i]; let badge = '';
+      if (la && !(hd.done && show)) { const fa = fresh('a' + hd.no + '-' + la.ix, 0, 360, la.a === 'fold' ? 'fold' : la.a === 'check' ? 'check' : la.a === 'allin' ? 'allin' : '');
+        badge = '<span class="pk-badge b-' + la.a + (fa ? ' pk-a-pop' : '') + '"' + (fa ? ' style="' + fa + '"' : '') + '>' + S.badge[la.a] + '</span>'; }
+      const best = hd && hd.done && show && hd.best && hd.best[i] != null ? '<span class="pk-best' + (w ? ' win' : '') + '">' + H.handName(hd.best[i], EN ? 'en' : 'es') + '</span>' : '';
       const tags = (s.id === M.hostId ? '<span class="pk-tag">' + S.hostTag + '</span>' : '') + (s.stack === 0 && !(P && !hd.done) ? '<span class="pk-tag">' + (cfg.mode === 'torneo' && (M.out || []).includes(s.id) ? S.elim + ' · ' + (v.seats.filter(Boolean).length - M.out.indexOf(s.id)) + 'º' : S.busted) + '</span>' : s.sitOut ? '<span class="pk-tag">' + S.out + '</span>' : s.away ? '<span class="pk-tag">' + S.away + '</span>' : '');
-      const dealer = v.button === i && hd ? '<span class="pk-dealer">D</span>' : '';
-      seats += '<div class="pk-seat' + (acting ? ' act' : '') + (P && P.folded ? ' fold' : '') + (won ? ' won' : '') + (i === mySeat ? ' me' : '') + '" style="left:' + p.x + '%;top:' + p.y + '%">' +
-        '<div class="pk-cards">' + cards + '</div><div class="pk-plate"><span class="pk-ava">' + esc(s.av || '🙂') + '</span><span class="pk-nm">' + esc(s.name) + '</span><span class="pk-stk">' + (P && P.allin && !hd.done ? S.allin : fmt(s.stack)) + '</span>' + (acting && st.deadline ? '<span class="pk-tb"><i id="pk-tbar"></i></span>' : '') + '</div>' + tags + best + dealer +
-        (won ? '<span class="pk-won">+' + fmt(won) + '</span>' : '') + '</div>';
-      if (P && P.bet > 0 && !hd.done) seats += '<div class="pk-bet" style="left:' + p.bx + '%;top:' + p.by + '%">' + fmt(P.bet) + '</div>';
+      let wonH = ''; if (w) { const fa = fresh('w' + hd.no + '-' + i, 700, 1500); wonH = '<span class="pk-won' + (fa ? ' pk-a-float' : '') + '"' + (fa ? ' style="' + fa + '"' : '') + '>+' + fmt(w) + '</span>'; }
+      const cls = (acting ? ' act' : '') + (P && P.folded ? ' fold' : '') + (w ? ' won' : '') + (i === mySeat ? ' me' : '') + (P && P.allin && !hd.done ? ' allin' : '') + (s.sitOut || s.away || s.stack === 0 && !(P && !hd.done) ? ' idle' : '') + (p.y < 30 ? ' top' : '');
+      seats += '<div class="pk-seat' + cls + '" data-id="' + esc(s.id) + '" style="left:' + p.x + '%;top:' + p.y + '%">' +
+        '<div class="pk-cards" data-fk="cards' + i + '">' + cards + '</div>' +
+        '<div class="pk-ava" data-fk="ava' + i + '">' + (acting && st.deadline ? '<i class="pk-ring" id="pk-ring"></i>' : '') + '<span>' + esc(s.av || '🙂') + '</span></div>' +
+        '<div class="pk-plate"><span class="pk-nm">' + esc(s.name) + '</span><span class="pk-stk">' + (P && P.allin && !hd.done ? S.allin : fmt(s.stack)) + '</span></div>' +
+        '<div class="pk-under">' + badge + (hint ? '<span class="pk-hint">' + hint + '</span>' : '') + best + tags + '</div>' + wonH + '</div>';
+      if (P && P.bet > 0 && !hd.done) { const fa = fresh('bet' + hd.no + '-' + hd.street + '-' + i + '-' + P.bet, 0, 380, 'chip');
+        bets += '<div class="pk-bet' + (fa ? ' pk-a-bet' : '') + '" data-fk="bet' + i + '" style="left:' + p.bx + '%;top:' + p.by + '%;' + (fa ? fa + '--sx:' + Math.round((p.x - p.bx) / 100 * tw) + 'px;--sy:' + Math.round((p.y - p.by) / 100 * th) + 'px' : '') + '">' + chips(P.bet) + '<span class="pk-amt">' + fmt(P.bet) + '</span></div>'; }
     }
-    const board = hd ? hd.board.map(c => cardHTML(c, 'pk-bd')).join('') : '';
-    const pot = hd ? (hd.done && hd.pots ? '' : '<div class="pk-pot">' + S.pot + ': ' + fmt(hd.pot) + '</div>') : '';
+    if (hd && v.button >= 0 && v.seats[v.button]) { const dp = seatPos((v.button - rot + n) % n, n); dealer = '<div class="pk-dealer" data-fk="dealer" style="left:' + dp.dx + '%;top:' + dp.dy + '%">D</div>'; }
+    // ---- pot ----
+    let pot = '';
+    if (hd && !(hd.done && show)) { const inBets = hd.done ? 0 : Object.values(hd.pl).reduce((a, x) => a + x.bet, 0), mid = hd.pot - inBets;
+      pot = '<div class="pk-pot" data-fk="pot">' + (mid > 0 ? chips(mid) + '<span class="pk-amt">' + fmt(mid) + '</span>' : '') + '</div>' + (inBets > 0 && hd.pot > 0 ? '<div class="pk-pottot">' + S.totalPot + ': ' + fmt(hd.pot) + '</div>' : ''); }
     let center = '';
-    if (M.over) { const w = M.players[M.over.winner]; center = '<div class="pk-banner">🏆 ' + S.winner + ': <b>' + esc(w ? w.name : '?') + '</b>' + (meHost ? '<button class="btn pri" data-cmd="rematch">' + S.rematch + '</button>' : '') + '</div>'; }
+    if (M.over) { const wp = M.players[M.over.winner]; center = '<div class="pk-banner pk-champ"><div class="pk-trophy">🏆</div><div>' + S.winner + '</div><b>' + esc(wp ? wp.name : '?') + '</b>' + (meHost ? '<button class="btn pri" data-cmd="rematch">' + S.rematch + '</button>' : '') + '</div>'; }
     else if (!M.started) center = '<div class="pk-banner">' + (v.seats.filter(Boolean).length < 2 ? S.waiting : meHost ? S.hostWait : S.waiting.split('…')[0] + '…') + '</div>';
-    else if (M.paused) center = '<div class="pk-banner">' + S.paused + '</div>';
-    else if (hd && hd.done) { const ws = Object.keys(hd.result.won); const ready = v.seats.filter(s => s && s.stack > 0 && !s.sitOut).length >= 2; center = '<div class="pk-banner pk-res">' + ws.map(j => '<div><b>' + esc(v.seats[j] ? v.seats[j].name : '?') + '</b> ' + S.wins + ' ' + fmt(hd.result.won[j]) + (hd.best && hd.best[j] != null ? ' ' + S.with + ' ' + H.handName(hd.best[j], EN ? 'en' : 'es').toLowerCase() : '') + '</div>').join('') + (ready ? '<div class="small" id="pk-next"></div>' : '<div class="small">' + S.needTwo + '</div>') + '</div>'; }
-    // action bar
+    else if (M.paused) center = '<div class="pk-banner">⏸ ' + S.paused + '</div>';
+    else if (hd && hd.done && show) { const ws = Object.keys(hd.result.won); const ready = v.seats.filter(s => s && s.stack > 0 && !s.sitOut).length >= 2;
+      center = '<div class="pk-banner pk-res">' + ws.map(j => '<div><b>' + esc(v.seats[j] ? v.seats[j].name : '?') + '</b> ' + S.wins + ' <b class="pk-gold">' + fmt(hd.result.won[j]) + '</b>' + (hd.best && hd.best[j] != null ? ' ' + S.with + ' ' + H.handName(hd.best[j], EN ? 'en' : 'es').toLowerCase() : '') + '</div>').join('') + (ready ? '<div class="small" id="pk-next"></div>' : '<div class="small">' + S.needTwo + '</div>') + '</div>'; }
+    // ---- action bar / pre-actions ----
     let bar = '';
-    const meS = mySeat >= 0 ? v.seats[mySeat] : null;
+    const meS = mySeat >= 0 ? v.seats[mySeat] : null, myP = hd && mySeat >= 0 ? hd.pl[mySeat] : null;
+    if (app.pre && (!hd || hd.done || app.pre.hand !== hd.no || !myP || myP.folded)) app.pre = null;
     if (hd && !hd.done && hd.toAct === mySeat && mySeat >= 0 && !M.paused) {
       const Lg = hd.legal || {}, stck = meS.stack, toCall = Lg.call || 0, maxTo = Lg.maxTo || 0, minTo = Lg.minTo || 0, canRaise = !!Lg.raise;
-      const potAfter = hd.pot + toCall; const pre = f => Math.max(minTo, Math.min(maxTo, Math.round(hd.curBet + f * potAfter)));
-      app.bar = { toCall, minTo, maxTo, canRaise, bet: hd.curBet === 0 };
-      bar = '<div class="pk-actions"><div class="pk-turn">' + S.yourTurn + (toCall > 0 ? ' · ' + S.call + ' ' + fmt(toCall) : '') + '</div><div class="pk-btns">' +
-        (toCall > 0 ? '<button class="pk-b pk-fold" data-a="fold">' + S.fold + ' <kbd>F</kbd></button><button class="pk-b pk-call" data-a="call">' + (toCall >= stck ? S.allin + ' ' + fmt(toCall) : S.call + ' ' + fmt(toCall)) + ' <kbd>C</kbd></button>' : '<button class="pk-b pk-call" data-a="check">' + S.check + ' <kbd>C</kbd></button>') +
-        (canRaise ? '<button class="pk-b pk-raise" data-a="raise">' + (hd.curBet === 0 ? S.bet : S.raise) + ' <span id="pk-rv">' + fmt(minTo) + '</span> <kbd>R</kbd></button>' : '') + '</div>' +
-        (canRaise && maxTo > minTo ? '<div class="pk-sizer"><div class="pk-pre">' + [[S.half, pre(0.5)], [S.tq, pre(0.75)], [S.pot, pre(1)], [S.allin, maxTo]].map(([l, x]) => '<button type="button" data-to="' + x + '">' + l + '</button>').join('') + '</div>' +
-          '<input type="range" id="pk-slide" min="' + minTo + '" max="' + maxTo + '" step="' + Math.max(1, Math.round((v.cfg.bb || 20) / 2)) + '" value="' + minTo + '"><input type="number" id="pk-num" min="' + minTo + '" max="' + maxTo + '" value="' + minTo + '"></div>' : '') + '</div>';
+      const potAfter = hd.pot + toCall, cl = x => Math.max(minTo, Math.min(maxTo, Math.round(x / (v.cfg.sb || 1)) * (v.cfg.sb || 1)));
+      let pr;
+      if (hd.street === 0 && hd.curBet <= bb) pr = [[EN ? '2.5 BB' : '2,5 BB', cl(2.5 * bb)], ['3 BB', cl(3 * bb)], ['4 BB', cl(4 * bb)], [S.pot, cl(hd.curBet + potAfter)]];
+      else if (hd.street === 0) pr = [['3x', cl(3 * hd.curBet)], ['4x', cl(4 * hd.curBet)], [S.pot, cl(hd.curBet + potAfter)]];
+      else pr = [['⅓', cl(hd.curBet + potAfter / 3)], ['½', cl(hd.curBet + potAfter / 2)], ['¾', cl(hd.curBet + potAfter * 0.75)], [S.pot, cl(hd.curBet + potAfter)]];
+      pr = pr.filter((x, ix) => x[1] < maxTo && pr.findIndex(y => y[1] === x[1]) === ix); pr.push([S.allin, maxTo]);
+      app.bar = { toCall, minTo, maxTo, canRaise, bet: hd.curBet === 0, step: v.cfg.sb || Math.max(1, bb / 2) };
+      const fa = fresh('bar' + hd.no + '-' + hd.street + '-' + hd.curBet, 0, 320);
+      const onlyAll = minTo >= maxTo;
+      bar = '<div class="pk-actions' + (fa ? ' pk-a-up' : '') + '"' + (fa ? ' style="' + fa + '"' : '') + '><div class="pk-turn"><span class="pk-dot"></span>' + S.yourTurn + (toCall > 0 ? ' · ' + S.call + ' <b>' + fmt(toCall) + '</b>' : '') + '<span class="pk-tleft" id="pk-tleft"></span></div>' +
+        (canRaise && !onlyAll ? '<div class="pk-sizer"><div class="pk-pre">' + pr.map(([l, x]) => '<button type="button" data-to="' + x + '">' + l + '</button>').join('') + '</div>' +
+          '<div class="pk-slrow"><button type="button" class="pk-step" data-step="-1" aria-label="-">−</button><input type="range" id="pk-slide" min="' + minTo + '" max="' + maxTo + '" step="' + app.bar.step + '" value="' + minTo + '"><button type="button" class="pk-step" data-step="1" aria-label="+">+</button><input type="number" id="pk-num" min="' + minTo + '" max="' + maxTo + '" value="' + minTo + '" inputmode="numeric"></div></div>' : '') +
+        '<div class="pk-btns">' +
+        (toCall > 0 ? '<button class="pk-b pk-fold" data-a="fold"><span>' + S.fold + '</span><kbd>F</kbd></button>' : '') +
+        (toCall > 0 ? '<button class="pk-b ' + (toCall >= stck ? 'pk-allin' : 'pk-call') + '" data-a="call"><span>' + (toCall >= stck ? S.allin : S.call) + '</span><small>' + fmt(toCall) + '</small><kbd>C</kbd></button>' : '<button class="pk-b pk-check" data-a="check"><span>' + S.check + '</span><kbd>C</kbd></button>') +
+        (canRaise ? '<button class="pk-b ' + (onlyAll ? 'pk-allin' : 'pk-raise') + '" data-a="raise"><span>' + (onlyAll ? S.allin : hd.curBet === 0 ? S.bet : S.raise) + '</span><small id="pk-rv">' + fmt(minTo) + '</small><kbd>R</kbd></button>' : '') +
+        '</div></div>';
+    } else if (hd && !hd.done && myP && !myP.folded && !myP.allin && !M.paused) {
+      const toCall = Math.max(0, Math.min(hd.curBet - myP.bet, meS.stack));
+      if (app.pre && ((app.pre.t === 'call' && app.pre.amt !== toCall) || (app.pre.t === 'chk' && toCall > 0) || (app.pre.t === 'fold' && toCall === 0))) app.pre = null;
+      const opts = toCall === 0 ? [['cf', S.preCF], ['chk', S.check], ['any', S.preAny]] : [['fold', S.fold], ['call', S.call + ' ' + fmt(toCall)], ['any', S.preAny]];
+      app.preAmt = toCall;
+      bar = '<div class="pk-actions pk-preacts"><div class="pk-turn pk-muted">' + S.preTitle + '</div><div class="pk-btns">' + opts.map(([t, l]) => '<button type="button" class="pk-pa' + (app.pre && app.pre.t === t ? ' on' : '') + '" data-pre="' + t + '" aria-pressed="' + !!(app.pre && app.pre.t === t) + '"><i></i>' + l + '</button>').join('') + '</div></div>';
     }
-    // my controls
+    // ---- my controls ----
     let mine = '';
     if (meS) {
       if (!M.over && !(cfg.mode === 'torneo' && meS.stack === 0)) mine += meS.sitOut ? '<button class="btn btn--sm pri" data-r="back">' + S.back + '</button>' : meS.sitOutNext ? '<span class="small">' + S.outNext + '</span> <button class="btn btn--sm" data-r="back">' + S.stay + '</button>' : '<button class="btn btn--sm" data-r="sitout">' + S.sitOut + '</button>';
       if (meS.stack === 0 && cfg.mode !== 'torneo' && (!hd || hd.done || !hd.pl[mySeat])) mine += '<button class="btn btn--sm pri" data-r="rebuy">' + S.rebuy + ' ' + fmt(cfg.stack) + '</button>';
       if (hd && hd.done && hd.pl[mySeat] && !(hd.shown && hd.shown[mySeat])) mine += '<button class="btn btn--sm" data-r="show">' + S.show + '</button>';
       if (!(cfg.mode === 'torneo' && M.started)) mine += '<button class="btn btn--sm" data-r="stand">' + S.stand + '</button>';
+      mine += '<span class="pk-emow"><button class="btn btn--sm pk-emob" id="pk-emo" type="button" aria-expanded="' + !!app.emoOpen + '" title="' + S.react + '">😊 ' + S.react + '</button>' + (app.emoOpen ? '<span class="pk-emop">' + EMO.map(e => '<button type="button" data-emo="' + e + '">' + e + '</button>').join('') + '</span>' : '') + '</span>';
     } else if ((M.kicked || []).includes(app.me.id)) mine = '<span class="small">' + S.kickedMsg + '</span>';
     else if (M.pending && M.pending.some(x => x.id === app.me.id)) mine = '<span class="small">' + S.pendingSeat + '</span>';
     else mine = '<span class="small">' + (v.seats.every(Boolean) ? S.full : S.spect) + '</span>';
     let hostc = '';
     if (meHost) {
-      hostc = '<div class="pk-host">' + (!M.started && !M.over ? '<button class="btn btn--sm pri" data-cmd="start"' + (v.seats.filter(Boolean).length < 2 ? ' disabled' : '') + '>' + S.start + '</button>' : '') +
-        (M.started ? '<button class="btn btn--sm" data-cmd="pause">' + (M.paused ? S.resume : S.pause) + '</button>' : '') +
-        (v.seats.some(s => !s) && !(cfg.mode === 'torneo' && M.started) ? '<button class="btn btn--sm" data-cmd="bot">' + S.addBot + '</button>' : '') +
+      hostc = '<div class="pk-host">' + (!M.started && !M.over ? '<button class="btn pri pk-startb" data-cmd="start"' + (v.seats.filter(Boolean).length < 2 ? ' disabled' : '') + '>▶ ' + S.start + '</button>' : '') +
+        (M.started ? '<button class="btn btn--sm" data-cmd="pause">' + (M.paused ? '▶ ' + S.resume : '⏸ ' + S.pause) + '</button>' : '') +
+        (v.seats.some(s => !s) && !(cfg.mode === 'torneo' && M.started) ? '<button class="btn btn--sm" data-cmd="bot">🤖 ' + S.addBot + '</button>' : '') +
         '<button class="btn btn--sm" data-cmd="close">' + S.endGame + '</button></div>';
-      if (M.pending && M.pending.length) hostc += '<div class="pk-pend">' + M.pending.map(x => { const p = M.players[x.id]; return '<div>' + esc(p ? p.name : '?') + ' ' + S.pending + ' <button class="btn btn--sm pri" data-cmd="approve" data-id="' + x.id + '">' + S.approveBtn + '</button><button class="btn btn--sm" data-cmd="deny" data-id="' + x.id + '">' + S.deny + '</button></div>'; }).join('') + '</div>';
+      if (M.pending && M.pending.length) hostc += '<div class="pk-pend">' + M.pending.map(x => { const p = M.players[x.id]; return '<div>' + esc(p ? (p.av || '') + ' ' + p.name : '?') + ' ' + S.pending + ' <button class="btn btn--sm pri" data-cmd="approve" data-id="' + x.id + '">' + S.approveBtn + '</button><button class="btn btn--sm" data-cmd="deny" data-id="' + x.id + '">' + S.deny + '</button></div>'; }).join('') + '</div>';
     }
-    // side panel
+    // ---- side panel ----
     const tabs = ['chat', 'log', 'players'];
     let feed = '';
-    if (app.logTab === 'chat') feed = (M.chat || []).map(c => c.sys ? '<div class="pk-sys">' + (c.txt === 'lvl' ? S.levelUp + ': ' + fmt(c.v[0]) + '/' + fmt(c.v[1]) : c.txt === 'host' ? esc((M.players[c.id] || {}).name || '?') + ' ' + S.newHost : '') + '</div>' : '<div><b>' + esc((M.players[c.id] || {}).name || '?') + ':</b> ' + esc(c.txt) + '</div>').join('');
+    if (app.logTab === 'chat') feed = (M.chat || []).map(c => c.sys ? '<div class="pk-sys">' + (c.txt === 'lvl' ? '⏫ ' + S.levelUp + ': ' + fmt(c.v[0]) + '/' + fmt(c.v[1]) : c.txt === 'host' ? esc((M.players[c.id] || {}).name || '?') + ' ' + S.newHost : '') + '</div>' : '<div class="pk-msgl"><b>' + esc(((M.players[c.id] || {}).av || '') + ' ' + ((M.players[c.id] || {}).name || '?')) + '</b> ' + esc(c.txt) + '</div>').join('') || '<div class="pk-sys">' + S.chatEmpty + '</div>';
     else if (app.logTab === 'log') feed = hd ? '<div class="pk-ls">' + S.handNo + ' #' + hd.no + '</div>' + hd.log.filter(e => e.a !== 'ante').map(e => logLine(e, v, M)).join('') : '';
     else {
       const rows = Object.keys(M.players).map(id => { const p = M.players[id]; const seat = v.seats.findIndex(s => s && s.id === id); const stack = seat >= 0 ? v.seats[seat].stack : 0;
         const net = cfg.mode === 'torneo' ? null : stack - (p.buyins || 0) * cfg.stack; return { id, p, seat, stack, net }; }).filter(r => r.seat >= 0 || r.p.buyins).sort((a, b) => b.stack - a.stack);
       feed = '<table class="pk-tbl"><tr><th></th><th>' + S.stackCol + '</th>' + (cfg.mode === 'torneo' ? '' : '<th>' + S.net + '</th>') + '<th></th></tr>' + rows.map(r => '<tr><td>' + esc(r.p.av || '') + ' ' + esc(r.p.name) + (r.p.online === false && !r.p.bot ? ' <span class="small">(' + S.away + ')</span>' : '') + '</td><td>' + fmt(r.stack) + '</td>' + (cfg.mode === 'torneo' ? '' : '<td class="' + (r.net >= 0 ? 'pos' : 'neg') + '">' + (r.net > 0 ? '+' : '') + fmt(r.net) + '</td>') + '<td>' + (meHost && r.id !== app.me.id && r.seat >= 0 ? '<button class="btn btn--sm" data-cmd="kick" data-id="' + r.id + '">' + S.kick + '</button>' : '') + '</td></tr>').join('') + '</table>';
     }
-    const lvl = cfg.mode === 'torneo' ? ' · ' + S.level + ' ' + M.level + (M.started ? ' (<span id="pk-lvl"></span>)' : '') : '';
-    return '<div class="pk-room"><div class="pk-top"><div><b>' + S.copyCode + ' ' + app.code + '</b> · ' + S.blinds + ' ' + fmt(v.cfg.sb) + '/' + fmt(v.cfg.bb) + (v.cfg.ante ? ' (ante ' + fmt(v.cfg.ante) + ')' : '') + lvl + '</div>' +
-      '<div class="pk-inv"><span class="small">' + S.invite + ':</span><button class="btn btn--sm" id="pk-copy" data-l="' + esc(link) + '">' + S.copy + '</button>' + (navigator.share ? '<button class="btn btn--sm" id="pk-share">' + S.share + '</button>' : '') +
-      '<a class="btn btn--sm" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent((EN ? 'Join my poker game on PokerEFX: ' : 'Únete a mi partida de póker en PokerEFX: ') + link) + '">' + S.whatsapp + '</a>' +
-      '<button class="btn btn--sm" id="pk-snd" aria-pressed="' + soundOn + '">' + S.sound + (soundOn ? ' ✓' : '') + '</button><button class="btn btn--sm" id="pk-leave">' + S.leave + '</button></div></div>' +
-      '<div class="pk-main"><div class="pk-tablewrap"><div class="pk-table"><div class="pk-felt"><div class="pk-board">' + board + '</div>' + pot + center + '</div>' + seats + '</div>' +
+    // ---- top bar + settings ----
+    const tor = cfg.mode === 'torneo';
+    const sets = app.setOpen ? '<div class="pk-setp" id="pk-setp"><b>' + S.settings + '</b><div class="pk-srow"><span>' + S.feltLbl + '</span><div class="pk-sw">' + FELTS.map(f => '<button type="button" class="pk-swb s-' + f + (PREF.felt === f ? ' on' : '') + '" data-felt="' + f + '" aria-label="' + f + '"></button>').join('') + '</div></div>' +
+      [['four', S.four], ['help', S.help], ['fx', S.anim]].map(([k, l]) => '<label class="pk-tg"><input type="checkbox" data-pref="' + k + '"' + (PREF[k] ? ' checked' : '') + '><span></span>' + l + '</label>').join('') +
+      '<label class="pk-tg"><input type="checkbox" data-pref="sound"' + (soundOn ? ' checked' : '') + '><span></span>' + S.sound + '</label><div class="pk-keys small">' + S.keys + '</div></div>' : '';
+    const top = '<div class="pk-top"><div class="pk-pills"><span class="pk-pill pk-codep">' + S.copyCode + ' <b>' + app.code + '</b></span><span class="pk-pill">' + S.blinds + ' <b>' + fmt(v.cfg.sb) + '/' + fmt(v.cfg.bb) + '</b>' + (v.cfg.ante ? ' · ante ' + fmt(v.cfg.ante) : '') + '</span>' +
+      (tor ? '<span class="pk-pill">' + S.level + ' <b>' + M.level + '</b>' + (M.started ? ' · <span id="pk-lvl"></span>' : '') + '</span>' : '<span class="pk-pill">' + S.cashShort + '</span>') + '</div>' +
+      '<div class="pk-tools"><button class="pk-tool pk-invb" id="pk-copy" data-l="' + esc(link) + '">🔗 ' + S.copy + '</button>' + (navigator.share ? '<button class="pk-tool" id="pk-share">' + S.share + '</button>' : '') +
+      '<a class="pk-tool pk-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent((EN ? 'Join my poker game on PokerEFX: ' : 'Únete a mi partida de póker en PokerEFX: ') + link) + '">' + S.whatsapp + '</a>' +
+      '<button class="pk-tool pk-ico" id="pk-snd" aria-pressed="' + soundOn + '" title="' + S.sound + '" aria-label="' + S.sound + '">' + (soundOn ? '🔊' : '🔇') + '</button>' +
+      '<button class="pk-tool pk-ico" id="pk-set" aria-expanded="' + !!app.setOpen + '" title="' + S.settings + '" aria-label="' + S.settings + '">⚙️</button>' +
+      '<button class="pk-tool" id="pk-leave">' + S.leave + '</button></div>' + sets + '</div>';
+    return '<div class="pk-room f-' + PREF.felt + (PREF.four ? ' pk-4c' : '') + (PREF.fx ? '' : ' pk-nofx') + '">' + top +
+      '<div class="pk-main"><div class="pk-tablewrap"><div class="pk-table"><div class="pk-rail"><div class="pk-felt"><div class="pk-logo">PokerEFX</div><div class="pk-center"><div class="pk-board">' + board + '</div>' + pot + center + '</div></div></div>' + bets + dealer + seats + '</div>' +
       '<div id="pk-notes" class="pk-notes"></div>' + bar + '<div class="pk-mine">' + mine + '</div>' + hostc + '</div>' +
       '<aside class="pk-side"><div class="pk-tabs">' + tabs.map(t => '<button type="button" data-tab="' + t + '"' + (app.logTab === t ? ' class="on"' : '') + '>' + S[t] + '</button>').join('') + '</div><div class="pk-feed" id="pk-feed">' + feed + '</div>' +
-      (app.logTab === 'chat' ? '<form id="pk-chat" class="pk-chatf"><input id="pk-say" maxlength="200" placeholder="' + S.say + '" autocomplete="off"><button class="btn btn--sm" type="submit">' + S.send + '</button></form>' : '') + '</aside></div>' +
+      (app.logTab === 'chat' ? '<form id="pk-chat" class="pk-chatf"><input id="pk-say" maxlength="200" placeholder="' + S.say + '" autocomplete="off"><button class="btn btn--sm pri" type="submit">' + S.send + '</button></form>' : '') + '</aside></div>' +
       '<p class="small pk-legal">' + S.chipsOnly + ' ' + S.rules + '.</p></div>';
+  }
+
+  // ---------------- animation layer (lives outside the re-rendered DOM) ----------------
+  const fxLayer = document.createElement('div'); fxLayer.className = 'pk-fx'; fxLayer.setAttribute('aria-hidden', 'true'); document.body.appendChild(fxLayer);
+  function rc(el) { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; }
+  function snapFx() { const m = {}; root.querySelectorAll('[data-fk]').forEach(el => { m[el.dataset.fk] = rc(el); }); return m; }
+  function fly(html, cls, a, b, o) {
+    const g = document.createElement('div'); g.className = 'pk-ghost ' + (cls || ''); g.innerHTML = html; g.style.left = a.x + 'px'; g.style.top = a.y + 'px'; fxLayer.appendChild(g);
+    const end = 'translate(calc(-50% + ' + (b.x - a.x) + 'px), calc(-50% + ' + (b.y - a.y) + 'px)) scale(' + (o.s1 || 1) + ') rotate(' + (o.rot || 0) + 'deg)';
+    const an = g.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: end, opacity: o.o1 == null ? 1 : o.o1 }], { duration: o.d || 450, delay: o.delay || 0, easing: 'cubic-bezier(.25,.75,.3,1)', fill: 'both' });
+    an.onfinish = () => g.remove(); setTimeout(() => g.remove(), (o.d || 450) + (o.delay || 0) + 400);
+  }
+  function runFx(before, pv, v) {
+    const hd = v.hand, ph = pv && pv.hand; if (!hd || !app.fxReady) return;
+    const tbl = $('.pk-table'); if (!tbl) return; const T = rc(tbl), mid = { x: T.x, y: T.y - T.h * 0.04 };
+    const after = fk => { const el = root.querySelector('[data-fk="' + fk + '"]'); return el ? rc(el) : null; };
+    const potR = after('pot') || before.pot || mid, mySeat = v.seats.findIndex(s => s && s.id === app.me.id);
+    // dealer button slides to its new seat
+    const d0 = before.dealer, del = root.querySelector('[data-fk="dealer"]');
+    if (d0 && del && motionOK()) { const d1 = rc(del), dx = d0.x - d1.x, dy = d0.y - d1.y; if (Math.abs(dx) + Math.abs(dy) > 4) del.animate([{ transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px))' }, { transform: 'translate(-50%,-50%)' }], { duration: 700, easing: 'cubic-bezier(.3,.8,.3,1)' }); }
+    if (!motionOK()) { if (hd.done && app.show && app.wonFx !== hd.no && hd.result) { app.wonFx = hd.no; if (hd.result.won[mySeat]) SND.win(); } return; }
+    if (ph && ph.no === hd.no) {
+      // bets are swept into the pot at the end of each street
+      if (hd.street !== ph.street || (hd.done && !ph.done)) { let q = 0; for (const s in ph.pl) if (ph.pl[s].bet > 0 && before['bet' + s]) fly(chips(ph.pl[s].bet), 'pk-gchips', before['bet' + s], potR, { d: 420, delay: q++ * 45 }); if (q) setTimeout(SND.chips, 330); }
+      // folded cards are thrown to the middle
+      for (const s in hd.pl) if (hd.pl[s].folded && ph.pl[s] && !ph.pl[s].folded && before['cards' + s]) fly(cardHTML(null, 'pk-gc') + cardHTML(null, 'pk-gc'), 'pk-gfold', before['cards' + s], mid, { d: 460, o1: 0, s1: 0.55, rot: 35 });
+    }
+    // the pot goes to the winner(s)
+    if (hd.done && app.show && app.wonFx !== hd.no && hd.result) {
+      app.wonFx = hd.no; const from = before.pot || potR; let q = 0;
+      for (const j in hd.result.won) { const to = after('ava' + j); if (to) fly(chips(hd.result.won[j]), 'pk-gchips pk-gwin', from, to, { d: 720, delay: 420 + q++ * 140, o1: 0.15, s1: 1.15 }); }
+      setTimeout(() => (hd.result.won[mySeat] ? SND.win : SND.chips)(), 900);
+    }
+  }
+  function bubble(id, html, cls, dur) {
+    const a = root.querySelector('.pk-seat[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"] .pk-ava'); if (!a) return;
+    const r = rc(a), g = document.createElement('div'); g.className = 'pk-bub ' + (cls || ''); g.innerHTML = html; g.style.left = r.x + 'px'; g.style.top = (r.y - r.h * 0.45) + 'px'; fxLayer.appendChild(g);
+    const an = g.animate([{ transform: 'translate(-50%,-70%) scale(.4)', opacity: 0 }, { transform: 'translate(-50%,-100%) scale(1.08)', opacity: 1, offset: 0.1 }, { transform: 'translate(-50%,-100%) scale(1)', opacity: 1, offset: 0.82 }, { transform: 'translate(-50%,-135%) scale(1)', opacity: 0 }], { duration: dur || 2600, easing: 'ease-out' });
+    an.onfinish = () => g.remove();
   }
 
   function bindTable() {
@@ -559,18 +755,28 @@
     root.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => request({ k: b.dataset.r })));
     root.querySelectorAll('[data-cmd]').forEach(b => b.addEventListener('click', () => { if (app.isHost) hostCmd(b.dataset.cmd, b.dataset.id); }));
     root.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { app.logTab = b.dataset.tab; render(); }));
-    const cp = $('#pk-copy'); if (cp) cp.addEventListener('click', () => { navigator.clipboard && navigator.clipboard.writeText(cp.dataset.l); cp.textContent = S.copied; });
+    const cp = $('#pk-copy'); if (cp) cp.addEventListener('click', () => { navigator.clipboard && navigator.clipboard.writeText(cp.dataset.l); cp.textContent = '✓ ' + S.copied; });
     const sh = $('#pk-share'); if (sh) sh.addEventListener('click', () => navigator.share({ title: 'PokerEFX', text: EN ? 'Join my poker game' : 'Únete a mi partida de póker', url: $('#pk-copy').dataset.l }).catch(() => {}));
-    $('#pk-snd').addEventListener('click', () => { soundOn = !soundOn; LS.set('sound', soundOn); render(); });
+    $('#pk-snd').addEventListener('click', () => { soundOn = !soundOn; LS.set('sound', soundOn); if (soundOn) SND.chip(); render(); });
+    $('#pk-set').addEventListener('click', () => { app.setOpen = !app.setOpen; render(); });
+    root.querySelectorAll('[data-felt]').forEach(b => b.addEventListener('click', () => { PREF.felt = b.dataset.felt; LS.set('felt', PREF.felt); render(); }));
+    root.querySelectorAll('[data-pref]').forEach(b => b.addEventListener('change', () => { const k = b.dataset.pref; if (k === 'sound') { soundOn = b.checked; LS.set('sound', soundOn); } else { PREF[k] = b.checked; LS.set(k, b.checked); } render(); }));
+    const eb = $('#pk-emo'); if (eb) eb.addEventListener('click', () => { app.emoOpen = !app.emoOpen; render(); });
+    root.querySelectorAll('[data-emo]').forEach(b => b.addEventListener('click', () => { const e = b.dataset.emo; if (Date.now() - (app.emoSent || 0) < 900) return; app.emoSent = Date.now(); send('emo', { id: app.me.id, e }); bubble(app.me.id, e, 'pk-emo'); app.emoOpen = false; render(); }));
+    root.querySelectorAll('[data-pre]').forEach(b => b.addEventListener('click', () => { const t = b.dataset.pre, hd = app.st && app.st.v.hand; if (!hd) return; app.pre = app.pre && app.pre.t === t ? null : { t, hand: hd.no, amt: app.preAmt }; render(); }));
     $('#pk-leave').addEventListener('click', () => { if (app.isHost && !confirm(EN ? 'You are the host: if you leave, another player will take over. Leave?' : 'Eres el anfitrión: si sales, otro jugador dirigirá la sala. ¿Salir?')) return; if (!app.isHost) request({ k: 'stand' }); setTimeout(() => { location.href = location.pathname; }, 700); });
     const cf = $('#pk-chat'); if (cf) cf.addEventListener('submit', e => { e.preventDefault(); const t = $('#pk-say').value.trim(); if (t) { request({ k: 'chat', txt: t }); $('#pk-say').value = ''; } });
     const sl = $('#pk-slide'), num = $('#pk-num'), rv = $('#pk-rv');
-    const setTo = x => { if (!app.bar) return; x = Math.max(app.bar.minTo, Math.min(app.bar.maxTo, Math.round(+x || 0))); if (sl) sl.value = x; if (num) num.value = x; if (rv) rv.textContent = fmt(x); app.raiseTo = x; };
+    const setTo = x => { if (!app.bar) return; x = Math.max(app.bar.minTo, Math.min(app.bar.maxTo, Math.round(+x || 0))); if (sl) sl.value = x; if (num) num.value = x; if (rv) rv.textContent = fmt(x); app.raiseTo = x;
+      if (sl) sl.style.setProperty('--fill', ((x - app.bar.minTo) / Math.max(1, app.bar.maxTo - app.bar.minTo) * 100).toFixed(1) + '%');
+      root.querySelectorAll('[data-to]').forEach(b => b.classList.toggle('on', +b.dataset.to === x));
+      const rb = root.querySelector('[data-a="raise"]'); if (rb) { rb.classList.toggle('pk-allin', x >= app.bar.maxTo); rb.classList.toggle('pk-raise', x < app.bar.maxTo); const sp = rb.querySelector('span'); if (sp && app.bar.maxTo > app.bar.minTo) sp.textContent = x >= app.bar.maxTo ? S.allin : app.bar.bet ? S.bet : S.raise; } };
     const rk = app.st && app.st.v.hand ? app.st.v.hand.no + '-' + app.st.v.hand.curBet + '-' + app.st.v.hand.street : '';
-    if (app.bar && rk === app.raiseKey && app.raiseTo >= app.bar.minTo && app.raiseTo <= app.bar.maxTo) setTimeout(() => setTo(app.raiseTo)); else app.raiseTo = app.bar ? app.bar.minTo : 0;
+    if (app.bar && rk === app.raiseKey && app.raiseTo >= app.bar.minTo && app.raiseTo <= app.bar.maxTo) setTo(app.raiseTo); else { app.raiseTo = app.bar ? app.bar.minTo : 0; if (sl) setTo(app.raiseTo); }
     app.raiseKey = rk;
-    if (sl) sl.addEventListener('input', () => setTo(sl.value));
+    if (sl) { sl.addEventListener('input', () => setTo(sl.value)); sl.addEventListener('wheel', e => { e.preventDefault(); setTo(app.raiseTo + (e.deltaY < 0 ? 1 : -1) * app.bar.step); }, { passive: false }); }
     if (num) { num.addEventListener('change', () => setTo(num.value)); num.addEventListener('input', () => { const x = +num.value; if (app.bar && x >= app.bar.minTo && x <= app.bar.maxTo) { app.raiseTo = x; if (rv) rv.textContent = fmt(x); if (sl) sl.value = x; } }); }
+    root.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => setTo(app.raiseTo + (+b.dataset.step) * (app.bar ? app.bar.step : 1))));
     root.querySelectorAll('[data-to]').forEach(b => b.addEventListener('click', () => setTo(b.dataset.to)));
     root.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => doAct(b.dataset.a)));
   }
@@ -582,16 +788,21 @@
     root.querySelectorAll('[data-a]').forEach(b => { b.disabled = true; });
     clearTimeout(app.reEnable); app.reEnable = setTimeout(() => root.querySelectorAll('[data-a]').forEach(b => { b.disabled = false; }), 2500);
   }
-  document.addEventListener('pointerdown', e => { if (root.contains(e.target)) app.ptr = true; }, true);
+  document.addEventListener('pointerdown', e => { if (root.contains(e.target)) app.ptr = true;
+    if (app.setOpen && !e.target.closest('#pk-setp,#pk-set')) { app.setOpen = false; setTimeout(render, 0); }
+    if (app.emoOpen && !e.target.closest('.pk-emow')) { app.emoOpen = false; setTimeout(render, 0); } }, true);
   const ptrUp = () => { if (!app.ptr) return; app.ptr = false; if (app.pendingRender) { app.pendingRender = false; setTimeout(render, 0); } };
   document.addEventListener('pointerup', ptrUp, true); document.addEventListener('pointercancel', ptrUp, true);
   document.addEventListener('keydown', e => {
     if (!app.st || /INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || '')) return;
     const k = e.key.toLowerCase(); const btn = s => root.querySelector('[data-a="' + s + '"]');
     if (k === 'f' && btn('fold')) btn('fold').click();
-    else if (k === 'c' && (btn('call') || btn('check'))) (btn('call') || btn('check')).click();
+    else if ((k === 'c' || k === ' ') && (btn('call') || btn('check'))) { e.preventDefault(); (btn('call') || btn('check')).click(); }
     else if (k === 'r' && btn('raise')) btn('raise').click();
+    else if ((k === 'arrowup' || k === 'arrowdown' || k === '+' || k === '-') && $('#pk-slide')) { e.preventDefault(); const d = (k === 'arrowup' || k === '+') ? 1 : -1; const sl = $('#pk-slide'); sl.value = (+sl.value) + d * (+sl.step); sl.dispatchEvent(new Event('input')); }
+    else if (k === 'escape') { app.setOpen = false; app.emoOpen = false; render(); }
   });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && app.baseTitle) document.title = app.baseTitle; });
 
   // ---------------- boot ----------------
   const qs = new URLSearchParams(location.search); const code = (qs.get('sala') || qs.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
