@@ -30,7 +30,7 @@
 <ul><li><a href="/en/simulador/">Poker simulator</a></li><li><a href="/en/tablas/">Free preflop charts</a></li><li><a href="/en/rangos/">1,000+ range charts</a></li><li><a href="/en/aprende/rangos-push-fold.html">Push/fold chart</a></li><li><a href="/en/aprende/ranking-manos-poker.html">Poker hand rankings</a></li><li><a href="/en/calculadoras/">Calculators</a></li><li><a href="/en/aprende/">All guides</a></li></ul>
 <p><a class="btn pri" href="/en/">Back to the home page</a></p></div>
 </div></section>
-<script>if(/^\/en(\/|$)/.test(location.pathname)){document.getElementById('nf-es').hidden=true;document.getElementById('nf-en').hidden=false;document.documentElement.lang='en';document.title='Page not found | PokerEFX';}</script>
+<script>if(/^\/en(\/|$)/.test(location.pathname)){document.getElementById('nf-es').hidden=true;document.getElementById('nf-en').hidden=false;document.documentElement.lang='en';document.title='Page not found | PokerEFX';addEventListener('DOMContentLoaded',function(){document.querySelectorAll('header a[href^="/"],footer a[href^="/"]').forEach(function(x){var h=x.getAttribute('href');if(!/^\/en(\/|$)/.test(h)&&!x.hasAttribute('hreflang')&&!/Ver en espa/.test(x.textContent+(x.getAttribute('aria-label')||''))&&h!==location.pathname.replace(/^\/en/,''))x.setAttribute('href','/en'+(h==='/index.html'?'/':h));});});}</script>
 </main>
 <script src="/assets/site.js" data-root="/"></script>
 <script>FP.chrome('');</script>
