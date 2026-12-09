@@ -98,7 +98,10 @@ export function once(el, fn, { threshold = 0.35, margin = '0px', rescue = 3000 }
 }
 
 export function split(el, unit = 'words') {
-  if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+  // aria-label is prohibited on p/blockquote/span/div without a role (axe, 9-dec-2026): those get a screen-reader-only copy instead
+  const label = el.textContent.replace(/\s+/g, ' ').trim();
+  const named = el.matches('h1, h2, h3, h4, h5, h6, a[href], button, [role]');
+  if (named) { if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', label); }
   const inners = [];
   const wrap = (text, cls) => {
     const s = document.createElement('span');
@@ -134,6 +137,7 @@ export function split(el, unit = 'words') {
   };
   walk(el);
   el.querySelectorAll('.mo-w').forEach(w => w.setAttribute('aria-hidden', 'true'));
+  if (!named && !el.getAttribute('aria-label') && !el.querySelector(':scope > .sr-only')) { const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = label; el.prepend(sr); }
   return inners;
 }
 

@@ -29,12 +29,7 @@
 @font-face { font-family: "Host Grotesk"; font-style: normal; font-display: swap; font-weight: 300 800; src: url("/assets/fonts/host-grotesk-latin-wght-normal.woff2") format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-display: swap; font-weight: 100 800; src: url("/assets/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); }
 </style>
-<link rel="stylesheet" href="/assets/kit/system.css">
-<link rel="stylesheet" href="/assets/kit/ui/cards.css">
-<link rel="stylesheet" href="/assets/kit/motion/motion.css">
-<link rel="stylesheet" href="/assets/kit/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="/assets/kit/layout/layout.css">
-<link rel="stylesheet" href="/assets/kit/icons/icon.css">
+<link rel="stylesheet" href="/assets/kit/home.css">
 <style>
 :root {
   --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #8f8f8f;
@@ -111,8 +106,8 @@
   .app__list li[aria-current] span:last-child { color: var(--accent); }
   .app__open { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; padding: 24px; min-width: 0; }
   .rg { display: grid; grid-template-columns: repeat(13, 1fr); gap: 2px; align-self: start; }
-  .rg i { font: 500 10px/1 var(--font-mono); font-style: normal; color: rgba(255,255,255,.92); aspect-ratio: 1.25; display: grid; place-items: center; border-radius: 3px; overflow: hidden; }
-  .rg i.k-F { background: var(--k-F); color: #8f8f8f; } .rg i.k-R { background: var(--k-R); } .rg i.k-A { background: var(--k-A); } .rg i.k-C { background: var(--k-C); } .rg i.k-L { background: var(--k-L); }
+  .rg i { font: 500 10px/1 var(--font-mono); font-style: normal; color: #fff; aspect-ratio: 1.25; display: grid; place-items: center; border-radius: 3px; overflow: hidden; }
+  .rg i.k-F { background: var(--k-F); color: #b0b0b0; } .rg i.k-R { background: var(--k-R); } .rg i.k-A { background: var(--k-A); } .rg i.k-C { background: var(--k-C); } .rg i.k-L { background: var(--k-L); color: #111; }
   .app__side { display: grid; gap: 16px; align-content: start; font-size: 15px; }
   .app__side .dt { font-size: var(--t-card); margin: 0; font-weight: 500; }
   .bar { display: grid; gap: 6px; }
@@ -240,7 +235,7 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--split" data-enter="off" aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span><b>PokerEFX</b> · Free, no sign-up, in English and Spanish</p>

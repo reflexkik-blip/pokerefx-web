@@ -88,8 +88,8 @@ select, input[type=text], input[type=number], input[type=email], input[type=pass
 main > section:first-child:not(.fp-hero) { background: linear-gradient(180deg, var(--bg2) 0, var(--bg) 340px); }
 main > section:first-child:not(.fp-hero) h1 { font-size: clamp(2rem, 4.4vw, 3.1rem) }
 /* self-hosted fonts (23-nov): no third-party request, no layout shift */
-@font-face { font-family: 'Host Grotesk'; font-style: normal; font-display: swap; font-weight: 300 800; src: url('/assets/fonts/host-grotesk-latin-wght-normal.woff2') format('woff2') }
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: swap; font-weight: 100 800; src: url('/assets/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2') }
+@font-face { font-family: 'Host Grotesk'; font-style: normal; font-display: optional; font-weight: 300 800; src: url('/assets/fonts/host-grotesk-latin-wght-normal.woff2') format('woff2') }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: optional; font-weight: 100 800; src: url('/assets/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2') }
 /* 23-nov polish: no eyebrows, themed browser surfaces, bento features, one authored motion moment */
 .eyebrow { display: none }
 ::selection { background: color-mix(in srgb, var(--brass) 38%, transparent); color: var(--ink) }
