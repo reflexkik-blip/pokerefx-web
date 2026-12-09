@@ -63,7 +63,7 @@
     if (!force && store.get('consent', null)) return;
     let b = document.querySelector('.consent'); if (b) b.remove();
     b = document.createElement('div'); b.className = 'consent'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Cookies');
-    b.innerHTML = '<p>Usamos almacenamiento local para guardar tu progreso. Con tu permiso, también cookies de publicidad (Google) que mantienen la web gratis. <a href="' + root + 'legal/cookies.html">Más información</a></p>' +
+    b.innerHTML = '<p>Usamos almacenamiento local para guardar tu progreso. Con tu permiso, también cookies de publicidad (Google) que mantienen la web gratis. <a href="' + root + 'legal/cookies.html">Política de cookies</a></p>' +
       '<button class="btn btn--secondary" type="button" data-c="necessary">Solo necesarias</button><button class="btn pri btn--primary" type="button" data-c="all">Aceptar todo</button>';
     b.querySelectorAll('button').forEach(x => x.addEventListener('click', () => { const prev = store.get('consent', null); store.set('consent', x.dataset.c); b.remove(); if (prev && prev !== x.dataset.c) location.reload(); }));
     const host = document.querySelector('.closing__links') || document.querySelector('.fp-foot .fp-wrap'); if (host) host.insertBefore(b, host.querySelector('.footer__legal, .fp-legal')); else document.body.appendChild(b);
