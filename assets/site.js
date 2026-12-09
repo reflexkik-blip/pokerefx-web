@@ -22,7 +22,7 @@
     const tools = ['simulador', 'entrenar', 'tablas', 'calculadoras', 'replayer', 'laboratorio', 'herramientas'].includes(active);
     const h = document.createElement('header'); h.className = 'fp-top';
     h.innerHTML = '<div class="fp-wrap fp-bar"><a class="skip-link" href="#fp-main">Ir al contenido</a>' +
-      '<a class="fp-logo" href="' + R + 'index.html"><img src="/assets/icon.svg" alt="" width="24" height="24">PokerEFX</a>' +
+      '<a class="fp-logo" href="' + (R || './') + '"><img src="/assets/icon.svg" alt="" width="24" height="24">PokerEFX</a>' +
       '<nav class="fp-links" id="nav" aria-label="Principal">' +
       '<div class="fp-item"><a class="fp-link" href="' + R + 'simulador/"' + cur('simulador') + '>Simulador</a></div>' +
       '<div class="fp-item"><a class="fp-link" href="' + R + 'tablas/"' + cur('tablas') + '>Tablas</a></div>' +
@@ -46,7 +46,7 @@
     const f = document.createElement('footer'); f.className = 'fp-foot';
     f.innerHTML = '<div class="fp-wrap">' +
       (active === 'simulador' ? '' : '<div class="fp-close"><div><h2>Entrena antes de tu próximo torneo</h2><p>Diez minutos de simulador antes de jugar. Gratis y sin registro.</p></div><a class="btn btn--primary fp-cta fp-cta--wide" href="' + R + 'simulador/">Empezar a entrenar' + ARROW + '</a></div>') +
-      '<div class="fp-fgrid"><div class="fp-fbrand"><a class="fp-logo" href="' + R + 'index.html"><img src="/assets/icon.svg" alt="" width="24" height="24">PokerEFX</a>' +
+      '<div class="fp-fgrid"><div class="fp-fbrand"><a class="fp-logo" href="' + (R || './') + '"><img src="/assets/icon.svg" alt="" width="24" height="24">PokerEFX</a>' +
       '<p class="fp-lede">Herramientas gratis para estudiar póker de torneos con un solver. Solo para mayores de 18 años; aquí no se juega dinero (<a href="https://www.jugarbien.es" rel="noopener">jugarbien.es</a>).</p></div>' +
       col('Practicar', [['simulador/', 'Simulador'], ['entrenar/', 'Entrenar rangos'], ['tablas/', 'Tablas preflop'], ['jugar/', 'Jugar con amigos']]) +
       col('Analizar', [['calculadoras/', 'Calculadoras'], ['replayer/', 'Replayer'], ['laboratorio/', 'Laboratorio']]) +

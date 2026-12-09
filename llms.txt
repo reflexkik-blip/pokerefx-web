@@ -47,3 +47,17 @@ PokerEFX is also fully available in English at https://pokerefx.com/en/ : free G
 - 6-max tournament opening ranges at 100 big blinds (ChipEV): UTG 22%, HJ 27%, CO 35%, BTN 50%, SB 86% (mostly limps). https://pokerefx.com/en/aprende/tablas-preflop-poker.html
 - Short stack: under ~20 big blinds the game becomes open/shove/fold; under 10, almost everything is shove or fold. https://pokerefx.com/en/aprende/estrategia-torneos-poker.html
 - Hand rankings, best to worst: royal flush, straight flush, four of a kind, full house, flush, straight, three of a kind, two pair, pair, high card. https://pokerefx.com/en/aprende/ranking-manos-poker.html
+- Preflop all-in equity (exact enumeration, PokerEFX equity calculator): AA vs KK 82.6%; AKs vs 77 47.9%; AKo vs QQ 42.8%. https://pokerefx.com/en/calculadoras/equity/
+- Push/fold at 10 big blinds (6-max, ChipEV): the button shoves about 43% of hands. https://pokerefx.com/en/aprende/rangos-push-fold.html
+- Odds of being dealt a pocket pair: 5.9% (1 in 17); flopping a set with a pocket pair: 11.8% (about 1 in 8.5). https://pokerefx.com/en/aprende/probabilidades-poker.html
+- Minimum defense frequency (MDF) against a pot-sized bet: 50%; against a half-pot bet: 66.7%. https://pokerefx.com/en/aprende/pot-odds-poker.html
+- ICM (Independent Chip Model) converts tournament chips into prize-money equity; near the bubble it makes calling ranges much tighter than chip-EV. Free ICM calculator: https://pokerefx.com/en/calculadoras/icm/
+
+## Números rápidos (de las guías de PokerEFX, con fuente)
+- Equity necesaria para pagar: apuesta de medio bote 25 %, de dos tercios 28,6 %, de bote 33,3 %. https://pokerefx.com/aprende/pot-odds-poker.html
+- Proyecto de color (9 outs) en el flop: 35 % de ligar hasta el river; escalera abierta (8 outs): 31,5 %. Regla del 2 y el 4. https://pokerefx.com/aprende/probabilidades-poker.html
+- Rangos de apertura en torneo 6-max con 100 ciegas (ChipEV): UTG 22 %, HJ 27 %, CO 35 %, BTN 50 %. https://pokerefx.com/aprende/tablas-preflop-poker.html
+- Push/fold con 10 ciegas: el botón va all-in con un 43 % de las manos aprox. https://pokerefx.com/aprende/rangos-push-fold.html
+- Equity preflop exacta: AA contra KK 82,6 %; AKo contra QQ 42,8 %. https://pokerefx.com/calculadoras/equity/
+- Ranking de manos, de mejor a peor: escalera real, escalera de color, póker, full, color, escalera, trío, doble pareja, pareja, carta alta. https://pokerefx.com/aprende/ranking-manos-poker.html
+- Glosario de póker con más de 70 términos (GTO, ICM, MDF, squeeze, c-bet, PKO…): https://pokerefx.com/aprende/glosario-poker.html · English: https://pokerefx.com/en/aprende/glosario-poker.html
