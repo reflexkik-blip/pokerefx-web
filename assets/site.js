@@ -1,4 +1,4 @@
-/* PokerEFX — shared page chrome: header, footer, theme, cookie consent and ads (only after consent). */
+/* PokerEFX — shared page chrome: header, footer, theme, cookie consent and ads. */
 (function () {
   'use strict';
   // Fill in when the accounts exist (see /WEB_PLAN.md): Google AdSense publisher id, e.g. 'ca-pub-0000000000000000'.
@@ -6,6 +6,7 @@
   const store = {
     get(k, d) { try { const v = localStorage.getItem('fp.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem('fp.' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
+    del(k) { try { localStorage.removeItem('fp.' + k); } catch (e) { /* storage unavailable */ } },
   };
   const root = document.currentScript ? (document.currentScript.getAttribute('data-root') || '') : '';
   const NAV = [['simulador', 'Simulador'], ['entrenar', 'Entrenar rangos'], ['tablas', 'Tablas preflop'], ['laboratorio', 'Laboratorio'], ['herramientas', 'Herramientas'], ['aprende', 'Aprende'], ['cuenta', 'Mi cuenta']];
@@ -54,13 +55,33 @@
       col('PokerEFX', [['cuenta/', 'Mi cuenta'], ['contacto/', 'Contacto'], ['https://www.instagram.com/pokerefx/', 'Instagram'], ['https://www.youtube.com/@pokerefx', 'YouTube']]) + '</div>' +
       '<div class="fp-legal"><span>&copy; 2026 PokerEFX</span><a href="' + R + 'legal/privacidad.html">Privacidad</a><a href="' + R + 'legal/cookies.html">Cookies</a><a href="' + R + 'legal/aviso-legal.html">Aviso legal</a><a href="' + R + 'legal/cookies.html" id="fp-cookies">Preferencias de cookies</a></div></div>';
     document.body.appendChild(f);
-    f.querySelector('#fp-cookies').addEventListener('click', e => { e.preventDefault(); consentBanner(true); });
+    f.querySelector('#fp-cookies').addEventListener('click', e => { e.preventDefault(); cookiePrefs(); });
     consentBanner(false); ads();
   }
 
-  // cookie consent: ads and analytics only with an explicit yes; the choice can be changed from the footer
+  // Cookie consent. Where the GDPR applies (EEA, UK, Switzerland) Google's consent message owns ad consent: it is the
+  // Google-certified CMP (IAB TCF v2.2) that the AdSense tag shows by itself once the message is published in AdSense >
+  // Privacy & messaging > European regulations. There our banner goes away, a choice made in Google's message replaces
+  // the one made in ours, and «Preferencias de cookies» reopens Google's message. Everywhere else, and while that
+  // message is not published, our banner is the fallback: «Solo necesarias» asks for non-personalised ads (ads_head.html).
+  let gdpr = false;
+  window.googlefc = window.googlefc || {};
+  window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+  window.googlefc.callbackQueue.push({ CONSENT_API_READY: () => {
+    if (typeof window.__tcfapi !== 'function') return;
+    window.__tcfapi('addEventListener', 0, (tc, ok) => { // version 0 = latest TCF version, as in Google's own example
+      if (!ok || !tc || !tc.gdprApplies) return;
+      gdpr = true;
+      const b = document.querySelector('.consent'); if (b) b.remove();
+      if (tc.eventStatus === 'useractioncomplete') store.del('consent');
+    });
+  } });
+  function cookiePrefs() {
+    if (gdpr && typeof window.googlefc.showRevocationMessage === 'function') { store.del('consent'); window.googlefc.showRevocationMessage(); }
+    else consentBanner(true);
+  }
   function consentBanner(force) {
-    if (!force && store.get('consent', null)) return;
+    if (!force && (gdpr || store.get('consent', null))) return;
     let b = document.querySelector('.consent'); if (b) b.remove();
     b = document.createElement('div'); b.className = 'consent'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Cookies');
     b.innerHTML = '<p>Usamos almacenamiento local para guardar tu progreso. Con tu permiso, también cookies de publicidad (Google) que mantienen la web gratis. <a href="' + root + 'legal/cookies.html">Política de cookies</a></p>' +
@@ -68,12 +89,12 @@
     b.querySelectorAll('button').forEach(x => x.addEventListener('click', () => { const prev = store.get('consent', null); store.set('consent', x.dataset.c); b.remove(); if (prev && prev !== x.dataset.c) location.reload(); }));
     const host = document.querySelector('.closing__links') || document.querySelector('.fp-foot .fp-wrap'); if (host) host.insertBefore(b, host.querySelector('.footer__legal, .fp-legal')); else document.body.appendChild(b);
   }
-  // AdSense loads from each page head (Auto ads place the units); without full consent it serves non-personalised ads.
+  // AdSense loads from the page head (Auto ads place the units); the 404, account and contact pages carry no ad code.
   function ads() {
     document.querySelectorAll('.ad').forEach(el => { if (ADSENSE_CLIENT) el.remove(); else el.textContent = 'Publicidad'; });
   }
 
-  function consentOnly() { const c = document.getElementById('fp-cookies'); if (c) c.addEventListener('click', e => { e.preventDefault(); consentBanner(true); }); consentBanner(false); }
+  function consentOnly() { const c = document.getElementById('fp-cookies'); if (c) c.addEventListener('click', e => { e.preventDefault(); cookiePrefs(); }); consentBanner(false); }
   window.FP = { chrome, store, root, consentOnly };
 })();
 /* FX: header shadow once the page scrolls; numbers that count up when they come into view */
