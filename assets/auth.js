@@ -20,12 +20,22 @@
   function restore(data) { try { Object.entries(data || {}).forEach(([k, v]) => { if (KEYS.test(k)) localStorage.setItem(k, v); }); } catch (e) { /* storage blocked */ } }
   function histLen(data) { try { return JSON.parse(data['sim.hist'] || '[]').length; } catch (e) { return 0; } }
 
+  // lessons done on any device count: union of both copies, best score of each lesson
+  function mergeLessons(a, b) {
+    const read = s => { try { const d = JSON.parse(s || '{}'); return d && typeof d === 'object' ? d : {}; } catch (e) { return {}; } };
+    const x = read(a), y = read(b); Object.keys(y).forEach(k => { if (!x[k] || (y[k] && y[k].ok > x[k].ok)) x[k] = y[k]; });
+    return Object.keys(x).length ? JSON.stringify(x) : null;
+  }
+
   async function sync() {
     if (!sb || !user) return;
     const { data: row } = await sb.from('progress').select('data, updated_at').eq('user_id', user.id).maybeSingle();
     const local = snapshot();
     // keep whichever copy has more training; then save the merged result
+    const lessons = mergeLessons(local['fp.lecc'], row && row.data && row.data['fp.lecc']);
     if (row && histLen(row.data) > histLen(local)) restore(row.data);
+    else if (row && row.data && row.data['fp.nivel'] && !local['fp.nivel']) restore({ 'fp.nivel': row.data['fp.nivel'] });
+    if (lessons) restore({ 'fp.lecc': lessons });
     await sb.from('progress').upsert({ user_id: user.id, data: snapshot(), updated_at: new Date().toISOString() });
     try { localStorage.setItem('fp.lastsync', JSON.stringify(Date.now())); } catch (e) { /* storage blocked */ }
   }
