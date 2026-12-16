@@ -153,6 +153,9 @@
   #daily .small { font-size: 14px; color: var(--muted); margin: 0; }
   /* consent: the one legal notice (AdSense), small, at the foot */
   .nav__actions .btn { --btn-h: 44px; min-height: 44px; }
+  @media (min-width: 1024px) { .nav.nav--centre .nav__bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px; } .nav.nav--centre .nav__links { position: static; transform: none; inset: auto; justify-self: center; gap: 0; } .nav.nav--centre .nav__actions { gap: 4px; margin: 0; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { .nav.nav--centre .nav__links .nav__link { padding-inline: 8px; } .nav__actions a[href="cuenta/"] { display: none; } }
+  @media (min-width: 1024px) and (max-width: 1099px) { .nav.nav--centre .nav__bar { gap: 8px; } .nav.nav--centre .nav__links .nav__link { padding-inline: 6px; } .nav.nav--centre .nav__actions .btn { padding-inline: 12px; } }
   .consent { position: static; margin: 0 0 32px; color: var(--p-ink); padding: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 14px; }
   .footer__legal > span { display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .consent p { margin: 0; flex: 1 1 100%; }
@@ -182,7 +185,7 @@
   @media (max-width: 1023px) { .hero > .wrap > .hero-text { height: auto !important; } .hero--split .hero__media { flex: 0 0 auto !important; } }
   @media (max-width: 639px) { .app__open { grid-template-columns: 1fr; padding: 16px; } .rg i { font-size: 7px; } #herramientas .panel { --p-h: 200px; } .app__side .bar:nth-of-type(n+3) { display: none; } }
 </style>
-<link rel="stylesheet" href="assets/niveles.css?v=4">
+<link rel="stylesheet" href="assets/niveles.css?v=5">
 <link rel="alternate" hreflang="es" href="https://pokerefx.com/"><link rel="alternate" hreflang="en" href="https://pokerefx.com/en/"><link rel="alternate" hreflang="x-default" href="https://pokerefx.com/en/"></head>
 <body>
 <!-- type: software
@@ -222,6 +225,7 @@
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="jugar/">Jugar</a></div>
+      <div class="nav__item"><a class="nav__link" href="reto/">Reto</a></div>
       <div class="nav__item"><a class="nav__link" href="nivel/">Niveles</a></div>
       <div class="nav__item"><a class="nav__link" href="aprende/">Aprende</a></div>
     </nav>
@@ -243,7 +247,7 @@
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span><b>PokerEFX</b> · Gratis, sin registro y en español</p>
         <h1 id="hero-h">Simulador de póker para torneos</h1>
         <p class="hero__lead">Juegas la mano y el solver te dice cuántas ciegas pierde tu jugada frente a la mejor. 1.061 tablas de 5 a 100 ciegas.</p>
-        <!--LVH--><div class="lv-quick" data-no-tr><span>¿Cuál es tu nivel?</span><div><a href="principiante/" data-set="principiante">Principiante</a><a href="avanzado/" data-set="avanzado">Avanzado</a><a href="experto/" data-set="experto">Experto</a></div></div><!--/LVH--><div class="btn-row"><a class="btn btn--primary" href="simulador/">Empezar a entrenar<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#tablas">Ver tablas preflop</a></div>
+        <!--LVH--><div class="lv-quick" data-no-tr><span>¿Cuál es tu nivel?</span><div><a href="principiante/" data-set="principiante">Principiante</a><a href="avanzado/" data-set="avanzado">Avanzado</a><a href="experto/" data-set="experto">Experto</a></div></div><a class="lv-day" data-no-tr href="reto/">Reto de hoy: 5 manos en 2 minutos<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><!--/LVH--><div class="btn-row"><a class="btn btn--primary" href="simulador/">Empezar a entrenar<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#tablas">Ver tablas preflop</a></div>
       </div>
       <div class="hero__media win ui ui-live span-6 start-7">
         <div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>pokerefx · prueba rápida</span></div>
@@ -451,6 +455,6 @@
 <script type="module" src="assets/kit/system.js"></script>
 <script type="module" src="assets/kit/motion/motion.js"></script>
 <script type="module" src="assets/kit/layout/layout.js"></script>
-<script src="assets/niveles.js?v=4" defer></script>
+<script src="assets/niveles.js?v=5" defer></script>
 </body>
 </html>

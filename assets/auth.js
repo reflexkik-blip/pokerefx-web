@@ -27,6 +27,12 @@
     return Object.keys(x).length ? JSON.stringify(x) : null;
   }
 
+  // daily challenge: every day played on any device counts
+  function mergeDays(a, b) {
+    const read = s => { try { const d = JSON.parse(s || '{}'); return d && typeof d === 'object' ? d : {}; } catch (e) { return {}; } };
+    const x = Object.assign(read(b), read(a)); return Object.keys(x).length ? JSON.stringify(x) : null;
+  }
+
   async function sync() {
     if (!sb || !user) return;
     const { data: row } = await sb.from('progress').select('data, updated_at').eq('user_id', user.id).maybeSingle();
@@ -36,6 +42,7 @@
     if (row && histLen(row.data) > histLen(local)) restore(row.data);
     else if (row && row.data && row.data['fp.nivel'] && !local['fp.nivel']) restore({ 'fp.nivel': row.data['fp.nivel'] });
     if (lessons) restore({ 'fp.lecc': lessons });
+    const days = mergeDays(local['fp.reto'], row && row.data && row.data['fp.reto']); if (days) restore({ 'fp.reto': days });
     await sb.from('progress').upsert({ user_id: user.id, data: snapshot(), updated_at: new Date().toISOString() });
     try { localStorage.setItem('fp.lastsync', JSON.stringify(Date.now())); } catch (e) { /* storage blocked */ }
   }

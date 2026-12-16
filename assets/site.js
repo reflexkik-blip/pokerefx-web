@@ -35,6 +35,7 @@
       '<div class="fp-col"><p>Tu nivel</p>' + A('principiante/', 'Principiante', 'Aprende desde cero') + A('avanzado/', 'Avanzado', 'Para mejorar en torneos') + A('experto/', 'Experto', 'Estudia como un profesional') + '</div>' +
       '</div></div></div>' +
       '<div class="fp-item"><a class="fp-link" href="' + R + 'jugar/"' + cur('jugar') + '>Jugar</a></div>' +
+      '<div class="fp-item"><a class="fp-link" href="' + R + 'reto/"' + cur('reto') + '>Reto</a></div>' +
       '<div class="fp-item"><a class="fp-link" href="' + R + 'nivel/"' + cur('nivel') + '>Niveles</a></div>' +
       '<div class="fp-item"><a class="fp-link" href="' + R + 'aprende/"' + cur('aprende') + '>Aprende</a></div>' +
       '<div class="fp-item fp-sheet-only"><a class="fp-link" href="' + R + 'cuenta/">Mi cuenta</a></div></nav>' +
@@ -51,7 +52,7 @@
       (active === 'simulador' ? '' : '<div class="fp-close"><div><h2>Entrena antes de tu próximo torneo</h2><p>Diez minutos de simulador antes de jugar. Gratis y sin registro.</p></div><a class="btn btn--primary fp-cta fp-cta--wide" href="' + R + 'simulador/">Empezar a entrenar' + ARROW + '</a></div>') +
       '<div class="fp-fgrid"><div class="fp-fbrand"><a class="fp-logo" href="' + (R || './') + '"><img src="/assets/icon.svg" alt="" width="24" height="24">PokerEFX</a>' +
       '<p class="fp-lede">Herramientas gratis para estudiar póker de torneos con un solver. Solo para mayores de 18 años; aquí no se juega dinero (<a href="https://www.jugarbien.es" rel="noopener">jugarbien.es</a>).</p></div>' +
-      col('Practicar', [['simulador/', 'Simulador'], ['entrenar/', 'Entrenar rangos'], ['tablas/', 'Tablas preflop'], ['jugar/', 'Jugar con amigos']]) +
+      col('Practicar', [['reto/', 'Reto diario'], ['simulador/', 'Simulador'], ['entrenar/', 'Entrenar rangos'], ['tablas/', 'Tablas preflop'], ['jugar/', 'Jugar con amigos']]) +
       col('Analizar', [['calculadoras/', 'Calculadoras'], ['replayer/', 'Replayer'], ['laboratorio/', 'Laboratorio']]) +
       col('Aprender', [['principiante/', 'Nivel principiante'], ['avanzado/', 'Nivel avanzado'], ['experto/', 'Nivel experto'], ['aprende/', 'Guías'], ['rangos/', 'Todos los rangos'], ['metodologia/', 'Cómo calculamos']]) +
       col('PokerEFX', [['cuenta/', 'Mi cuenta'], ['contacto/', 'Contacto'], ['https://www.instagram.com/pokerefx/', 'Instagram'], ['https://www.youtube.com/@pokerefx', 'YouTube']]) + '</div>' +

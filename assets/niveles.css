@@ -118,3 +118,20 @@
 @media (min-width: 1024px) and (max-width: 1279px) { .nav__actions > .nav__link[href="cuenta/"] { display: none } .nav__links .nav__link { padding-inline: 7px } }
 @media (max-width: 960px) { .lv-lesson .lv-crumb { display: none } }
 @media (max-width: 480px) { .lv-quick > div { display: grid; grid-template-columns: auto auto auto } .lv-quick a { padding: 12px 6px; text-align: center; font-size: 15px } }
+
+/* reto diario */
+.rt-card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: clamp(18px, 4vw, 30px); max-width: 720px }
+.rt-card h2 { margin: 18px 0 8px } .rt-scene { font-size: 17px; line-height: 1.55; margin: 0 0 18px; max-width: 56ch }
+.rt-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 14.5px }
+.rt-dots { display: flex; gap: 6px } .rt-dots i { width: 30px; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .14) }
+.rt-dots .on { background: rgba(255, 255, 255, .5) } .rt-dots .ok { background: #dafa9c } .rt-dots .ko { background: #e0654f }
+.rt .rt-card > .lv-cards .pc { width: 58px; height: 80px; font-size: 26px }
+.rt-opts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px } .rt-opts .btn { min-height: 48px; padding-inline: 20px; cursor: pointer }
+.rt-opts .btn:disabled { cursor: default; opacity: .55 } .rt-opts .ok:disabled { opacity: 1; border-color: #dafa9c; color: #dafa9c } .rt-opts .ko:disabled { opacity: 1; border-color: #e0654f; color: #ff9a86 }
+.rt-why { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 16px } .rt-why p { margin: 0 0 16px; line-height: 1.6; max-width: 62ch } .rt-why .good { color: #dafa9c } .rt-why .bad { color: #ff9a86 }
+.rt-row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center } .rt-msg { color: var(--muted); font-size: 14.5px } .rt-msg textarea { width: min(100%, 320px); font: inherit }
+.rt-end h2 { font-size: clamp(2.2rem, 7vw, 3.2rem) } .rt-streak { font-weight: 600; color: #dafa9c; margin: 0 0 18px }
+.rt-list { list-style: none; padding: 0; margin: 24px 0 } .rt-list li { display: flex; gap: 16px; align-items: center; padding: 14px 0; margin: 0; border-top: 1px solid var(--line) }
+.rt-list li > div { display: grid; gap: 3px } .rt-list li > div span { color: var(--muted); font-size: 14.5px; line-height: 1.45 } .rt-list li.ko b { color: #ff9a86 } .rt-list li.ok b { color: #dafa9c }
+.rt-cd { color: var(--muted) } .rt #reto { min-height: 420px }
+.lv-day { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 22px; color: #dafa9c; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px }
