@@ -148,7 +148,7 @@ ul.why li::marker { color: var(--chip) }
   <details class="settings" id="settings">
     <summary>Practice settings</summary>
     <div class="setgrid">
-      <label>Contexto
+      <label>Context
         <select id="s-ctx">
           <option value="pko-cubierto">PKO · you are covered</option>
           <option value="pko-cubre">PKO · you cover</option>
@@ -162,17 +162,17 @@ ul.why li::marker { color: var(--chip) }
           <option value="mesa_final-cubierto">Final table · you are covered</option>
           <option value="mesa_final-cubre">Final table · you cover</option>
         </select></label>
-      <label>Stack efectivo
+      <label>Effective stack
         <select id="s-stack">
           <option value="all">From 10 to 100 bb</option>
-          <option value="short">Corto (10–20 bb)</option>
-          <option value="mid">Medio (22–40 bb)</option>
-          <option value="deep">Profundo (50–100 bb)</option>
+          <option value="short">Short (10–20 bb)</option>
+          <option value="mid">Medium (22–40 bb)</option>
+          <option value="deep">Deep (50–100 bb)</option>
         </select></label>
-      <label>Stack exacto
+      <label>Exact stack
         <select id="s-stackx"><option value="auto">Random within the range</option></select></label>
       <label>Your position
-        <select id="s-pos"><option value="-1">Al azar</option><option value="0">UTG</option><option value="1">HJ</option><option value="2">CO</option><option value="3">BTN</option><option value="4">SB</option><option value="5">BB</option></select></label>
+        <select id="s-pos"><option value="-1">Random</option><option value="0">UTG</option><option value="1">HJ</option><option value="2">CO</option><option value="3">BTN</option><option value="4">SB</option><option value="5">BB</option></select></label>
       <label>Your hands (empty: random)
         <input id="s-hands" type="text" placeholder="AKs, QQ, T9s, AJ" autocomplete="off"><span class="small" id="s-hands-msg"></span></label>
       <label>Table
@@ -183,8 +183,8 @@ ul.why li::marker { color: var(--chip) }
       <label>Opponents
         <select id="s-mix">
           <option value="real">As at real tables (mixed)</option>
-          <option value="fish">Muchos recreational</option>
-          <option value="reg">Regulares</option>
+          <option value="fish">Many recreational players</option>
+          <option value="reg">Regulars</option>
           <option value="aggro">Aggressive and maniacs</option>
           <option value="nit">Nits</option>
         </select></label>
@@ -2358,7 +2358,7 @@ window.SIM = { g: () => G, cal: () => CAL, model: () => M, genPlayer, prePolicy,
 <div class="wrap"><div class="ad" data-slot="sim-1">Advertising</div></div>
 <script src="/assets/site.js" data-root="../"></script><script>FP.chrome('simulador');</script>
 <div class="fp-welcome" id="fp-welcome" hidden role="dialog" aria-label="Welcome"><div class="fpw-card">
-<div class="eyebrow">Bienvenido al simulador</div><h2 style="margin:.2em 0 .5em">How it works</h2>
+<div class="eyebrow">Welcome to the simulator</div><h2 style="margin:.2em 0 .5em">How it works</h2>
 <ol><li><b>Set up your practice</b> (above): tournament format, stack, opponents and what you want to train.</li>
 <li><b>Decide at the table</b> with the buttons or the keys 1-4.</li>
 <li><b>Read the correction</b> on the right: grade, the EV each option loses against GTO and why, and how that opponent plays.</li>
