@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.330 --> 00:00:03.960
+Las posiciones: por qué el botón es el mejor sitio.
+
+00:00:04.390 --> 00:00:07.090
+En una mesa de seis hay seis posiciones.
+
+00:00:07.090 --> 00:00:10.850
+El botón marca quién habla el último, y avanza un sitio en cada
+
+00:00:10.850 --> 00:00:11.660
+mano.
+
+00:00:12.090 --> 00:00:15.400
+El primero en hablar antes del flop se llama under the gun.
+
+00:00:15.400 --> 00:00:18.890
+Tiene a cinco rivales por detrás, así que juega muy pocas
+
+00:00:18.890 --> 00:00:19.780
+manos.
+
+00:00:20.210 --> 00:00:22.840
+Las ciegas pagan antes de ver sus cartas.
+
+00:00:22.840 --> 00:00:25.860
+Y después del flop, hablan las primeras.
+
+00:00:26.290 --> 00:00:28.850
+Por eso el número de manos cambia tanto.
+
+00:00:28.850 --> 00:00:32.430
+Con cincuenta ciegas, el solver sube el veintitrés por ciento
+
+00:00:32.430 --> 00:00:35.730
+desde el primer sitio, y el cincuenta por ciento desde el
+
+00:00:35.730 --> 00:00:36.570
+botón.
+
+00:00:37.000 --> 00:00:39.540
+Hablar el último es información gratis:
+
+00:00:39.540 --> 00:00:43.300
+sabes qué ha hecho el rival, puedes ver otra carta sin pagar,
+
+00:00:43.300 --> 00:00:45.850
+y puedes robar botes que nadie quiere.
+
+00:00:46.280 --> 00:00:49.490
+Ahora compruébalo con la prueba que tienes debajo.

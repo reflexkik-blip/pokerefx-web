@@ -12,6 +12,14 @@
 .lv-switch a[aria-current] { background: var(--brass, #dafa9c); color: #0f0f0f; border-color: transparent }
 .lv-switch a.q { border-color: transparent; color: var(--muted); text-decoration: underline; text-underline-offset: 3px }
 
+/* selector de la primera pantalla */
+.lv-quick { display: grid; gap: 10px; margin: 24px 0 26px }
+.lv-quick > span { font-weight: 600; font-size: 17px }
+.lv-quick > div { display: flex; flex-wrap: wrap; gap: 8px }
+.lv-quick a { padding: 11px 17px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .3); color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; transition: background .18s, border-color .18s }
+.lv-quick a:hover { background: rgba(218, 250, 156, .12); border-color: #dafa9c }
+.lv-quick a.on { border-color: #dafa9c; color: #dafa9c }
+
 /* selector */
 .lv-pick .lv-ph { display: grid; gap: 8px; margin-bottom: 22px }
 .lv-pick .lv-ph > :first-child { margin: 0; max-width: none }
@@ -69,6 +77,7 @@
 .lv-toc a:hover, .lv-toc a[aria-current] { background: rgba(255, 255, 255, .07); color: var(--ink) }
 .lv-video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; display: block; margin: 0 0 8px }
 .lv-tip { background: rgba(218, 250, 156, .08); border-radius: 12px; padding: 15px 18px } .lv-tip b { display: block; color: #dafa9c; font-size: 14.5px; margin-bottom: 3px }
+.lv-t, .lv-t td, .lv-t th { font-family: var(--body, inherit) !important; letter-spacing: 0 !important; text-transform: none !important }
 .lv-t { border-collapse: collapse; width: 100%; font-size: 15.5px; margin: 4px 0 18px } .lv-t th { text-align: left; color: var(--muted); font-weight: 500; font-size: 14px } .lv-t th, .lv-t td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top } .lv-t td:first-child { font-weight: 600 }
 .lv-fig { margin: 8px 0 22px; display: flex; gap: 20px; align-items: center } .lv-fig.col { display: grid; gap: 10px; justify-items: start } .lv-fig figcaption { color: var(--muted); font-size: 15px; line-height: 1.5; max-width: 56ch }
 .lv-cards { display: inline-flex; gap: 5px; flex: none } .lv-cards .pc { width: 40px; height: 56px; color: #111 } .lv-cards .pc.h { color: #c0392b } .lv-cards .pc.d { color: #1f62c9 } .lv-cards .pc.c { color: #1d7a3e }
@@ -103,3 +112,9 @@
 }
 @media (max-width: 560px) { .lv-fig { flex-direction: column; align-items: flex-start; gap: 10px } .lv-o, .lv-q legend { padding-left: 0 } .lv-x, .lv-q > .lv-cards { margin-left: 0 } .lv-nav .btn { width: 100%; justify-content: center; margin: 0 !important } .lv-hand { padding: 16px } .lv-list a { grid-template-columns: 36px minmax(0, 1fr) } .lv-list .m { display: none } }
 @media (prefers-reduced-motion: reduce) { .lv-bar i, .lv-pick li a { transition: none } }
+
+/* ajustes: cabecera de la portada con un enlace más, y móvil */
+@media (min-width: 1024px) { .nav__links .nav__link { padding-inline: 9px } .nav__actions { gap: 8px !important } }
+@media (min-width: 1024px) and (max-width: 1279px) { .nav__actions > .nav__link[href="cuenta/"] { display: none } .nav__links .nav__link { padding-inline: 7px } }
+@media (max-width: 960px) { .lv-lesson .lv-crumb { display: none } }
+@media (max-width: 480px) { .lv-quick > div { display: grid; grid-template-columns: auto auto auto } .lv-quick a { padding: 12px 6px; text-align: center; font-size: 15px } }

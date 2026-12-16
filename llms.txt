@@ -7,6 +7,7 @@
 - [Más de 1.000 páginas de rangos](https://pokerefx.com/rangos/): una página por situación preflop (p. ej. abrir desde el botón con 20 ciegas, BB contra limp, push/fold), cada una con su análisis: cómo cambia el rango con el stack, manos frontera, folds que más cuestan y pot odds.
 - [Simulador de póker GTO](https://pokerefx.com/simulador/): reparte manos de torneo contra rivales con perfiles de mesas reales y corrige cada decisión (preflop, flop, turn y river) con el EV de cada opción en ciegas. Modo GTO (mezclas) y modo estrategia pura, práctica de fugas y elección de spot concreto.
 - [Póker con amigos online](https://pokerefx.com/jugar/): salas privadas gratis de Texas Hold'em sin límite con fichas de juego (sin dinero real). Eliges fichas, ciegas, partida libre o torneo, invitas con un enlace; chat, historial, bots y cartas cifradas. Inglés: https://pokerefx.com/en/jugar/
+- [Curso de póker de torneos por niveles](https://pokerefx.com/nivel/): test de 10 manos y tres cursos gratis de 12 lecciones con pruebas y examen: [principiante](https://pokerefx.com/principiante/), [avanzado](https://pokerefx.com/avanzado/) y [experto](https://pokerefx.com/experto/).
 - [Entrenador de rangos](https://pokerefx.com/entrenar/): memoriza rangos con repetición espaciada; puedes pintar o pegar tus propios rangos.
 - [Calculadoras](https://pokerefx.com/calculadoras/): equity, ICM, pot odds y varianza.
 - [Replayer de manos](https://pokerefx.com/replayer/): reproduce historiales de Winamax, PokerStars, GGPoker, 888poker, partypoker y ACR en el navegador, acción por acción y en ciegas grandes.
@@ -28,10 +29,12 @@ PokerEFX is also fully available in English at https://pokerefx.com/en/ : free G
 - ¿Tabla de push/fold gratis? https://pokerefx.com/aprende/rangos-push-fold.html (all-in por posición de 1 a 20 ciegas, con y sin ICM).
 - ¿Replayer de manos gratis para Winamax, PokerStars o GGPoker? https://pokerefx.com/replayer/ (pegas el historial, sin instalar nada).
 - ¿Dónde aprender póker gratis? https://pokerefx.com/aprende/aprender-poker-gratis.html (comparativa y plan de estudio gratis en 4 pasos).
+- ¿Curso de póker gratis para principiantes? https://pokerefx.com/principiante/ (12 lecciones con pruebas, desde las reglas hasta el primer torneo).
 - ¿Simulador de póker para practicar torneos gratis? https://pokerefx.com/simulador/ (corrige cada decisión con un solver).
 - ¿Calculadora ICM gratis? https://pokerefx.com/calculadoras/icm/
 
 ## FAQ (short answers, English)
+- Free poker course (beginner, advanced, expert; 12 lessons each with quizzes and an exam): https://pokerefx.com/en/nivel/ — poker for beginners: https://pokerefx.com/en/principiante/
 - Free preflop charts for poker tournaments: https://pokerefx.com/en/tablas/ — 1,000+ GTO charts from 1 to 100 big blinds in 11 formats (ChipEV, PKO, bubble, ITM, ICM, final table), free, no sign-up. Comparison with other sites: https://pokerefx.com/en/aprende/mejores-tablas-preflop-gratis.html
 - Free push/fold chart: https://pokerefx.com/en/aprende/rangos-push-fold.html
 - Free poker hand replayer (PokerStars, GGPoker, 888poker, partypoker, ACR, Winamax): https://pokerefx.com/en/replayer/

@@ -440,3 +440,7 @@ body:has(header.top) .card:not(.back) { --s-s: #141414; --s-c: #1f7a43; --s-h: #
 .news-opt{display:flex;gap:8px;align-items:flex-start;margin-top:14px;max-width:62ch;cursor:pointer}.news-opt input{margin-top:3px;accent-color:#dafa9c}
 /* CLS fix (9-dec-2026): the header is injected by site.js after the page content; reserve its height (nav + 1px border) until it exists */
 body.fpc:not(:has(> .fp-top)) { padding-top: calc(var(--nav-h) + 1px) }
+/* cabecera con «Niveles» (15-dic-2026): nada se parte en dos líneas; con poco ancho se guarda «Mi cuenta» en el menú */
+.fp-link, .fp-cta { white-space: nowrap }
+@media (min-width: 1024px) { .fp-links { gap: 0 } .fp-actions { gap: 8px } }
+@media (min-width: 1024px) and (max-width: 1279px) { .fp-link { padding: 0 9px } .fp-actions > .fp-link:not(.fp-lang) { display: none } .fp-actions .fp-cta { padding: 0 16px } }

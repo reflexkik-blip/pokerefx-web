@@ -182,7 +182,7 @@
   @media (max-width: 1023px) { .hero > .wrap > .hero-text { height: auto !important; } .hero--split .hero__media { flex: 0 0 auto !important; } }
   @media (max-width: 639px) { .app__open { grid-template-columns: 1fr; padding: 16px; } .rg i { font-size: 7px; } #herramientas .panel { --p-h: 200px; } .app__side .bar:nth-of-type(n+3) { display: none; } }
 </style>
-<link rel="stylesheet" href="/assets/niveles.css?v=2">
+<link rel="stylesheet" href="/assets/niveles.css?v=4">
 <link rel="alternate" hreflang="es" href="https://pokerefx.com/"><link rel="alternate" hreflang="en" href="https://pokerefx.com/en/"><link rel="alternate" hreflang="x-default" href="https://pokerefx.com/en/"></head>
 <body>
 <!-- type: software
@@ -222,6 +222,7 @@
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="jugar/">Play</a></div>
+      <div class="nav__item"><a class="nav__link" href="nivel/">Levels</a></div>
       <div class="nav__item"><a class="nav__link" href="aprende/">Learn</a></div>
     </nav>
     <div class="nav__actions">
@@ -242,7 +243,7 @@
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span><b>PokerEFX</b> · Free, no sign-up, in English and Spanish</p>
         <h1 id="hero-h">Poker simulator for tournaments</h1>
         <p class="hero__lead">You play the hand and the solver tells you how many big blinds your play loses against the best one. 1,061 charts from 5 to 100 big blinds.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="simulador/">Start training<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#tablas">See preflop charts</a></div>
+        <!--LVH--><div class="lv-quick" data-no-tr><span>What is your level?</span><div><a href="principiante/" data-set="principiante">Beginner</a><a href="avanzado/" data-set="avanzado">Advanced</a><a href="experto/" data-set="experto">Expert</a></div></div><!--/LVH--><div class="btn-row"><a class="btn btn--primary" href="simulador/">Start training<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#tablas">See preflop charts</a></div>
       </div>
       <div class="hero__media win ui ui-live span-6 start-7">
         <div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>pokerefx · quick test</span></div>
@@ -450,6 +451,6 @@
 <script type="module" src="/assets/kit/system.js"></script>
 <script type="module" src="/assets/kit/motion/motion.js"></script>
 <script type="module" src="/assets/kit/layout/layout.js"></script>
-<script src="/assets/niveles.js?v=2" defer></script>
+<script src="/assets/niveles.js?v=4" defer></script>
 </body>
 </html>

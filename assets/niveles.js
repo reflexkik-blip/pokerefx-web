@@ -17,7 +17,7 @@
   function paint() {
     const d = done(), cur = level();
     $$('[data-l]').forEach(a => { const k = a.dataset.l; a.classList.toggle('done', passed(d, k, k.endsWith('x') ? 80 : 50)); });
-    $$('.lv-pick [data-set]').forEach(a => a.classList.toggle('on', a.dataset.set === cur));
+    $$('.lv-pick [data-set], .lv-quick [data-set]').forEach(a => a.classList.toggle('on', a.dataset.set === cur));
     const P = document.querySelector('.lv-prog');
     if (P) {
       const ls = $$('.lv-list [data-l]'), les = ls.filter(a => !a.dataset.l.endsWith('x')), c = les.filter(a => a.classList.contains('done')).length;
@@ -61,7 +61,7 @@
         const need = kind === 'exam' ? +box.dataset.pass : 50, good = pc >= need, d = done();
         if (!d[key] || ok >= d[key].ok) { d[key] = { ok, n: tot, t: Date.now() }; set('lecc', d); }
         res.classList.toggle('good', good);
-        p.textContent = kind === 'exam' ? (good ? T('Aprobado. Ya puedes pasar al siguiente nivel.', 'Passed. You can move on to the next level.') : T('Te falta poco. Repasa lo que has fallado y vuelve a intentarlo.', 'Not yet. Review what you missed and try again.'))
+        p.textContent = kind === 'exam' ? (good ? (document.querySelector('[data-level=experto]') ? T('Aprobado. Has llegado al final del curso: sigue con tu plan de 12 semanas.', 'Passed. You have reached the end of the course: carry on with your 12-week plan.') : T('Aprobado. Ya puedes pasar al siguiente nivel.', 'Passed. You can move on to the next level.')) : T('Te falta poco. Repasa lo que has fallado y vuelve a intentarlo.', 'Not yet. Review what you missed and try again.'))
           : pc === 100 ? T('Todo bien. Lección completada.', 'All correct. Lesson complete.') : good ? T('Lección completada. Repasa la explicación de lo que has fallado.', 'Lesson complete. Read the explanation for what you missed.') : T('Vuelve a leer la lección y repite la prueba.', 'Read the lesson again and retake the quiz.');
         paint();
       }
