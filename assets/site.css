@@ -444,3 +444,9 @@ body.fpc:not(:has(> .fp-top)) { padding-top: calc(var(--nav-h) + 1px) }
 .fp-link, .fp-cta { white-space: nowrap }
 @media (min-width: 1024px) { .fp-links { gap: 0 } .fp-actions { gap: 8px } }
 @media (min-width: 1024px) and (max-width: 1279px) { .fp-link { padding: 0 9px } .fp-actions > .fp-link:not(.fp-lang) { display: none } .fp-actions .fp-cta { padding: 0 16px } }
+/* guía -> lección con vídeo */
+.gl-box { display: flex; align-items: center; gap: 14px; max-width: 560px; margin: 18px 0 22px; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); text-decoration: none }
+.gl-box img { width: 128px; height: 72px; flex: none; object-fit: cover; border-radius: 8px }
+.gl-box span { display: grid; gap: 3px; min-width: 0 } .gl-box b { line-height: 1.25 } .gl-box span span { font-size: 14px; color: var(--muted) }
+.gl-box:hover b { text-decoration: underline; text-underline-offset: 3px }
+@media (max-width: 420px) { .gl-box img { width: 104px; height: 59px } }

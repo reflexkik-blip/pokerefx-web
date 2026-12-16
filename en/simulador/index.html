@@ -209,7 +209,7 @@ ul.why li::marker { color: var(--chip) }
     <div class="tablebox">
       <details class="pick" id="pick"><summary>Choose a spot</summary>
         <div class="pickrow">
-          <label>Formato<select id="p-ctx"></select></label>
+          <label>Format<select id="p-ctx"></select></label>
           <label>Situation<select id="p-type"></select></label>
           <label id="p-v1l"><span id="p-v1t">Opponent</span><select id="p-v1"></select></label>
           <label id="p-v2l"><span id="p-v2t">Paga</span><select id="p-v2"></select></label>
@@ -2191,8 +2191,8 @@ function renderPrinciples() {
       'Regulars bluff the river ' + pc(K.reg.farol) + ' of their bets; recreational players ' + pc(K.fish.farol) + '. Fold more against regulars; call more against recreational players.',
       'If they raise the river, believe it: it\'s two pair or better ' + pc(R.raises.pop.fuerte) + ' of the time.',
       'Bluff by betting when checked to (they fold ' + pc(P['pequeña'].fold) + ' to a small one, ' + pc(P.media.fold) + ' to a medium one), not by raising.']]];
-  if (M.tex) groups.splice(2, 0, ['The flop by table', Object.entries(M.tex).filter(([, d]) => d.pop.n >= 40).sort((a, b) => b[1].pop.n - a[1].pop.n).map(([lab, d]) =>
-    '<b>' + lab + '</b>: they fold to a small c-bet ' + pc(d.pop_small.fold) + ', to the big one ' + pc(d.pop_big.fold) + '; suben ' + pc(d.pop.raise_) + '.' + (d.pop_small.fold < 0.23 ? ' A small bluff c-bet does not work here: check or bet big.' : d.pop_small.fold >= 0.3 ? ' Good table for a small c-bet with almost everything.' : ''))]);
+  if (M.tex) groups.splice(2, 0, ['The flop by board type', Object.entries(M.tex).filter(([, d]) => d.pop.n >= 40).sort((a, b) => b[1].pop.n - a[1].pop.n).map(([lab, d]) =>
+    '<b>' + lab + '</b>: they fold to a small c-bet ' + pc(d.pop_small.fold) + ', to the big one ' + pc(d.pop_big.fold) + '; suben ' + pc(d.pop.raise_) + '.' + (d.pop_small.fold < 0.23 ? ' A small bluff c-bet does not work here: check or bet big.' : d.pop_small.fold >= 0.3 ? ' Good board for a small c-bet with almost everything.' : ''))]);
   if (M.postleaks && M.postleaks.all) {
     // the GTO check of your own real hands after the flop (post_gto): how often you match the equilibrium and the costliest patterns
     const PL = M.postleaks, ST = { flop: 'flop', turn: 'turn', river: 'river' };

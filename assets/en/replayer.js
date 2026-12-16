@@ -194,34 +194,34 @@ Table: 'Demo MTT(1)#3' 6-max (real money) Seat #4 is the button
 Seat 1: Rival_UTG (14200)
 Seat 2: Rival_HJ (9800)
 Seat 3: Rival_CO (21000)
-Seat 4: Tu (12500)
+Seat 4: Hero (12500)
 Seat 5: Rival_SB (7600)
 Seat 6: Rival_BB (16300)
 *** ANTE/BLINDS ***
 Rival_BB posts ante 500
 Rival_SB posts small blind 250
 Rival_BB posts big blind 500
-Dealt to Tu [Ah Qd]
+Dealt to Hero [Ah Qd]
 *** PRE-FLOP ***
 Rival_UTG folds
 Rival_HJ folds
 Rival_CO folds
-Tu raises 600 to 1100
+Hero raises 600 to 1100
 Rival_SB folds
 Rival_BB calls 600
 *** FLOP *** [Qs 7h 2c]
 Rival_BB checks
-Tu bets 900
+Hero bets 900
 Rival_BB raises 2100 to 3000
-Tu calls 2100
+Hero calls 2100
 *** TURN *** [Qs 7h 2c][Kd]
 Rival_BB bets 11700 and is all-in
-Tu calls 9300 and is all-in
+Hero calls 9300 and is all-in
 Uncalled bet (2400) returned to Rival_BB
 *** RIVER *** [Qs 7h 2c Kd][3s]
 *** SHOW DOWN ***
 Rival_BB shows [7d 7s] (Three of a kind : 7)
-Tu shows [Ah Qd] (One pair : Q)
+Hero shows [Ah Qd] (One pair : Q)
 Rival_BB collected 25350 from pot
 *** SUMMARY ***`;
 })();

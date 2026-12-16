@@ -2,6 +2,8 @@ User-agent: *
 Allow: /
 Allow: /media/*.jpg$
 Allow: /media/*.png$
+Allow: /media/niveles/
 Disallow: /media/
 
 Sitemap: https://pokerefx.com/sitemap.xml
+Sitemap: https://pokerefx.com/sitemap-videos.xml
