@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="es" href="https://pokerefx.com/metodologia/"><link rel="alternate" hreflang="en" href="https://pokerefx.com/en/metodologia/"><link rel="alternate" hreflang="x-default" href="https://pokerefx.com/en/metodologia/"></head>
 <body class="fpc">
 <main>
-<section><div class="wrap prose"><div class="eyebrow">Transparencia</div><h1>How we calculate the charts and how we verify them</h1>
+<section><div class="wrap prose"><div class="eyebrow">Transparency</div><h1>How we calculate the charts and how we verify them</h1>
 <p>A chart is only useful if you can trust it. Here we explain which model we use, what assumptions lie behind it and how we check that the numbers match independent sources.</p>
 <h2>The model</h2>
 <ul><li><b>Format:</b> 6-max tournament, 1 bb ante paid by the big blind (big blind ante), equal stacks.</li>
@@ -30,7 +30,7 @@
 <li><b>ICM and PKO:</b> the bubble, ITM, final table and PKO formats use the Malmuth-Harville model or the bounty value over the same tree.</li></ul>
 <h2>Verification 1: heads-up push/fold against a published Nash chart</h2>
 <p>With the same equity engine we solve small blind vs big blind push/fold without an ante and compare it with the Nash chart published by <a href="https://www.pokerstrategy.com/strategy/sit-and-go/1779/" rel="noopener">PokerStrategy</a>:</p>
-<div class="tw"><table class="t"><tr><th>Stack</th><th>SB push (nuestro)</th><th>SB push (publicado)</th><th>BB call (nuestro)</th><th>BB call (publicado)</th></tr><tr><td>5 bb</td><td>71.5%</td><td>74.1%</td><td>62.0%</td><td>68.6%</td></tr><tr><td>8 bb</td><td>61.9%</td><td>62.6%</td><td>45.0%</td><td>48.4%</td></tr><tr><td>10 bb</td><td>58.3%</td><td>56.6%</td><td>37.4%</td><td>38.5%</td></tr><tr><td>12 bb</td><td>53.4%</td><td>51.4%</td><td>33.0%</td><td>33.0%</td></tr><tr><td>15 bb</td><td>45.7%</td><td>45.7%</td><td>28.6%</td><td>28.4%</td></tr><tr><td>20 bb</td><td>40.3%</td><td>40.9%</td><td>21.7%</td><td>21.7%</td></tr></table></div>
+<div class="tw"><table class="t"><tr><th>Stack</th><th>SB shove (ours)</th><th>SB shove (published)</th><th>BB call (ours)</th><th>BB call (published)</th></tr><tr><td>5 bb</td><td>71.5%</td><td>74.1%</td><td>62.0%</td><td>68.6%</td></tr><tr><td>8 bb</td><td>61.9%</td><td>62.6%</td><td>45.0%</td><td>48.4%</td></tr><tr><td>10 bb</td><td>58.3%</td><td>56.6%</td><td>37.4%</td><td>38.5%</td></tr><tr><td>12 bb</td><td>53.4%</td><td>51.4%</td><td>33.0%</td><td>33.0%</td></tr><tr><td>15 bb</td><td>45.7%</td><td>45.7%</td><td>28.6%</td><td>28.4%</td></tr><tr><td>20 bb</td><td>40.3%</td><td>40.9%</td><td>21.7%</td><td>21.7%</td></tr></table></div>
 <p>From 8 to 20 big blinds the differences are 0 to 2 points, which is how much different calculators vary from each other (the published chart rounds ranges to steps of hands). At 5 big blinds the difference is a little larger: there almost any hand is a push and small differences in how marginal hands are ordered move the percentage.</p>
 <h2>Verification 2: internal consistency</h2>
 <p>We automatically check the 375 open and all-in-calling charts for “holes”: a hand that is played while a strictly better one of the same shape is folded. Only 3 cases appear, and all three are A5o being played before A6o, a known equilibrium pattern (the 5 makes a straight with A-2-3-4 and blocks the opponent's hands).</p>

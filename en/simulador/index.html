@@ -212,10 +212,10 @@ ul.why li::marker { color: var(--chip) }
           <label>Format<select id="p-ctx"></select></label>
           <label>Situation<select id="p-type"></select></label>
           <label id="p-v1l"><span id="p-v1t">Opponent</span><select id="p-v1"></select></label>
-          <label id="p-v2l"><span id="p-v2t">Paga</span><select id="p-v2"></select></label>
+          <label id="p-v2l"><span id="p-v2t">Calls</span><select id="p-v2"></select></label>
           <label>You<select id="p-hero"></select></label>
           <label>Stack<select id="p-stack"></select></label>
-          <button class="btn pri" type="button" id="p-go">Practicar este spot</button>
+          <button class="btn pri" type="button" id="p-go">Practise this spot</button>
         </div>
         <p class="small" id="p-msg"></p>
       </details>
@@ -234,7 +234,7 @@ ul.why li::marker { color: var(--chip) }
         <div class="rb-row"><span class="rb-lab">Your hand</span><span id="rb-hand" class="board"></span><span id="rb-info" class="small"></span></div>
         <div class="rb-pot" id="rb-pot"></div>
       </div>
-      <div class="prompt" id="prompt">Cargando…</div>
+      <div class="prompt" id="prompt">Loading…</div>
       <div class="actions" id="actions"></div>
       <div class="panel"><h2>Hand history</h2><div class="log" id="log"></div></div>
     </div>
@@ -251,7 +251,7 @@ ul.why li::marker { color: var(--chip) }
           <li><b>Flop, turn and river (the grade)</b>: a GTO solver (discounted CFR on flop and turn, CFR+ on the river) computes each street's equilibrium between your range and theirs in theory: the preflop library for both and, after that, the equilibrium itself on earlier streets. The grade is what your play loses against the best action with your exact hand (the EV of each action assumes you keep playing as well as possible against their equilibrium strategy). On the river it is exact for its tree (bets of 33, 75 and 125%, one 3x raise and the all-in re-raise); on the turn it uses 5 sample rivers; on the flop it is an approximation (4 sample turns with one turn bet, and the river as showdown).</li>
           <li><b>Against this opponent (the exploit)</b>: below, your equity against the range that opponent has left given how they play, how often they will fold and the EV of each option. If it differs from GTO, the difference is what you gain by exploiting their style.</li>
           <li><b>Three-way pots</b>: if preflop ends three-way (an open, a call and you call; or you limp behind a limper and the BB checks), flop, turn and river are played three-way. The GTO solver is heads-up, so there the grade is the exploit one: EV against how those two opponents play (with fewer bets and more folds than heads-up), sampling their ranges and the remaining cards.</li>
-          <li><b>Veredicto</b>: Correct if you lose very little against the best option (with a little more margin if the equilibrium often uses your action with your hand); Inaccuracy if you lose something; Mistake if you lose a lot for the size of the pot.</li>
+          <li><b>Verdict</b>: Correct if you lose very little against the best option (with a little more margin if the equilibrium often uses your action with your hand); Inaccuracy if you lose something; Mistake if you lose a lot for the size of the pot.</li>
         </ul>
       </details>
     </div>
@@ -2363,7 +2363,7 @@ window.SIM = { g: () => G, cal: () => CAL, model: () => M, genPlayer, prePolicy,
 <li><b>Decide at the table</b> with the buttons or the keys 1-4.</li>
 <li><b>Read the correction</b> on the right: grade, the EV each option loses against GTO and why, and how that opponent plays.</li>
 <li><b>Repeat your mistakes</b>: in “What to practise” pick “My leaks” and the spots that cost you will come up more often.</li></ol>
-<button class="btn pri" type="button" id="fp-welcome-ok">Empezar</button></div></div>
+<button class="btn pri" type="button" id="fp-welcome-ok">Start</button></div></div>
 <style>.fp-welcome{position:fixed;inset:0;z-index:60;background:rgba(10,20,16,.55);display:grid;place-items:center;padding:16px}.fpw-card{background:var(--panel,#fff);color:var(--ink);border-radius:16px;max-width:520px;width:100%;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}.fpw-card h2{font-family:'Fraunces',Georgia,serif;font-size:1.8rem}.fpw-card li{margin-bottom:8px}</style>
 <script>(function(){try{if(localStorage.getItem('fp.welcome'))return;}catch(e){}var w=document.getElementById('fp-welcome');w.hidden=false;document.getElementById('fp-welcome-ok').addEventListener('click',function(){w.hidden=true;try{localStorage.setItem('fp.welcome','1');}catch(e){}});})();</script>
 <section id="seo-faq" style="padding-top:8px"><div class="wrap prose"><h2>How the poker simulator works</h2><p>The simulator deals 6-max tournament hands and, at every decision, compares your play with our solver's equilibrium strategy and with how opponents really play: regulars, aggressive players, maniacs and recreationals measured in 14,000+ real hands. You see at once whether it was correct, an inaccuracy or a mistake, and how many big blinds it costs.</p><p>You can choose the format (ChipEV, PKO, bubble, ITM, final table), the stack depth and what to practise. “My leaks” mode repeats the situations you get wrong more often.</p><h2>Frequently asked questions</h2><details class="box" style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">Is the simulator free?</summary><p style="margin:8px 0 0">Yes, with no sign-up and no real money: it is a training tool.</p></details><details class="box" style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">Does it correct postflop too?</summary><p style="margin:8px 0 0">Yes: flop, turn and river are solved in your browser for your exact hand.</p></details><details class="box" style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">What are the opponents like?</summary><p style="margin:8px 0 0">Profiles calibrated with thousands of real tournament hands: how often they open, call, fold and bluff.</p></details></div></section><script>(function(){var s=document.getElementById("seo-faq"),f=document.querySelector(".fp-foot");if(s&&f)f.parentNode.insertBefore(s,f);})();</script></body></html>

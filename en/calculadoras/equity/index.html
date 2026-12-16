@@ -24,7 +24,7 @@
 <div class="eyebrow">Calculators</div><h1>Poker equity calculator</h1>
 <p>Exact equity when it can be enumerated, Monte Carlo with tens of thousands of samples when there are ranges. Everything runs in your browser. Want to replay your hands? Try the <a href="../../replayer/">Winamax and PokerStars hand replayer</a>.</p>
 <div class="row" style="margin:18px 0 6px" id="tabs">
-<button class="btn felt" data-tab="eq" type="button">Equity</button><button class="btn" data-tab="icm" type="button">ICM</button><button class="btn" data-tab="odds" type="button">Pot odds and MDF</button><button class="btn" data-tab="var" type="button">Varianza and bankroll</button></div>
+<button class="btn felt" data-tab="eq" type="button">Equity</button><button class="btn" data-tab="icm" type="button">ICM</button><button class="btn" data-tab="odds" type="button">Pot odds and MDF</button><button class="btn" data-tab="var" type="button">Variance and bankroll</button></div>
 
 <div class="box" id="tab-eq" style="margin-top:12px">
 <h2>Equity: hands and ranges</h2>
@@ -39,7 +39,7 @@
 <h2>ICM: what your chips are worth in money</h2>
 <p class="small">Malmuth-Harville model: the probability of finishing in each place is proportional to chips. Exact up to 11 players.</p>
 <div class="row"><label class="f" style="flex:1 1 280px">Stacks (comma-separated)<input type="text" id="icm-stacks" value="5000, 3000, 2000, 1500"></label>
-<label class="f" style="flex:1 1 280px">Premios (1.º, 2.º…)<input type="text" id="icm-prizes" value="50, 30, 20"></label>
+<label class="f" style="flex:1 1 280px">Prizes (1st, 2nd…)<input type="text" id="icm-prizes" value="50, 30, 20"></label>
 <button class="btn pri" type="button" id="icm-go">Calculate</button></div>
 <div id="icm-out" class="tw" style="margin-top:16px"></div>
 </div>
@@ -59,7 +59,7 @@
 <label class="f">Rake (%)<input type="number" id="v-rake" value="10" min="0" max="30" step="1"></label>
 <label class="f">Your ROI (%)<input type="number" id="v-roi" value="15" min="-50" max="200" step="1"></label>
 <label class="f">Tournaments<input type="number" id="v-t" value="1000" min="10" max="10000" step="50"></label>
-<button class="btn pri" type="button" id="v-go">Simular</button></div>
+<button class="btn pri" type="button" id="v-go">Simulate</button></div>
 <div id="v-out" style="margin-top:16px"></div>
 </div>
 </div></section>
