@@ -153,6 +153,9 @@
   #daily .small { font-size: 14px; color: var(--muted); margin: 0; }
   /* consent: the one legal notice (AdSense), small, at the foot */
   .nav__actions .btn { --btn-h: 44px; min-height: 44px; }
+  @media (min-width: 1024px) { .nav.nav--centre .nav__bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px; } .nav.nav--centre .nav__links { position: static; transform: none; inset: auto; justify-self: center; gap: 0; } .nav.nav--centre .nav__actions { gap: 4px; margin: 0; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { .nav.nav--centre .nav__links .nav__link { padding-inline: 8px; } .nav__actions a[href="cuenta/"] { display: none; } }
+  @media (min-width: 1024px) and (max-width: 1099px) { .nav.nav--centre .nav__bar { gap: 8px; } .nav.nav--centre .nav__links .nav__link { padding-inline: 6px; } .nav.nav--centre .nav__actions .btn { padding-inline: 12px; } }
   .consent { position: static; margin: 0 0 32px; color: var(--p-ink); padding: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 14px; }
   .footer__legal > span { display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .consent p { margin: 0; flex: 1 1 100%; }
@@ -222,6 +225,7 @@
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="jugar/">Play</a></div>
+      <div class="nav__item"><a class="nav__link" href="reto/">Quiz</a></div>
       <div class="nav__item"><a class="nav__link" href="nivel/">Levels</a></div>
       <div class="nav__item"><a class="nav__link" href="aprende/">Learn</a></div>
     </nav>
@@ -243,7 +247,7 @@
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span><b>PokerEFX</b> · Free, no sign-up, in English and Spanish</p>
         <h1 id="hero-h">Poker simulator for tournaments</h1>
         <p class="hero__lead">You play the hand and the solver tells you how many big blinds your play loses against the best one. 1,061 charts from 5 to 100 big blinds.</p>
-        <!--LVH--><div class="lv-quick" data-no-tr><span>What is your level?</span><div><a href="principiante/" data-set="principiante">Beginner</a><a href="avanzado/" data-set="avanzado">Advanced</a><a href="experto/" data-set="experto">Expert</a></div></div><!--/LVH--><div class="btn-row"><a class="btn btn--primary" href="simulador/">Start training<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#tablas">See preflop charts</a></div>
+        <!--LVH--><div class="lv-quick" data-no-tr><span>What is your level?</span><div><a href="principiante/" data-set="principiante">Beginner</a><a href="avanzado/" data-set="avanzado">Advanced</a><a href="experto/" data-set="experto">Expert</a></div></div><a class="lv-day" data-no-tr href="reto/">Today’s challenge: 5 hands in 2 minutes<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><!--/LVH--><div class="btn-row"><a class="btn btn--primary" href="simulador/">Start training<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#tablas">See preflop charts</a></div>
       </div>
       <div class="hero__media win ui ui-live span-6 start-7">
         <div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>pokerefx · quick test</span></div>

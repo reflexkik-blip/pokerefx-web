@@ -450,3 +450,6 @@ body.fpc:not(:has(> .fp-top)) { padding-top: calc(var(--nav-h) + 1px) }
 .gl-box span { display: grid; gap: 3px; min-width: 0 } .gl-box b { line-height: 1.25 } .gl-box span span { font-size: 14px; color: var(--muted) }
 .gl-box:hover b { text-decoration: underline; text-underline-offset: 3px }
 @media (max-width: 420px) { .gl-box img { width: 104px; height: 59px } }
+/* ordenadores estrechos: el menú con «Reto» cabe sin desbordar */
+@media (min-width: 1024px) and (max-width: 1279px) { .fp-top .fp-bar { gap: 16px; grid-template-columns: auto minmax(0, 1fr) auto } .fp-links { justify-self: center } .fp-links .fp-link { padding-inline: 8px } .fp-actions { gap: 4px } }
+@media (min-width: 1024px) and (max-width: 1099px) { .fp-top .fp-bar { gap: 8px } .fp-links .fp-link { padding-inline: 6px } .fp-actions .fp-cta { padding-inline: 12px } }
