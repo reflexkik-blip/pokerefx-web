@@ -133,6 +133,11 @@
 .rt-end h2 { font-size: clamp(2.2rem, 7vw, 3.2rem) } .rt-streak { font-weight: 600; color: #dafa9c; margin: 0 0 18px }
 .rt-list { list-style: none; padding: 0; margin: 24px 0 } .rt-list li { display: flex; gap: 16px; align-items: center; padding: 14px 0; margin: 0; border-top: 1px solid var(--line) }
 .rt-list li > div { display: grid; gap: 3px } .rt-list li > div span { color: var(--muted); font-size: 14.5px; line-height: 1.45 } .rt-list li.ko b { color: #ff9a86 } .rt-list li.ok b { color: #dafa9c }
+.rt-inv { margin: 0 0 24px; padding: 18px 0 2px; border-top: 1px solid var(--line) } .rt-inv h3 { margin: 0 0 6px; font-size: 21px } .rt-inv p { margin: 0 0 12px; line-height: 1.55; max-width: 58ch } .rt-inv .rt-lost { font-size: 17px }
+.rt-bars { display: grid; gap: 10px; margin: 14px 0 16px } .rt-bar { display: grid; grid-template-columns: 8.5em 1fr auto; gap: 12px; align-items: center; font-size: 15px } .rt-bar b { min-width: 5.6em; text-align: right; font-variant-numeric: tabular-nums }
+.rt-track { height: 12px; border-radius: 99px; background: rgba(255, 255, 255, .1); overflow: hidden } .rt-track i { display: block; height: 100%; border-radius: 99px; background: #7db4ff } .rt-bar.over .rt-track i { background: #e0b64f }
+.rt-prof { margin-top: 16px; padding: 16px; border-radius: 12px; background: rgba(255, 255, 255, .05) } .rt-prof h4 { margin: 0 0 6px; font-size: 18px } .rt-prof p:last-child { margin-bottom: 0 } .rt-prof .btn { margin: 0 0 12px } .rt-up { color: #dafa9c } .rt-inv .rt-note { color: var(--muted); font-size: 14.5px }
+@media (max-width: 480px) { .rt-bar { grid-template-columns: 1fr auto; gap: 4px 12px } .rt-track { grid-column: 1 / -1; grid-row: 2 } }
 .rt-cd { color: var(--muted) } .rt #reto { min-height: 420px }
 .lv-day { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 22px; color: #dafa9c; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px }
 .rt-embed { margin: 0; padding: 0; background: var(--bg) } .rt-embed .rt { max-width: 720px; margin: 0 auto; padding: 8px } .rt-embed .rt-ft { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin: 10px 4px 0; font-size: 12.5px; color: var(--muted) } .rt-embed .rt-ft a { color: #dafa9c }

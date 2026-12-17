@@ -55,7 +55,7 @@
       col('Practicar', [['reto/', 'Reto diario'], ['simulador/', 'Simulador'], ['entrenar/', 'Entrenar rangos'], ['tablas/', 'Tablas preflop'], ['jugar/', 'Jugar con amigos']]) +
       col('Analizar', [['calculadoras/', 'Calculadoras'], ['replayer/', 'Replayer'], ['laboratorio/', 'Laboratorio']]) +
       col('Aprender', [['principiante/', 'Nivel principiante'], ['avanzado/', 'Nivel avanzado'], ['experto/', 'Nivel experto'], ['aprende/', 'Guías'], ['rangos/', 'Todos los rangos'], ['metodologia/', 'Cómo calculamos']]) +
-      col('PokerEFX', [['cuenta/', 'Mi cuenta'], ['widgets/', 'Widgets para tu web'], ['contacto/', 'Contacto'], ['https://www.instagram.com/pokerefx/', 'Instagram'], ['https://www.youtube.com/@pokerefx', 'YouTube']]) + '</div>' +
+      col('PokerEFX', [['sobre/', 'Qué es PokerEFX'], ['cuenta/', 'Mi cuenta'], ['widgets/', 'Widgets para tu web'], ['contacto/', 'Contacto'], ['https://www.instagram.com/pokerefx/', 'Instagram'], ['https://www.youtube.com/@pokerefx', 'YouTube']]) + '</div>' +
       '<div class="fp-legal"><span>&copy; 2026 PokerEFX</span><a href="' + R + 'legal/privacidad.html">Privacidad</a><a href="' + R + 'legal/cookies.html">Cookies</a><a href="' + R + 'legal/aviso-legal.html">Aviso legal</a><a href="' + R + 'legal/cookies.html" id="fp-cookies">Preferencias de cookies</a></div></div>';
     document.body.appendChild(f);
     f.querySelector('#fp-cookies').addEventListener('click', e => { e.preventDefault(); cookiePrefs(); });
