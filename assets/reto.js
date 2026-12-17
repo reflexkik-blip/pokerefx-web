@@ -1,9 +1,11 @@
 /* PokerEFX reto diario: 5 manos por día, iguales para todos (data/reto.json). fp.reto = {día: "10111"}; los de otro día llevan "a" delante y no cuentan para la racha. */
 (function () {
   'use strict';
-  const box = document.getElementById('reto'); if (!box) return;
+  const box = document.querySelector('[data-reto]'); if (!box) return; // data-root: ruta a la raíz · data-embed: dentro de otra web · data-lazy: carga al acercarse
   const EN = document.documentElement.lang === 'en', T = (es, en) => (EN ? en : es), num = x => (EN ? String(x) : String(x).replace('.', ','));
   const URL_ = 'https://pokerefx.com/' + (EN ? 'en/' : '') + 'reto/';
+  const EMB = box.hasAttribute('data-embed'), ROOT = EMB ? 'https://pokerefx.com/' + (EN ? 'en/' : '') : box.dataset.root == null ? '../' : box.dataset.root;
+  const link = (a, p) => { a.href = ROOT + p; if (EMB || /^rangos/.test(p)) { a.target = '_blank'; a.rel = 'noopener'; } return a; };
   const mem = {};
   const get = () => { try { const d = JSON.parse(localStorage.getItem('fp.reto') || '{}'); return d && typeof d === 'object' && !Array.isArray(d) ? d : {}; } catch (e) { return mem; } };
   const save = (k, v) => { const d = get(); d[k] = v; try { localStorage.setItem('fp.reto', JSON.stringify(d)); } catch (e) { Object.assign(mem, d); } };
@@ -24,7 +26,8 @@
     w.setAttribute('role', 'img'); w.setAttribute('aria-label', lab(h) + (h[2] === 's' ? T(' del mismo palo', ' suited') : h[2] === 'o' ? T(' de distinto palo', ' offsuit') : '')); return w;
   }
   const spot = (n, i) => { const b = P[i]; return b[(n - 1 + b.length) % b.length]; };
-  function streak() { const d = get(), ok = n => d[n] && d[n][0] !== 'a'; let n = ok(today) ? today : today - 1, c = 0; while (ok(n)) { c++; n--; } return c; }
+  const legacy = () => { try { const a = JSON.parse(localStorage.getItem('fp.dailydays') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }; // racha del reto antiguo de la portada (hasta el 17-dic-2026)
+  function streak() { const d = get(), old = legacy(), ok = n => (d[n] && d[n][0] !== 'a') || (n <= 1 && old.includes(+new Date(Date.UTC(2026, 11, 16 + n)).toISOString().slice(0, 10).replace(/-/g, ''))); let n = ok(today) ? today : today - 1, c = 0; while (ok(n)) { c++; n--; } return c; }
   function scene(x, i) {
     const [h, v, S, sz] = x, p = [];
     if (i === 4) p.push(T('Estás en la burbuja: el próximo eliminado se va sin premio. El rival tiene más fichas que tú.', 'You are on the bubble: the next player out wins nothing. Your opponent has more chips than you.'));
@@ -54,8 +57,8 @@
       [...o.children].forEach((q, j) => { q.disabled = true; if (j === x[6]) q.classList.add('ok'); }); if (k !== x[6]) b.classList.add('ko'); b.setAttribute('aria-pressed', 'true');
       marks += k === x[6] ? '1' : '0'; top.replaceChild(dots(i), top.firstChild);
       const w = why(x, i, k), h = el('p'); h.append(el('b', k === x[6] ? 'good' : 'bad', k === x[6] ? T('Correcto: ', 'Correct: ') + w.best + '.' : T('La mejor jugada: ', 'Best play: ') + w.best + '.'), ' ' + w.text); r.append(h);
-      const n = el('button', 'btn pri', i < 4 ? T('Siguiente mano', 'Next hand') : T('Ver mi resultado', 'See my result')); n.type = 'button'; n.addEventListener('click', () => { if (i < 4) { play(i + 1); box.querySelector('h2').scrollIntoView({ block: 'center' }); } else finish(); });
-      const row = el('div', 'rt-row'); row.append(n); if (x[10]) { const l = el('a', '', T('Ver la tabla completa', 'See the full chart')); l.href = '../rangos/' + x[10] + '/'; l.target = '_blank'; l.rel = 'noopener'; row.append(l); }
+      const n = el('button', 'btn pri', i < 4 ? T('Siguiente mano', 'Next hand') : T('Ver mi resultado', 'See my result')); n.type = 'button'; n.addEventListener('click', () => { if (i < 4) { play(i + 1); if (EMB) window.scrollTo(0, 0); else box.querySelector('h2').scrollIntoView({ block: 'center' }); } else finish(); });
+      const row = el('div', 'rt-row'); row.append(n); if (x[10]) { const l = el('a', '', T('Ver la tabla completa', 'See the full chart')); row.append(link(l, 'rangos/' + x[10] + '/')); }
       r.append(row); r.hidden = false; n.focus({ preventScroll: true }); r.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }); o.append(b); });
     c.append(o, r); box.append(c);
@@ -80,7 +83,7 @@
     });
     row.append(sh, wa, msg); c.append(row);
     const ul = el('ul', 'rt-list');
-    for (let i = 0; i < 5; i++) { const x = spot(day, i), li = el('li', marks[i] === '1' ? 'ok' : 'ko'), d = el('div'); d.append(el('b', '', NAMES[i] + ': ' + act(x[5][x[6]])), el('span', '', scene(x, i))); if (marks[i] !== '1') { const a = el('a', '', T('Aprender esto en una lección', 'Learn this in a lesson')); a.href = '../' + LESSON[i]; d.append(a); } li.append(cards(x[4], day * 7 + i * 3), d); ul.append(li); }
+    for (let i = 0; i < 5; i++) { const x = spot(day, i), li = el('li', marks[i] === '1' ? 'ok' : 'ko'), d = el('div'); d.append(el('b', '', NAMES[i] + ': ' + act(x[5][x[6]])), el('span', '', scene(x, i))); if (marks[i] !== '1') { const a = el('a', '', T('Aprender esto en una lección', 'Learn this in a lesson')); d.append(link(a, LESSON[i])); } li.append(cards(x[4], day * 7 + i * 3), d); ul.append(li); }
     c.append(ul);
     const foot = el('div', 'rt-row'), cd = el('span', 'rt-cd'); foot.append(cd);
     if (day !== today) { const b = el('button', 'btn', T('Ir al reto de hoy', "Go to today's challenge")); b.type = 'button'; b.addEventListener('click', () => open(today)); foot.append(b); }
@@ -89,6 +92,7 @@
     const tick = () => { const t = new Date(), m = Math.max(0, Math.ceil((new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1) - t) / 6e4)); cd.textContent = T('Próximo reto en ', 'Next challenge in ') + Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; }; tick(); clearInterval(result.t); result.t = setInterval(tick, 3e4);
   }
   function open(n) { day = n; const d = get()[day]; marks = typeof d === 'string' && /^a?[01]{5}$/.test(d) ? d.replace('a', '') : ''; if (marks) result(); else play(0); }
-  fetch('/data/reto.json?v=1').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { P = d; open(Math.max(1, today)); })
+  const load = () => fetch('/data/reto.json?v=1').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { P = d; open(Math.max(1, today)); })
     .catch(() => { box.textContent = ''; box.append(el('p', '', T('No se ha podido cargar el reto. Recarga la página.', 'The challenge could not be loaded. Reload the page.'))); });
+  if (box.hasAttribute('data-lazy') && 'IntersectionObserver' in window) { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '600px' }); io.observe(box); } else load();
 })();

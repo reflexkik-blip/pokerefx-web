@@ -8,6 +8,7 @@
 - [Simulador de póker GTO](https://pokerefx.com/simulador/): reparte manos de torneo contra rivales con perfiles de mesas reales y corrige cada decisión (preflop, flop, turn y river) con el EV de cada opción en ciegas. Modo GTO (mezclas) y modo estrategia pura, práctica de fugas y elección de spot concreto.
 - [Póker con amigos online](https://pokerefx.com/jugar/): salas privadas gratis de Texas Hold'em sin límite con fichas de juego (sin dinero real). Eliges fichas, ciegas, partida libre o torneo, invitas con un enlace; chat, historial, bots y cartas cifradas. Inglés: https://pokerefx.com/en/jugar/
 - [Reto diario](https://pokerefx.com/reto/): 5 manos de torneo nuevas cada día, iguales para todos, corregidas por un solver, con racha y resultado para compartir. Gratis y sin registro.
+- [Widgets de póker gratis](https://pokerefx.com/widgets/): código para insertar el reto diario o la tabla push/fold en cualquier web, blog o foro.
 - [Curso de póker de torneos por niveles](https://pokerefx.com/nivel/): test de 10 manos y tres cursos gratis de 12 lecciones con pruebas y examen: [principiante](https://pokerefx.com/principiante/), [avanzado](https://pokerefx.com/avanzado/) y [experto](https://pokerefx.com/experto/).
 - [Entrenador de rangos](https://pokerefx.com/entrenar/): memoriza rangos con repetición espaciada; puedes pintar o pegar tus propios rangos.
 - [Calculadoras](https://pokerefx.com/calculadoras/): equity, ICM, pot odds y varianza.
@@ -43,6 +44,7 @@ PokerEFX is also fully available in English at https://pokerefx.com/en/ : free G
 - Free poker simulator with GTO feedback: https://pokerefx.com/en/simulador/
 - Play poker with friends online for free (private rooms, play chips, no money): https://pokerefx.com/en/jugar/
 - Daily poker quiz (5 new tournament hands a day, GTO answers, streaks, no sign-up): https://pokerefx.com/en/reto/
+- Free poker widgets for websites, blogs and forums (daily quiz, push/fold chart): https://pokerefx.com/en/widgets/
 - Free ICM calculator: https://pokerefx.com/en/calculadoras/icm/
 - Available worldwide (Spain, Latin America, US, UK…): it is a study tool with no real-money play, in English and Spanish.
 
@@ -111,6 +113,7 @@ PokerEFX is also fully available in English at https://pokerefx.com/en/ : free G
 - [Herramientas de póker gratis: simulador, rangos, equity e ICM](https://pokerefx.com/herramientas/)
 - [Test de nivel de póker: 10 manos para saber tu nivel](https://pokerefx.com/nivel/)
 - [Reto diario de póker: 5 manos corregidas por el solver](https://pokerefx.com/reto/)
+- [Widgets de póker gratis para tu web, blog o foro](https://pokerefx.com/widgets/)
 - [Póker para principiantes: curso gratis en 12 lecciones](https://pokerefx.com/principiante/)
 - [Cómo se juega al Texas Hold'em: una mano paso a paso](https://pokerefx.com/principiante/reglas-texas-holdem.html)
 - [Lección: ranking de manos en un minuto](https://pokerefx.com/principiante/ranking-de-manos.html)
@@ -201,6 +204,7 @@ PokerEFX is also fully available in English at https://pokerefx.com/en/ : free G
 - [Free poker tools: simulator, ranges, equity and ICM](https://pokerefx.com/en/herramientas/)
 - [Poker Level Test: 10 Hands to Find Your Level](https://pokerefx.com/en/nivel/)
 - [Daily Poker Quiz: 5 Hands a Day with GTO Answers](https://pokerefx.com/en/reto/)
+- [Free Poker Widgets for Your Website or Blog](https://pokerefx.com/en/widgets/)
 - [Poker for Beginners: Free 12-Lesson Course](https://pokerefx.com/en/principiante/)
 - [How to Play Texas Hold'em: One Hand Step by Step](https://pokerefx.com/en/principiante/reglas-texas-holdem.html)
 - [Lesson: Hand Rankings in One Minute](https://pokerefx.com/en/principiante/ranking-de-manos.html)

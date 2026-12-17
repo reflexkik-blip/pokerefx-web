@@ -22,7 +22,7 @@
       : '<p style="margin:0 0 14px">You haven\'t trained any decision yet. Start here:</p><div class="start">' +
         '<a href="../simulador/"><span class="n">1</span><b>Play hands</b><span class="small">The simulator scores every decision against the solver.</span></a>' +
         '<a href="../entrenar/"><span class="n">2</span><b>Train ranges</b><span class="small">Spaced review of the preflop charts for your format.</span></a>' +
-        '<a href="../#daily"><span class="n">3</span><b>Daily challenge</b><span class="small">10 new hands every day, the same for everyone.</span></a></div>';
+        '<a href="../reto/"><span class="n">3</span><b>Daily challenge</b><span class="small">5 new hands every day, the same for everyone.</span></a></div>';
     const nm = (get('fp.name', '') || '').trim(); $('acc-av').textContent = nm ? nm[0].toUpperCase() : '♠';
     $('acc-name').value = get('fp.name', '') || '';
   }

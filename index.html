@@ -151,6 +151,8 @@
   #daily .tag { font: 500 13px/1 var(--font-mono); color: var(--accent); }
   #daily h3 { margin: 0; font-size: var(--t-card); }
   #daily .small { font-size: 14px; color: var(--muted); margin: 0; }
+  #daily .rt-card { border: 0; padding: 0; background: none; max-width: none; } #daily .rt-card h2 { font-size: var(--t-card); margin: 18px 0 8px; } #daily .rt-end h2 { font-size: 40px; }
+  #daily .btn { border: 1px solid var(--line); border-radius: 11px; padding: 10px 18px; min-height: 46px; font-size: 15px; } #daily .btn::after { content: none; } #daily .btn.pri { background: #dafa9c; border-color: #dafa9c; color: #0f0f0f; } #daily .rt-why a, #daily .rt-list a { text-decoration: underline; text-underline-offset: 4px; font-size: 14.5px; }
   /* consent: the one legal notice (AdSense), small, at the foot */
   .nav__actions .btn { --btn-h: 44px; min-height: 44px; }
   @media (min-width: 1024px) { .nav.nav--centre .nav__bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px; } .nav.nav--centre .nav__links { position: static; transform: none; inset: auto; justify-self: center; gap: 0; } .nav.nav--centre .nav__actions { gap: 4px; margin: 0; } }
@@ -185,7 +187,7 @@
   @media (max-width: 1023px) { .hero > .wrap > .hero-text { height: auto !important; } .hero--split .hero__media { flex: 0 0 auto !important; } }
   @media (max-width: 639px) { .app__open { grid-template-columns: 1fr; padding: 16px; } .rg i { font-size: 7px; } #herramientas .panel { --p-h: 200px; } .app__side .bar:nth-of-type(n+3) { display: none; } }
 </style>
-<link rel="stylesheet" href="assets/niveles.css?v=5">
+<link rel="stylesheet" href="assets/niveles.css?v=6">
 <link rel="alternate" hreflang="es" href="https://pokerefx.com/"><link rel="alternate" hreflang="en" href="https://pokerefx.com/en/"><link rel="alternate" hreflang="x-default" href="https://pokerefx.com/en/"></head>
 <body>
 <!-- type: software
@@ -384,11 +386,11 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 stack-4">
-          <h2 id="reto-h">Reto del día: 10 manos para todos</h2>
-          <p>Las mismas diez manos para cada jugador, nuevas cada día. Compara tu resultado con tu grupo y mantén la racha.</p>
+          <h2 id="reto-h">Reto diario: 5 manos para todos</h2>
+          <p>Las mismas cinco manos para cada jugador, nuevas cada día. El solver explica cada respuesta. Comparte tu resultado y mantén la racha.</p>
           <p><a class="link" href="simulador/">Practicar sin límite en el simulador</a></p>
         </div>
-        <div class="win ui ui-live span-6 start-7"><div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>reto del día</span></div><div id="daily" aria-live="polite"><p class="small">Cargando el reto…</p></div></div>
+        <div class="win ui ui-live span-6 start-7"><div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>reto diario</span></div><div class="rt" id="daily" data-no-tr data-reto data-root="" data-lazy aria-live="polite"></div></div>
       </div>
     </div>
   </section>
@@ -455,6 +457,6 @@
 <script type="module" src="assets/kit/system.js"></script>
 <script type="module" src="assets/kit/motion/motion.js"></script>
 <script type="module" src="assets/kit/layout/layout.js"></script>
-<script src="assets/niveles.js?v=5" defer></script>
+<script src="assets/niveles.js?v=6" defer></script><script src="assets/reto.js?v=6" defer></script>
 </body>
 </html>

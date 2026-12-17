@@ -22,7 +22,7 @@
       : '<p style="margin:0 0 14px">Aún no has entrenado ninguna decisión. Empieza por aquí:</p><div class="start">' +
         '<a href="../simulador/"><span class="n">1</span><b>Juega manos</b><span class="small">El simulador te puntúa cada decisión contra el solver.</span></a>' +
         '<a href="../entrenar/"><span class="n">2</span><b>Entrena rangos</b><span class="small">Repaso espaciado de las tablas preflop de tu formato.</span></a>' +
-        '<a href="../#daily"><span class="n">3</span><b>Reto del día</b><span class="small">10 manos nuevas cada día, iguales para todos.</span></a></div>';
+        '<a href="../reto/"><span class="n">3</span><b>Reto diario</b><span class="small">5 manos nuevas cada día, iguales para todos.</span></a></div>';
     const nm = (get('fp.name', '') || '').trim(); $('acc-av').textContent = nm ? nm[0].toUpperCase() : '♠';
     $('acc-name').value = get('fp.name', '') || '';
   }
