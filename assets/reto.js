@@ -6,6 +6,7 @@
   const URL_ = 'https://pokerefx.com/' + (EN ? 'en/' : '') + 'reto/';
   const EMB = box.hasAttribute('data-embed'), ROOT = EMB ? 'https://pokerefx.com/' + (EN ? 'en/' : '') : box.dataset.root == null ? '../' : box.dataset.root;
   const link = (a, p) => { a.href = ROOT + p; if (EMB || /^rangos/.test(p)) { a.target = '_blank'; a.rel = 'noopener'; } return a; };
+  if (EMB) { const f = document.querySelector('.rt-ft a'); if (f) f.href = URL_ + '?utm_source=embed&utm_medium=widget'; }
   const mem = {};
   const get = () => { try { const d = JSON.parse(localStorage.getItem('fp.reto') || '{}'); return d && typeof d === 'object' && !Array.isArray(d) ? d : {}; } catch (e) { return mem; } };
   const save = (k, v) => { const d = get(); d[k] = v; try { localStorage.setItem('fp.reto', JSON.stringify(d)); } catch (e) { Object.assign(mem, d); } };
