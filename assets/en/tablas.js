@@ -104,9 +104,9 @@
     if (S.filter != null && !sp.ac.some(c => kind(c) === S.filter)) S.filter = null;
     $('t-legend').innerHTML = sp.ac.map((c, a) => '<button type="button" class="lg' + (S.filter === kind(c) ? ' on' : '') + '" data-k="' + kind(c) + '"><i style="background:' + COLOR[kind(c)] + '"></i>' + actName(c) + ' <b>' + (all ? Math.round(100 * tot[a] / all) : 0) + ' %</b></button>').join('') +
       (S.filter ? '<button type="button" class="lg" data-k="">See all</button>' : '') +
-      '<span class="pmode" role="group" aria-label="Modo de la tabla"><button type="button" class="lg' + (S.pure ? '' : ' on') + '" data-p="0" title="Exact equilibrium frequencies">GTO</button><button type="button" class="lg' + (S.pure ? ' on' : '') + '" data-p="1" title="Each hand always takes its most frequent action">Pure strategy</button></span>';
+      '<span class="pmode" role="group" aria-label="Chart mode"><button type="button" class="lg' + (S.pure ? '' : ' on') + '" data-p="0" title="Exact equilibrium frequencies">GTO</button><button type="button" class="lg' + (S.pure ? ' on' : '') + '" data-p="1" title="Each hand always takes its most frequent action">Pure strategy</button></span>';
     $('t-legend').onclick = e => { const p = e.target.closest('[data-p]'); if (p) { S.pure = p.dataset.p === '1'; st.set('tablas2', S); draw(); return; } const b = e.target.closest('[data-k]'); if (!b) return; S.filter = b.dataset.k || null; if (S.filter === b.dataset.k && b.classList.contains('on')) S.filter = null; draw(); };
-    $('t-grid').innerHTML = '<div class="g13" role="group" aria-label="169 manos">' + N.map((h, k) => {
+    $('t-grid').innerHTML = '<div class="g13" role="group" aria-label="169 hands">' + N.map((h, k) => {
       const m = main(k), c = kind(sp.ac[m]), f = S.pure ? 1 : sp.F[k][m], mixed = !S.pure && f < 0.85 && f > 0.15, sec = mixed ? sp.F[k].map((x, a) => [x, a]).filter(x => x[1] !== m).sort((a, b) => b[0] - a[0])[0][1] : -1;
       const dim = (S.filter && !sp.F[k].some((x, a) => x > 0.15 && kind(sp.ac[a]) === S.filter)) || sp.W[k] < 0.05;
       return '<button type="button" class="cell' + (dim ? ' dim' : '') + (c === 'F' ? ' fold' : c === 'L' ? ' limp' : '') + '" data-k="' + k + '" style="--c:' + COLOR[c] + ';--o:' + (0.72 + 0.28 * f).toFixed(2) + '"' + ' aria-label="' + h + ': ' + actName(sp.ac[m]) + ' ' + Math.round(100 * f) + ' %">' +
@@ -124,7 +124,7 @@
   }
   function detail(k, el) {
     const best = sp.L.length ? Math.min(...sp.L[k]) : 0;
-    $('t-detail').innerHTML = '<div class="dh"><span class="hand">' + N[k] + '</span><span class="small">' + CMB[k] + ' combinaciones</span></div>' + (sp.W[k] < 0.05 ? '<p class="small">With this line, this hand almost never gets here.</p>' : '') +
+    $('t-detail').innerHTML = '<div class="dh"><span class="hand">' + N[k] + '</span><span class="small">' + CMB[k] + ' combos</span></div>' + (sp.W[k] < 0.05 ? '<p class="small">With this line, this hand almost never gets here.</p>' : '') +
       sp.ac.map((c, a) => { const f = sp.F[k][a], loss = sp.L.length ? sp.L[k][a] - best : 0;
         return '<div class="act"><div class="row" style="justify-content:space-between;gap:6px"><span><i style="background:' + COLOR[kind(c)] + '"></i>' + actName(c) + '</span><b>' + Math.round(100 * f) + ' %</b></div><div class="bar"><span style="width:' + (100 * f).toFixed(1) + '%;background:' + COLOR[kind(c)] + '"></span></div>' +
           '<div class="small">' + (sp.L.length ? (loss < 0.05 ? 'Loses nothing: it is correct.' : 'Loses ' + loss.toFixed(1).replace('.', '.') + ' bb vs the best option.') : '') + '</div></div>'; }).join('');
@@ -142,7 +142,7 @@
     const pool = []; for (let k = 0; k < 169; k++) if (sp.W[k] > 0.05) { const f = sp.F[k][main(k)]; pool.push([k, CMB[k] * (f < 0.9 ? 3 : 1)]); }
     let r = Math.random() * pool.reduce((a, x) => a + x[1], 0), k = pool[0][0]; for (const [kk, w] of pool) { r -= w; if (r <= 0) { k = kk; break; } }
     quiz.k = k; document.querySelectorAll('.cell').forEach(c => c.classList.toggle('qh', +c.dataset.k === k));
-    $('t-qbox').innerHTML = '<p style="margin:0 0 8px"><b>' + keyName(S.key) + ', ' + S.stack + ' bb.</b> Tienes <span class="hand">' + N[k] + '</span>. What do you do?</p><div class="row">' +
+    $('t-qbox').innerHTML = '<p style="margin:0 0 8px"><b>' + keyName(S.key) + ', ' + S.stack + ' bb.</b> You hold <span class="hand">' + N[k] + '</span>. What do you do?</p><div class="row">' +
       sp.ac.map((c, a) => '<button type="button" class="btn" data-a="' + a + '">' + actName(c) + '</button>').join('') + '</div><p class="small" style="margin:8px 0 0">' + (quiz.n ? quiz.ok + ' of ' + quiz.n + ' right' : 'Borderline hands come up more often.') + '</p>';
     $('t-qbox').querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => answer(+b.dataset.a)));
   }

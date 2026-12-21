@@ -8,7 +8,7 @@
   const chips = (el, items, cur, on) => { el.innerHTML = items.map(([v, l]) => '<button type="button" class="chip' + (v === cur ? ' on' : '') + '" data-v="' + v + '">' + l + '</button>').join(''); el.onclick = e => { const b = e.target.closest('[data-v]'); if (b) on(b.dataset.v); }; };
   function gauge(fold, need, label) {
     const good = fold != null && need != null && fold > need, margin = fold != null && need != null ? fold - need : 0;
-    return '<div class="gauge"><div class="gtrack"><span class="gfill" style="width:' + (100 * (fold || 0)).toFixed(1) + '%;background:' + (good ? 'var(--good)' : 'var(--bad)') + '"></span><span class="gneed" style="left:' + (100 * (need || 0)).toFixed(1) + '%"><em>necesita ' + pc(need) + '</em></span></div>' +
+    return '<div class="gauge"><div class="gtrack"><span class="gfill" style="width:' + (100 * (fold || 0)).toFixed(1) + '%;background:' + (good ? 'var(--good)' : 'var(--bad)') + '"></span><span class="gneed" style="left:' + (100 * (need || 0)).toFixed(1) + '%"><em>needs ' + pc(need) + '</em></span></div>' +
       '<div class="gv"><b style="color:' + (good ? 'var(--good)' : 'var(--bad)') + '">' + pc(fold) + '</b> ' + label + '</div>' +
       '<p class="verd ' + (good ? 'ok' : 'no') + '">' + (good ? (margin > 0.1 ? 'Bluffing clearly wins: bet all your air.' : 'Bluffing earns little: bluff with hands that have some equity (draws).') : (margin > -0.08 ? 'Borderline: the pure bluff loses a little; bet only with draws and value.' : 'Bluffing loses money: bet only for value here.')) + '</p></div>';
   }
@@ -20,13 +20,13 @@
       const pts = P.map(p => '<circle cx="' + X(p.vpip).toFixed(1) + '" cy="' + Y(p.pfr).toFixed(1) + '" r="' + Math.min(9, 2.5 + Math.sqrt(p.n) / 4).toFixed(1) + '" fill="' + TY[p.k][1] + '" fill-opacity="' + (only && only !== p.k ? 0.08 : 0.6) + '" stroke="' + TY[p.k][1] + '"><title>' + TY[p.k][0] + ' · VPIP ' + p.vpip + ' · PFR ' + p.pfr + ' · ' + p.n + ' hands</title></circle>').join('');
       const ax = [0, 10, 20, 30, 40, 50, 60, 70].map(v => '<line x1="' + X(v) + '" y1="' + (H - 30) + '" x2="' + X(v) + '" y2="20" class="grid"/><text x="' + X(v) + '" y="' + (H - 12) + '" class="tick">' + v + '</text>').join('') +
         [0, 10, 20, 30, 40, 50].map(v => '<line x1="40" y1="' + Y(v) + '" x2="' + (W - 20) + '" y2="' + Y(v) + '" class="grid"/><text x="32" y="' + (Y(v) + 4) + '" class="tick" text-anchor="end">' + v + '</text>').join('');
-      $('lab-map').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Mapa de rivales: VPIP frente a PFR">' + ax + '<text x="' + (W / 2) + '" y="' + (H - 0) + '" class="axl">VPIP: % of hands played</text><text x="44" y="12" class="axl" style="text-anchor:start">PFR: % raised</text>' + pts + '</svg>';
+      $('lab-map').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Opponent map: VPIP vs PFR">' + ax + '<text x="' + (W / 2) + '" y="' + (H - 0) + '" class="axl">VPIP: % of hands played</text><text x="44" y="12" class="axl" style="text-anchor:start">PFR: % raised</text>' + pts + '</svg>';
       const cnt = {}; P.forEach(p => cnt[p.k] = (cnt[p.k] || 0) + 1);
       chips($('lab-types'), Object.keys(TY).map(k => [k, '<i style="background:' + TY[k][1] + '"></i>' + TY[k][0] + ' · ' + Math.round(100 * (cnt[k] || 0) / P.length) + '%']), only, v => { only = only === v ? null : v; map(); });
       const t = only || 'reg', pool = D.pool[t] || {}, avg = k => { const xs = P.filter(p => p.k === t && p[k] != null).map(p => p[k]); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null; };
       const r = (a, b) => pool[b] ? pool[a] / pool[b] : null;
       $('lab-type').innerHTML = '<h3 style="margin:0 0 4px"><i class="dot" style="background:' + TY[t][1] + '"></i>' + TY[t][0] + '</h3><p class="small" style="margin:0 0 10px">' + (only ? 'Average of players of this type.' : 'Tap a type to see its profile.') + '</p>' +
-        '<div class="kv"><span>Juega (VPIP)</span><b>' + Math.round(avg('vpip')) + '%</b><span>Raises (PFR)</span><b>' + Math.round(avg('pfr')) + ' %</b><span>3-bet</span><b>' + (avg('three') != null ? Math.round(avg('three')) + '%' : '–') + '</b>' +
+        '<div class="kv"><span>Plays (VPIP)</span><b>' + Math.round(avg('vpip')) + '%</b><span>Raises (PFR)</span><b>' + Math.round(avg('pfr')) + ' %</b><span>3-bet</span><b>' + (avg('three') != null ? Math.round(avg('three')) + '%' : '–') + '</b>' +
         '<span>Calls an open</span><b>' + pc(r('op_c', 'op_n')) + '</b><span>Defends the BB vs a steal</span><b>' + pc(r('st_c', 'st_n')) + '</b><span>Folds to a c-bet</span><b>' + pc(r('fc_f', 'fc_n')) + '</b></div>' +
         '<p class="small" style="margin-top:10px">' + ({ reg: 'Plays close to the chart. Bluff where he folds (flop and turn) and believe his big river bets.', lag: 'Opens and 3-bets a lot. Defend a little wider, bet for value and call more with medium hands.', maniac: 'Raises almost everything. Let him bluff, call more and don\'t bluff him.', fish: 'Plays many hands by calling or limping. Isolate his limps big and thin value bet; don\'t bluff him.', nit: 'Plays very few hands. Steal his blinds and don\'t call his raises without a hand.' })[t] + '</p>';
     }
@@ -51,8 +51,8 @@
     function tex() {
       chips($('lab-tex'), TX.map(k => [k, k]), tx, v => { tx = v; tex(); });
       const d = D.tex[tx], s = d.pop_small || {}, b = d.pop_big || {};
-      $('lab-tout').innerHTML = '<div class="flop">' + (EX[tx] || '').split(' ').map(c => '<span class="pc ' + ({ '♥': 'h', '♦': 'd', '♣': 'c', '♠': '' })[c.slice(-1)] + '">' + c.slice(0, -1) + '<small>' + c.slice(-1) + '</small></span>').join('') + '<span class="small">ejemplo</span></div>' +
-        '<div class="two"><div><div class="lab">Small c-bet</div>' + gauge(s.fold, s.need, 'foldean') + '</div><div><div class="lab">C-bet grande</div>' + gauge(b.fold, b.need, 'foldean') + '</div></div>' +
+      $('lab-tout').innerHTML = '<div class="flop">' + (EX[tx] || '').split(' ').map(c => '<span class="pc ' + ({ '♥': 'h', '♦': 'd', '♣': 'c', '♠': '' })[c.slice(-1)] + '">' + c.slice(0, -1) + '<small>' + c.slice(-1) + '</small></span>').join('') + '<span class="small">example</span></div>' +
+        '<div class="two"><div><div class="lab">Small c-bet</div>' + gauge(s.fold, s.need, 'fold') + '</div><div><div class="lab">Large c-bet</div>' + gauge(b.fold, b.need, 'fold') + '</div></div>' +
         '<p class="small">They check-raise ' + pc(d.pop.raise_) + ' of the time · ' + d.pop.n.toLocaleString('en-US') + ' c-bets measured on this flop type.</p>';
     }
     tex();

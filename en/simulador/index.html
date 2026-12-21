@@ -2066,7 +2066,7 @@ function coachPost(o, i, best, loss) {
   const vs = G.seats[G.vill].st; why.push('This villain (' + (G.seats[G.vill].pid ? 'player ' + G.seats[G.vill].pid + ', ' : '') + TNAME(t) + '): VPIP ' + Math.round(vs.vpip) + ' · PFR ' + Math.round(vs.pfr) + ' · c-bet ' + Math.round(vs.cb) + '% · folds to c-bet ' + Math.round(vs.fc) + '% · goes to showdown ' + Math.round(vs.wtsd) + '% · aggression ' + vs.af.toFixed(1) + '.');
   if (bounty() && o.opts.some(x => x.L >= Math.min(G.hStack, G.vStack) - 0.01 && x.kind !== 'fold' && x.kind !== 'check')) why.push('PKO and you cover him: if the stacks go in and you win, you collect his bounty (about ' + f1(bounty()) + ' bb). That is why shoving or calling a shove needs less equity than usual.');
   postTips(st, t, o, op, best).forEach(x => why.push(x));
-  $('coach').innerHTML = '<div id="gtohead" data-di="' + (G.decs.length - 1) + '"><div class="verdict"><span class="vchip v-meh">Calculando…</span><span class="sit">' + { flop: 'Flop', turn: 'Turn', river: 'River' }[st] + ' · ' + G.board.map(ctext).join(' ') + ' · pot ' + f1(P) + ' bb</span></div><p class="small">Computing the GTO equilibrium for this street (a few seconds)…</p></div>' +
+  $('coach').innerHTML = '<div id="gtohead" data-di="' + (G.decs.length - 1) + '"><div class="verdict"><span class="vchip v-meh">Calculating…</span><span class="sit">' + { flop: 'Flop', turn: 'Turn', river: 'River' }[st] + ' · ' + G.board.map(ctext).join(' ') + ' · pot ' + f1(P) + ' bb</span></div><p class="small">Computing the GTO equilibrium for this street (a few seconds)…</p></div>' +
     '<h2 style="margin-top:12px">Against this villain as he plays (exploit)</h2>' +
     '<p>What earns the most EV against him: <b>' + best.label + '</b>' + (loss > 0.05 ? '; your play gives him ' + f1(loss) + ' bb less' : '') + '.</p>' +
     '<table class="ev"><tr><th>Option</th><th>EV</th><th>Difference</th></tr>' + rows + '</table><ul class="why">' + why.map(x => '<li>' + x + '</li>').join('') + '</ul>';
@@ -2270,7 +2270,7 @@ function realLine(sp) {
 function realTok(sp, t) {
   const me = t[0] === 1, a = t[1], b = t[2], ai = t[3] ? ' (all-in)' : '';
   const w = me ? { check: 'pasas', bet: 'bets ' + f1(b) + ' bb', call: 'you call ' + f1(b) + ' bb', raise: 'you raise to ' + f1(b) + ' bb', fold: 'foldeas' }
-    : { check: 'pasa', bet: 'bets ' + f1(b) + ' bb', call: 'calls ' + f1(b) + ' bb', raise: 'raises to ' + f1(b) + ' bb', fold: 'foldea' };
+    : { check: 'checks', bet: 'bets ' + f1(b) + ' bb', call: 'calls ' + f1(b) + ' bb', raise: 'raises to ' + f1(b) + ' bb', fold: 'foldea' };
   return (me ? 'you ' : 'him ') + (w[a] || a) + ai;
 }
 function realPool() { const f = SET.realf || ''; return f ? REAL.filter(s => s.fk === f) : REAL; }

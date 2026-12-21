@@ -60,9 +60,9 @@
     const e = m ? JSON.parse(JSON.stringify(m)) : { id: Date.now().toString(36), t: '', S: '', ac: ['F', 'R'], p: N.map(() => 0) };
     let br = 1;
     const draw = () => {
-      $('e-work').innerHTML = '<div class="eyebrow">Mis rangos</div><h2>' + (m ? 'Edit range' : 'Create or import a range') + '</h2>' +
-        '<div class="row" style="margin:10px 0"><label class="f" style="flex:1 1 240px">Nombre<input type="text" id="m-t" maxlength="40" placeholder="Ej.: Mi open CO 25 bb"></label><label class="f" style="width:110px">Stack (bb)<input type="number" id="m-s" min="1" max="300"></label>' +
-        '<label class="f">Acciones<select id="m-ac">' + SETS.map((x, i) => '<option value="' + i + '"' + (x.join() === e.ac.join() ? ' selected' : '') + '>' + x.map(SETN).join(' / ') + '</option>').join('') + '</select></label></div>' +
+      $('e-work').innerHTML = '<div class="eyebrow">My ranges</div><h2>' + (m ? 'Edit range' : 'Create or import a range') + '</h2>' +
+        '<div class="row" style="margin:10px 0"><label class="f" style="flex:1 1 240px">Name<input type="text" id="m-t" maxlength="40" placeholder="E.g. My CO open 25 bb"></label><label class="f" style="width:110px">Stack (bb)<input type="number" id="m-s" min="1" max="300"></label>' +
+        '<label class="f">Actions<select id="m-ac">' + SETS.map((x, i) => '<option value="' + i + '"' + (x.join() === e.ac.join() ? ' selected' : '') + '>' + x.map(SETN).join(' / ') + '</option>').join('') + '</select></label></div>' +
         '<div class="pal">' + e.ac.map((c, a) => '<button type="button" data-b="' + a + '" class="' + (a === br ? 'on' : '') + '" style="--c:' + COL[c] + '"><i></i>' + SETN(c) + '</button>').join('') + '</div>' +
         '<div class="eg" id="e-grid">' + N.map((h, k) => '<span data-k="' + k + '" style="background:' + COL[e.ac[e.p[k]]] + '">' + h + '</span>').join('') + '</div>' +
         '<label class="f" style="margin-top:6px">Paste a range for the selected action (e.g. «22+, A2s+, KTo+, QJs-Q9s»)<textarea id="m-txt" rows="2" style="font:14px ui-monospace,monospace;border:1px solid var(--line);border-radius:9px;padding:8px;background:var(--card);color:var(--ink)"></textarea></label>' +
@@ -93,7 +93,7 @@
   function renderDeck() {
     const dd = due(), fresh = D.filter(x => !st.cards[x.id]).slice(0, Math.max(0, 3 - dd.length));
     const mast = D.filter(x => (st.cards[x.id] || {}).best >= .97).length;
-    $('e-kpi').innerHTML = '<div><b>' + streak() + '</b><span>days in a row</span></div><div><b>' + mast + '/' + D.length + '</b><span>rangos dominados</span></div><div><b>' + dd.length + '</b><span>to review today</span></div>';
+    $('e-kpi').innerHTML = '<div><b>' + streak() + '</b><span>days in a row</span></div><div><b>' + mast + '/' + D.length + '</b><span>ranges mastered</span></div><div><b>' + dd.length + '</b><span>to review today</span></div>';
     const item = x => { const [h, c] = heat(x.id); return '<button type="button" class="di' + (cur && cur.id === x.id ? ' on' : '') + '" data-id="' + x.id + '"><span class="dot" style="background:' + c + '"></span><span>' + esc(x.t) + (x.S ? ' <small>' + x.S + ' bb</small>' : '') + '</span><em>' + h + '</em></button>'; };
     $('e-today').innerHTML = (dd.concat(fresh)).map(item).join('') || '<p class="small">Nothing due today. Pick any range below.</p>';
     const groups = [...new Set(D.map(x => x.g))];
@@ -127,9 +127,9 @@
     const r = cur, w = $('e-work');
     if (!r) { w.innerHTML = '<div class="empty"><h2>Choose a range</h2><p>Start with the ones in «To review today». Each range sticks in three steps: you study it, trace over it and redraw it from memory. The app asks for it again just before you\'d forget it.</p></div>'; return; }
     const tabs = '<div class="steps">' + STEPS.map((s, i) => '<button type="button" data-s="' + i + '" class="' + (i === step ? 'on' : '') + '"><b>' + (i + 1) + '</b>' + s + '</button>').join('') + '</div>';
-    const head = '<div class="wh"><div><div class="eyebrow">' + r.g + (r.own ? '' : ' · ChipEV') + (r.S ? ' · ' + r.S + ' bb' : '') + '</div><h2>' + esc(r.t) + '</h2></div>' + (r.own ? '<button class="btn" type="button" id="e-edit">Editar</button>' : '<a class="small" href="../rangos/' + r.slug + '/">See the range page →</a>') + '</div>';
+    const head = '<div class="wh"><div><div class="eyebrow">' + r.g + (r.own ? '' : ' · ChipEV') + (r.S ? ' · ' + r.S + ' bb' : '') + '</div><h2>' + esc(r.t) + '</h2></div>' + (r.own ? '<button class="btn" type="button" id="e-edit">Edit</button>' : '<a class="small" href="../rangos/' + r.slug + '/">See the range page →</a>') + '</div>';
     let body = '';
-    if (step === 0) body = '<p class="small">See where each action goes. Watch the borders: the last hand played in each row.</p>' + grid('study') + legend() + '<button class="btn pri" type="button" id="e-go">Ya lo tengo: a calcar</button>';
+    if (step === 0) body = '<p class="small">See where each action goes. Watch the borders: the last hand played in each row.</p>' + grid('study') + legend() + '<button class="btn pri" type="button" id="e-go">Got it: trace it</button>';
     else if (step === 1 || step === 2) body = '<p class="small">' + (step === 1 ? 'The range is dimmed: paint over it with each action\'s colour.' : 'No help: redraw the range from memory.') + ' Choose an action and tap or drag over the cells.</p>' + palette() + grid(step === 1 ? 'trace' : 'blank') +
       '<div class="row" style="gap:8px;margin-top:12px"><button class="btn pri" type="button" id="e-check">Check</button><button class="btn" type="button" id="e-clear">Clear</button></div><div id="e-res"></div>';
     else body = '<div id="e-quiz"></div>';
@@ -181,7 +181,7 @@
       const i = +btn.dataset.q, ok = okFor(cur, k, i); quiz.n++; if (ok) quiz.ok++;
       $('e-qr').innerHTML = '<div class="res ' + (ok ? 'ok' : 'ko') + '"><b>' + (ok ? 'Correct' : 'Mistake') + '</b> — ' + N[k] + ': ' + cur.ac.map((x, j) => cur.F[k][j] > .005 ? name(x) + ' ' + Math.round(100 * cur.F[k][j]) + '%' : '').filter(Boolean).join(' · ') + '</div>';
       document.querySelectorAll('[data-q]').forEach(x => { x.disabled = true; });
-      if (quiz.n >= 10) { review(cur.id, quiz.ok / quiz.n); renderDeck(); $('e-qr').innerHTML += '<p class="small">Serie terminada: ' + quiz.ok + '/10. Next review ' + nextTxt(card(cur.id).due) + '.</p>'; quiz = null; }
+      if (quiz.n >= 10) { review(cur.id, quiz.ok / quiz.n); renderDeck(); $('e-qr').innerHTML += '<p class="small">Set finished: ' + quiz.ok + '/10. Next review ' + nextTxt(card(cur.id).due) + '.</p>'; quiz = null; }
       setTimeout(nextHand, ok ? 900 : 2200);
     }));
   }

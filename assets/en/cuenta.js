@@ -13,7 +13,7 @@
     const H = get('sim.hist', []), n = H.length, ok = H.filter(d => d.v === 'ok').length, loss = H.reduce((a, d) => a + (d.loss || 0), 0);
     const days = new Set(H.map(d => new Date(d.t || 0).toDateString())).size;
     const wk = H.filter(d => (d.t || 0) > Date.now() - 7 * 864e5).length;
-    $('acc-kpi').innerHTML = [[n, 'decisions trained', wk ? wk + ' this week' : ''], [n ? pc(ok / n) : '–', 'correctas', ''], [n ? f1(loss / n) + ' bb' : '–', 'EV lost per decision', n ? 'the lower, the better' : ''], [days, days === 1 ? 'day training' : 'days training', '']]
+    $('acc-kpi').innerHTML = [[n, 'decisions trained', wk ? wk + ' this week' : ''], [n ? pc(ok / n) : '–', 'correct', ''], [n ? f1(loss / n) + ' bb' : '–', 'EV lost per decision', n ? 'the lower, the better' : ''], [days, days === 1 ? 'day training' : 'days training', '']]
       .map(([v, l, x]) => '<div class="box kpi"><b>' + v + '</b><span>' + l + '</span>' + (x ? '<small>' + x + '</small>' : '') + '</div>').join('');
     const ST = { pre: 'Preflop', flop: 'Flop', turn: 'Turn', river: 'River' };
     $('acc-st').innerHTML = n ? '<div class="srow h"><span>Street</span><span>Accuracy</span><span></span><span class="ev">EV / decision</span></div>' + Object.keys(ST).map(s => { const X = H.filter(d => d.street === s); if (!X.length) return ''; const r = X.filter(d => d.v === 'ok').length / X.length;

@@ -119,7 +119,7 @@
       else if (a.a === 'raiseby') { put(a.v); p.last = 'raises to ' + fmt(p.bet, h); }
       else if (a.a === 'bet') { put(a.v); p.last = 'bets ' + fmt(a.v, h); }
       else if (a.a === 'call') { put(a.v); p.last = 'calls ' + fmt(a.v, h); }
-      else if (a.a === 'check') p.last = 'pasa';
+      else if (a.a === 'check') p.last = 'checks';
       else if (a.a === 'fold') { p.fold = true; p.last = 'fold'; }
       else if (a.a === 'return') { p.bet -= a.v; p.stack += a.v; }
       else if (a.a === 'shows') { showAll = true; }

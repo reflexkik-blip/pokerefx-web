@@ -42,7 +42,7 @@
     ov.innerHTML = '<div class="pk"><div class="row" style="justify-content:space-between;align-items:center"><b>Choose the range</b><span class="small" id="pk-n"></span></div>' +
       '<div class="pk-g" id="pk-g">' + GN.map(h => '<span data-h="' + h + '">' + h + '</span>').join('') + '</div>' +
       '<label class="f">Top hands: <b id="pk-pv">—</b><input type="range" id="pk-p" min="0" max="100" step="1" value="0"></label>' +
-      '<div class="row" style="gap:8px;margin-top:10px"><button class="btn pri" type="button" id="pk-ok">Usar este rango</button><button class="btn" type="button" id="pk-clr">Vaciar</button><button class="btn" type="button" id="pk-x">Cancelar</button></div></div>';
+      '<div class="row" style="gap:8px;margin-top:10px"><button class="btn pri" type="button" id="pk-ok">Use this range</button><button class="btn" type="button" id="pk-clr">Clear</button><button class="btn" type="button" id="pk-x">Cancel</button></div></div>';
     document.body.appendChild(ov);
     const g = ov.querySelector('#pk-g');
     const paint = () => { g.querySelectorAll('span').forEach(el => el.classList.toggle('on', sel.has(el.dataset.h))); const c = [...sel].reduce((a, h) => a + GC(h), 0); ov.querySelector('#pk-n').textContent = c + ' combos · ' + (100 * c / 1326).toFixed(1).replace('.', '.') + '%'; };
@@ -76,7 +76,7 @@
     const used = board.concat(...ps.filter(p => p.cards).map(p => p.cards)); if (new Set(used).size !== used.length) { out.innerHTML = '<p style="color:var(--bad)">There are duplicate cards.</p>'; return; }
     // a fixed hand removes its combos from every range
     ps.forEach(p => { if (p.range) { E.COMBOS.forEach(([a, b], i) => { if (used.includes(a) || used.includes(b)) p.range[i] = 0; }); } });
-    out.innerHTML = '<p class="small">Calculando…</p>';
+    out.innerHTML = '<p class="small">Calculating…</p>';
     setTimeout(() => {
       const t0 = performance.now(); const r = E.equity(ps, board, { iters: 120000 }); const ms = Math.round(performance.now() - t0);
       out.innerHTML = r.players.map((x, i) => '<div style="margin-bottom:12px"><div class="row" style="justify-content:space-between;align-items:baseline"><b>Player ' + (i + 1) + '</b><span class="small">' + esc(ps[i].label) + (ps[i].combos ? ' · ' + Math.round(ps[i].combos) + ' combos' : '') + '</span><b style="font:700 22px var(--display)">' + pc(x.eq) + '</b></div>' +
@@ -150,7 +150,7 @@
     const area = (a, b) => line(a) + b.map((v, i) => [i, v]).reverse().map(([i, v]) => 'L' + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('') + 'Z';
     const ticks = [lo, 0, hi].filter((v, i, A) => v >= lo && v <= hi && A.indexOf(v) === i);
     $('v-out').innerHTML = '<div class="grid">' +
-      '<div class="box kpi"><b>' + eur(ev) + '</b><span>expected profit over ' + T.toLocaleString('en-US') + ' torneos</span></div>' +
+      '<div class="box kpi"><b>' + eur(ev) + '</b><span>expected profit over ' + T.toLocaleString('en-US') + ' tournaments</span></div>' +
       '<div class="box kpi"><b>' + pc(lose) + '</b><span>chance of finishing in the red</span></div>' +
       '<div class="box kpi"><b>' + eur(q(dd, .5)) + '</b><span>typical worst downswing (median)</span></div>' +
       '<div class="box kpi"><b>' + Math.ceil(q(dd, .95) / cost) + ' buy-ins</b><span>bankroll to avoid going broke in 95% of cases (' + eur(q(dd, .95)) + ')</span></div></div>' +
@@ -159,10 +159,10 @@
       '<path d="' + area(bands[0], bands[4]) + '" fill="var(--felt)" opacity=".15"/><path d="' + area(bands[1], bands[3]) + '" fill="var(--felt)" opacity=".3"/>' +
       '<path d="' + line(bands[2]) + '" fill="none" stroke="var(--brass)" stroke-width="2"/>' +
       '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(pts) + '" y2="' + Y(ev) + '" stroke="var(--ink2)" stroke-dasharray="5 4" stroke-width="1.5"/>' +
-      '<text x="' + P + '" y="' + (H - 8) + '" font-size="11" fill="var(--muted)">0</text><text x="' + (W - 10) + '" y="' + (H - 8) + '" font-size="11" fill="var(--muted)" text-anchor="end">' + T.toLocaleString('en-US') + ' torneos</text></svg>' +
+      '<text x="' + P + '" y="' + (H - 8) + '" font-size="11" fill="var(--muted)">0</text><text x="' + (W - 10) + '" y="' + (H - 8) + '" font-size="11" fill="var(--muted)" text-anchor="end">' + T.toLocaleString('en-US') + ' tournaments</text></svg>' +
       '<figcaption class="small" style="display:flex;gap:16px;flex-wrap:wrap;margin-top:6px"><span><i style="display:inline-block;width:18px;height:3px;background:var(--brass);vertical-align:middle"></i> median result</span><span><i style="display:inline-block;width:12px;height:12px;background:var(--felt);opacity:.45;vertical-align:-1px"></i> 50 % of runs</span><span><i style="display:inline-block;width:12px;height:12px;background:var(--felt);opacity:.2;vertical-align:-1px"></i> 90 % of runs</span><span><i style="display:inline-block;width:18px;border-top:2px dashed var(--ink2);vertical-align:middle"></i> expected (EV)</span></figcaption></figure>' +
       '<p class="small" style="margin-top:10px">' + R.toLocaleString('en-US') + ' simulated runs. With ROI ' + Math.round(roi * 100) + '% you cash in ' + (100 * Math.min(.95, pin)).toFixed(1).replace('.', '.') + '% of tournaments. In half the runs you finish between ' + eur(bands[1][pts]) + ' y ' + eur(bands[3][pts]) + '.</p>';
   }
-  $('v-go').addEventListener('click', () => { $('v-out').innerHTML = '<p class="small">Simulando…</p>'; setTimeout(simulate, 30); });
+  $('v-go').addEventListener('click', () => { $('v-out').innerHTML = '<p class="small">Simulating…</p>'; setTimeout(simulate, 30); });
 
 })();
