@@ -216,12 +216,12 @@ Rival_BB raises 2100 to 3000
 Tu calls 2100
 *** TURN *** [Qs 7h 2c][Kd]
 Rival_BB bets 11700 and is all-in
-Tu calls 9300 and is all-in
-Uncalled bet (2400) returned to Rival_BB
+Tu calls 8400 and is all-in
+Uncalled bet (3300) returned to Rival_BB
 *** RIVER *** [Qs 7h 2c Kd][3s]
 *** SHOW DOWN ***
 Rival_BB shows [7d 7s] (Three of a kind : 7)
 Tu shows [Ah Qd] (One pair : Q)
-Rival_BB collected 25350 from pot
+Rival_BB collected 25750 from pot
 *** SUMMARY ***`;
 })();

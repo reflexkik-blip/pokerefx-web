@@ -84,7 +84,7 @@
       ['plus', 'Plus', '€2.99/month', ['Everything in Free', 'No ads', 'Progress synced across all your devices'], CFG.payPlus],
       ['premium', 'Premium', '€5.99/month', ['Everything in Plus', 'Advanced stats on your leaks', 'Early access to new solver features'], CFG.payPremium]];
     box.innerHTML = P.map(([id, t, price, feats, link]) => '<div class="box plan' + (id === 'plus' ? ' hot' : '') + '">' + (id === 'plus' ? '<span class="rib">Recomendado</span>' : '') + '<h3>' + t + '</h3><div class="price">' + price.replace('/mes', '<small> /mes</small>') + '</div><ul>' + feats.map(f => '<li>' + f + '</li>').join('') + '</ul>' +
-      (p === id ? '<span class="tag">Your plan</span>' : id === 'free' ? '' : link && user ? '<a class="btn pri" href="' + link + '?prefilled_email=' + encodeURIComponent(user.email || '') + '&client_reference_id=' + user.id + '">Elegir ' + t + '</a>'
+      (p === id ? '<span class="tag">Your plan</span>' : id === 'free' ? '' : link && user ? '<a class="btn pri" href="' + link + '?prefilled_email=' + encodeURIComponent(user.email || '') + '&client_reference_id=' + user.id + '">Choose ' + t + '</a>'
         : link ? '<span class="small">Sign in with Google to subscribe.</span>' : '<span class="small">Disponible muy pronto.</span>') + '</div>').join('');
   }
 

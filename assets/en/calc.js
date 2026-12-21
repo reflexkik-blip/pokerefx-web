@@ -18,7 +18,7 @@
   function addPlayer(v) {
     const n = $('eq-players').children.length; if (n >= 6) return;
     const r = document.createElement('div'); r.className = 'row';
-    r.innerHTML = '<label class="f" style="flex:1 1 260px">Jugador ' + (n + 1) + '<input type="text" autocomplete="off" placeholder="AhKd or QQ+, AKs, 10%" value="' + (v || '') + '"></label>' + '<button class="btn" type="button" data-pick aria-label="Elegir rango en la tabla" title="Elegir en la tabla 13×13">▦</button>' + (n >= 2 ? '<button class="btn" type="button" data-del aria-label="Quitar">✕</button>' : '');
+    r.innerHTML = '<label class="f" style="flex:1 1 260px">Player ' + (n + 1) + '<input type="text" autocomplete="off" placeholder="AhKd or QQ+, AKs, 10%" value="' + (v || '') + '"></label>' + '<button class="btn" type="button" data-pick aria-label="Pick a range on the chart" title="Pick on the 13×13 chart">▦</button>' + (n >= 2 ? '<button class="btn" type="button" data-del aria-label="Remove">✕</button>' : '');
     const x = r.querySelector('[data-del]'); if (x) x.addEventListener('click', () => { r.remove(); renum(); });
     r.querySelector('[data-pick]').addEventListener('click', () => picker(r.querySelector('input')));
     $('eq-players').appendChild(r);
@@ -79,8 +79,8 @@
     out.innerHTML = '<p class="small">Calculando…</p>';
     setTimeout(() => {
       const t0 = performance.now(); const r = E.equity(ps, board, { iters: 120000 }); const ms = Math.round(performance.now() - t0);
-      out.innerHTML = r.players.map((x, i) => '<div style="margin-bottom:12px"><div class="row" style="justify-content:space-between;align-items:baseline"><b>Jugador ' + (i + 1) + '</b><span class="small">' + esc(ps[i].label) + (ps[i].combos ? ' · ' + Math.round(ps[i].combos) + ' combos' : '') + '</span><b style="font:700 22px var(--display)">' + pc(x.eq) + '</b></div>' +
-        '<div style="height:12px;border-radius:6px;background:var(--bg2);overflow:hidden"><div style="height:100%;width:' + (100 * x.eq).toFixed(2) + '%;background:' + COLORS[i] + '"></div></div><div class="small">Gana ' + pc(x.win) + ' · ties ' + pc(x.tie) + '</div></div>').join('') +
+      out.innerHTML = r.players.map((x, i) => '<div style="margin-bottom:12px"><div class="row" style="justify-content:space-between;align-items:baseline"><b>Player ' + (i + 1) + '</b><span class="small">' + esc(ps[i].label) + (ps[i].combos ? ' · ' + Math.round(ps[i].combos) + ' combos' : '') + '</span><b style="font:700 22px var(--display)">' + pc(x.eq) + '</b></div>' +
+        '<div style="height:12px;border-radius:6px;background:var(--bg2);overflow:hidden"><div style="height:100%;width:' + (100 * x.eq).toFixed(2) + '%;background:' + COLORS[i] + '"></div></div><div class="small">Wins ' + pc(x.win) + ' · ties ' + pc(x.tie) + '</div></div>').join('') +
         '<p class="small">' + (r.exact ? 'Exact result (every remaining card enumerated).' : 'Monte Carlo with ' + r.samples.toLocaleString('en-US') + ' samples (standard error ±' + (100 * Math.sqrt(0.25 / r.samples)).toFixed(2).replace('.', '.') + ' points).') + ' ' + ms + ' ms.</p>';
     }, 20);
   });
@@ -154,7 +154,7 @@
       '<div class="box kpi"><b>' + pc(lose) + '</b><span>chance of finishing in the red</span></div>' +
       '<div class="box kpi"><b>' + eur(q(dd, .5)) + '</b><span>typical worst downswing (median)</span></div>' +
       '<div class="box kpi"><b>' + Math.ceil(q(dd, .95) / cost) + ' buy-ins</b><span>bankroll to avoid going broke in 95% of cases (' + eur(q(dd, .95)) + ')</span></div></div>' +
-      '<figure style="margin:18px 0 0"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Rango de resultados por número de torneos" style="width:100%;height:auto;display:block">' +
+      '<figure style="margin:18px 0 0"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Range of results by number of tournaments" style="width:100%;height:auto;display:block">' +
       ticks.map(v => '<line x1="' + P + '" x2="' + (W - 10) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--line)" ' + (v === 0 ? 'stroke-width="1.5"' : 'stroke-dasharray="3 4"') + '/><text x="' + (P - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + eur(v) + '</text>').join('') +
       '<path d="' + area(bands[0], bands[4]) + '" fill="var(--felt)" opacity=".15"/><path d="' + area(bands[1], bands[3]) + '" fill="var(--felt)" opacity=".3"/>' +
       '<path d="' + line(bands[2]) + '" fill="none" stroke="var(--brass)" stroke-width="2"/>' +

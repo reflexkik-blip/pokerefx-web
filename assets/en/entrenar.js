@@ -66,7 +66,7 @@
         '<div class="pal">' + e.ac.map((c, a) => '<button type="button" data-b="' + a + '" class="' + (a === br ? 'on' : '') + '" style="--c:' + COL[c] + '"><i></i>' + SETN(c) + '</button>').join('') + '</div>' +
         '<div class="eg" id="e-grid">' + N.map((h, k) => '<span data-k="' + k + '" style="background:' + COL[e.ac[e.p[k]]] + '">' + h + '</span>').join('') + '</div>' +
         '<label class="f" style="margin-top:6px">Paste a range for the selected action (e.g. «22+, A2s+, KTo+, QJs-Q9s»)<textarea id="m-txt" rows="2" style="font:14px ui-monospace,monospace;border:1px solid var(--line);border-radius:9px;padding:8px;background:var(--card);color:var(--ink)"></textarea></label>' +
-        '<div class="row" style="gap:8px;margin-top:10px"><button class="btn" type="button" id="m-apply">Apply text</button><button class="btn pri" type="button" id="m-save">Save and train</button>' + (m ? '<button class="btn" type="button" id="m-del">Borrar</button>' : '') + '</div><p class="small" id="m-msg"></p>';
+        '<div class="row" style="gap:8px;margin-top:10px"><button class="btn" type="button" id="m-apply">Apply text</button><button class="btn pri" type="button" id="m-save">Save and train</button>' + (m ? '<button class="btn" type="button" id="m-del">Delete</button>' : '') + '</div><p class="small" id="m-msg"></p>';
       $('m-t').value = e.t; $('m-s').value = e.S;
       $('m-ac').addEventListener('change', ev => { const old = e.ac; e.ac = SETS[+ev.target.value]; e.p = e.p.map(a => Math.max(0, e.ac.indexOf(old[a]))); br = Math.min(br, e.ac.length - 1); draw(); });
       document.querySelectorAll('.pal [data-b]').forEach(b => b.addEventListener('click', () => { br = +b.dataset.b; document.querySelectorAll('.pal [data-b]').forEach(x => x.classList.toggle('on', x === b)); }));
@@ -131,7 +131,7 @@
     let body = '';
     if (step === 0) body = '<p class="small">See where each action goes. Watch the borders: the last hand played in each row.</p>' + grid('study') + legend() + '<button class="btn pri" type="button" id="e-go">Ya lo tengo: a calcar</button>';
     else if (step === 1 || step === 2) body = '<p class="small">' + (step === 1 ? 'The range is dimmed: paint over it with each action\'s colour.' : 'No help: redraw the range from memory.') + ' Choose an action and tap or drag over the cells.</p>' + palette() + grid(step === 1 ? 'trace' : 'blank') +
-      '<div class="row" style="gap:8px;margin-top:12px"><button class="btn pri" type="button" id="e-check">Comprobar</button><button class="btn" type="button" id="e-clear">Borrar</button></div><div id="e-res"></div>';
+      '<div class="row" style="gap:8px;margin-top:12px"><button class="btn pri" type="button" id="e-check">Check</button><button class="btn" type="button" id="e-clear">Clear</button></div><div id="e-res"></div>';
     else body = '<div id="e-quiz"></div>';
     w.innerHTML = head + tabs + body;
     w.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => { step = +b.dataset.s; renderWork(); }));
