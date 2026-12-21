@@ -29,11 +29,11 @@
     save();
   }
   function heat(id) {
-    const c = st.cards[id]; if (!c) return ['nuevo', 'var(--muted)'];
+    const c = st.cards[id]; if (!c) return ['new', 'var(--muted)'];
     const late = today() - c.due;
-    if (c.best >= .97 && late < 0) return ['caliente', 'var(--raise)'];
-    if (late <= 0) return ['templado', 'var(--limp)'];
-    return ['enfriado', '#4f8fc0'];
+    if (c.best >= .97 && late < 0) return ['hot', 'var(--raise)'];
+    if (late <= 0) return ['warm', 'var(--limp)'];
+    return ['gone cold', '#4f8fc0'];
   }
   function streak() { let s = 0, d = today(); const set = new Set(st.days); if (!set.has(d)) d--; while (set.has(d)) { s++; d--; } return s; }
 
@@ -167,7 +167,7 @@
     const nx = $('e-next'); if (nx) nx.addEventListener('click', () => { step = 2; const f = cur.ac.indexOf('F'); paint = N.map(() => f >= 0 ? f : 0); renderWork(); });
     renderDeck();
   }
-  function nextTxt(d) { const n = d - today(); return n <= 0 ? 'hoy' : n === 1 ? 'tomorrow' : 'in ' + n + ' days'; }
+  function nextTxt(d) { const n = d - today(); return n <= 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days'; }
   // ---------------------------------------------------------------- hand by hand
   function nextHand() {
     quiz = quiz || { n: 0, ok: 0 };

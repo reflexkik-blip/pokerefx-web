@@ -73,7 +73,7 @@
     const ps = ins.map(i => parsePlayer(i.value)); const board = E.cards($('eq-board').value) || [];
     if (ps.some(p => !p) || ps.length < 2) { out.innerHTML = '<p style="color:var(--bad)">Check the players: each one must be a hand (AhKd) or a range (QQ+, AKs, 10%).</p>'; return; }
     if (board.length && (board.length < 3 || board.length > 5)) { out.innerHTML = '<p style="color:var(--bad)">The board has 3, 4 or 5 cards.</p>'; return; }
-    const used = board.concat(...ps.filter(p => p.cards).map(p => p.cards)); if (new Set(used).size !== used.length) { out.innerHTML = '<p style="color:var(--bad)">Hay cartas repetidas.</p>'; return; }
+    const used = board.concat(...ps.filter(p => p.cards).map(p => p.cards)); if (new Set(used).size !== used.length) { out.innerHTML = '<p style="color:var(--bad)">There are duplicate cards.</p>'; return; }
     // a fixed hand removes its combos from every range
     ps.forEach(p => { if (p.range) { E.COMBOS.forEach(([a, b], i) => { if (used.includes(a) || used.includes(b)) p.range[i] = 0; }); } });
     out.innerHTML = '<p class="small">Calculando…</p>';
