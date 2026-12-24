@@ -4,7 +4,7 @@
   'use strict';
   const $ = id => document.getElementById(id), pc = x => x == null ? '–' : Math.round(100 * x) + '%';
   const TY = { reg: ['Regular', '#5f7c8a'], lag: ['Aggressive (LAG)', '#c8553d'], maniac: ['Maniac', '#7a2e8c'], fish: ['Recreational', '#3b9e8c'], nit: ['Nit', '#b8862f'] };
-  const SZ = { 'pequeña': 'Small (≤ 40% of the pot)', media: 'Medium (40-80%)', grande: 'Grande (> 80 %)', sobreapuesta: 'Sobreapuesta (> 130 %)' };
+  const SZ = { 'pequeña': 'Small (≤ 40% of the pot)', media: 'Medium (40-80%)', grande: 'Large (> 80 %)', sobreapuesta: 'Sobreapuesta (> 130 %)' };
   const chips = (el, items, cur, on) => { el.innerHTML = items.map(([v, l]) => '<button type="button" class="chip' + (v === cur ? ' on' : '') + '" data-v="' + v + '">' + l + '</button>').join(''); el.onclick = e => { const b = e.target.closest('[data-v]'); if (b) on(b.dataset.v); }; };
   function gauge(fold, need, label) {
     const good = fold != null && need != null && fold > need, margin = fold != null && need != null ? fold - need : 0;
