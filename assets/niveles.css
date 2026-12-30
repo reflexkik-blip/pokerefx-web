@@ -76,6 +76,9 @@
 .lv-toc a span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); font-size: 12px }
 .lv-toc a:hover, .lv-toc a[aria-current] { background: rgba(255, 255, 255, .07); color: var(--ink) }
 .lv-video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; display: block; margin: 0 0 8px }
+.lv-mano { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: 30px; align-items: center; margin: 34px 0 10px }
+.lv-mano video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 14px; background: #000; display: block } .lv-mano h2 { margin-top: 0 }
+@media (max-width: 620px) { .lv-mano { grid-template-columns: 1fr; gap: 18px } .lv-mano video { max-width: 300px; margin: 0 auto } }
 .lv-tip { background: rgba(218, 250, 156, .08); border-radius: 12px; padding: 15px 18px } .lv-tip b { display: block; color: #dafa9c; font-size: 14.5px; margin-bottom: 3px }
 .lv-t, .lv-t td, .lv-t th { font-family: var(--body, inherit) !important; letter-spacing: 0 !important; text-transform: none !important }
 .lv-t { border-collapse: collapse; width: 100%; font-size: 15.5px; margin: 4px 0 18px } .lv-t th { text-align: left; color: var(--muted); font-weight: 500; font-size: 14px } .lv-t th, .lv-t td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top } .lv-t td:first-child { font-weight: 600 }

@@ -54,6 +54,13 @@
     return p;
   }
 
+  // a brand-new account counts once, as an anonymous event (no email, no id), so sign-ups can be counted per week
+  function countNew(u) {
+    const first = Date.parse(u.last_sign_in_at) - Date.parse(u.created_at) < 6e4; let n = 0;
+    try { if (!first || localStorage.getItem('fp.alta')) return; localStorage.setItem('fp.alta', '1'); } catch (e) { return; }
+    const id = setInterval(() => { const g = window.goatcounter, up = g && g.count; if (up) g.count({ path: 'cuenta-nueva', event: true }); if (up || ++n > 40) clearInterval(id); }, 250);
+  }
+
   function paint(p) {
     const box = $('acc-cloud'); if (!box) return;
     if (!CFG.supabaseUrl || !CFG.google) { box.innerHTML = '<p class="small">Google accounts are coming very soon. Meanwhile your progress is saved in this browser.</p>'; return; }
@@ -93,9 +100,9 @@
     sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
     const { data } = await sb.auth.getSession(); user = data.session ? data.session.user : null;
     let p = 'free';
-    if (user) { await sync(); p = await plan(); }
+    if (user) { countNew(user); await sync(); p = await plan(); }
     paint(p); plans(p);
-    sb.auth.onAuthStateChange((ev, s) => { if (ev === 'SIGNED_IN' && !user) { user = s.user; sync().then(plan).then(q => { paint(q); plans(q); }); } });
+    sb.auth.onAuthStateChange((ev, s) => { if (ev === 'SIGNED_IN' && !user) { user = s.user; countNew(user); sync().then(plan).then(q => { paint(q); plans(q); }); } });
   }
   FP.auth = { sync };
   start();
