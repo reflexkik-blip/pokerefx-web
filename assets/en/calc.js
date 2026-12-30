@@ -1,7 +1,8 @@
 /* PokerEFX — calculators page: equity (hands/ranges), ICM, pot odds / MDF. */
 (function () {
   'use strict';
-  const E = window.FPE, $ = id => document.getElementById(id);
+  const E = window.FPE, NADA = document.createElement('div');  // cada calculadora tiene su página: lo que no está en ella cae en NADA
+  const $ = id => document.getElementById(id) || NADA;
   const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
   const pc = x => (100 * x).toFixed(1).replace('.', '.') + '%';
   const f2 = x => (Math.round(x * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -11,7 +12,7 @@
     ['eq', 'icm', 'odds', 'var'].forEach(t => { $('tab-' + t).hidden = t !== b.dataset.tab; });
     try { history.replaceState(null, '', '#' + b.dataset.tab); } catch (e) { /* ignore */ }
   }));
-  const h0 = (location.hash || '').slice(1); if (['eq', 'icm', 'odds', 'var'].includes(h0)) document.querySelector('#tabs [data-tab="' + h0 + '"]').click();
+  const h0 = (location.hash || '').slice(1); const b0 = ['eq', 'icm', 'odds', 'var'].includes(h0) && document.querySelector('#tabs [data-tab="' + h0 + '"]'); if (b0) b0.click();
 
   // ---- equity
   const COLORS = ['var(--brass)', 'var(--felt)', 'var(--raise)', 'var(--allin)', 'var(--call)', 'var(--limp)'];

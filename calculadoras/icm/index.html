@@ -22,20 +22,11 @@
 <main>
 <section><div class="wrap">
 <div class="eyebrow">Calculadoras</div><h1>Calculadora ICM</h1>
-<p>Equity exacta cuando se puede enumerar, Monte Carlo con decenas de miles de muestras cuando hay rangos. Todo se calcula en tu navegador. ¿Quieres revivir tus manos? Prueba el <a href="../../replayer/">replayer de manos de Winamax y PokerStars</a>.</p>
-<div class="row" style="margin:18px 0 6px" id="tabs">
-<button class="btn felt" data-tab="eq" type="button">Equity</button><button class="btn" data-tab="icm" type="button">ICM</button><button class="btn" data-tab="odds" type="button">Pot odds y MDF</button><button class="btn" data-tab="var" type="button">Varianza y bankroll</button></div>
+<p>Pasa tus fichas a dinero según los premios que quedan. Abajo, un ejemplo resuelto de cuánto cuesta de verdad pagar un all-in cerca de los premios.</p>
+<p class="small">Otras calculadoras: <a href="../equity/">Equity</a> · <a href="../pot-odds/">Pot odds y MDF</a> · <a href="../varianza/">Varianza y bankroll</a></p>
 
-<div class="box" id="tab-eq" style="margin-top:12px">
-<h2>Equity: manos y rangos</h2>
-<p class="small">Cada jugador puede ser una mano (<code>AhKd</code>) o un rango (<code>QQ+, AKs, AQo, 77-99, A5s-A2s</code>, o un porcentaje como <code>12%</code>). Mesa opcional (<code>Ah7d2c</code>).</p>
-<div id="eq-players" style="display:flex;flex-direction:column;gap:10px"></div>
-<div class="row" style="margin-top:12px"><label class="f" style="flex:1 1 220px">Mesa (cartas comunes)<input type="text" id="eq-board" placeholder="vacía = preflop" autocomplete="off"></label>
-<button class="btn" type="button" id="eq-add">+ Jugador</button><button class="btn pri" type="button" id="eq-go">Calcular</button></div>
-<div id="eq-out" style="margin-top:16px"></div>
-</div>
 
-<div class="box" id="tab-icm" style="margin-top:12px" hidden>
+<div class="box" id="tab-icm" style="margin-top:12px">
 <h2>ICM: cuánto valen tus fichas en dinero</h2>
 <p class="small">Modelo de Malmuth-Harville: la probabilidad de acabar en cada puesto es proporcional a las fichas. Exacto hasta 11 jugadores.</p>
 <div class="row"><label class="f" style="flex:1 1 280px">Stacks (separados por comas)<input type="text" id="icm-stacks" value="5000, 3000, 2000, 1500"></label>
@@ -44,35 +35,18 @@
 <div id="icm-out" class="tw" style="margin-top:16px"></div>
 </div>
 
-<div class="box" id="tab-odds" style="margin-top:12px" hidden>
-<h2>Pot odds, MDF y faroles</h2>
-<div class="row"><label class="f">Bote antes de la apuesta (bb)<input type="number" id="o-pot" value="10" min="0" step="0.5"></label>
-<label class="f">Apuesta del rival (bb)<input type="number" id="o-bet" value="7.5" min="0" step="0.5"></label></div>
-<div id="odds-out" style="margin-top:16px"></div>
-</div>
 
-<div class="box" id="tab-var" style="margin-top:12px" hidden>
-<h2>Varianza de torneos y bankroll</h2>
-<p class="small">Simula miles de carreras de torneos con tu ROI y mira lo que puede pasar: el rango normal de resultados, los peores baches y cuánto bankroll necesitas para no arruinarte. Estructura de premios típica de MTT (cobra ~15 % del campo).</p>
-<div class="row"><label class="f">Jugadores por torneo<input type="number" id="v-n" value="500" min="10" max="20000" step="10"></label>
-<label class="f">Buy-in (€)<input type="number" id="v-bi" value="10" min="0.1" step="0.5"></label>
-<label class="f">Rake (%)<input type="number" id="v-rake" value="10" min="0" max="30" step="1"></label>
-<label class="f">Tu ROI (%)<input type="number" id="v-roi" value="15" min="-50" max="200" step="1"></label>
-<label class="f">Torneos<input type="number" id="v-t" value="1000" min="10" max="10000" step="50"></label>
-<button class="btn pri" type="button" id="v-go">Simular</button></div>
-<div id="v-out" style="margin-top:16px"></div>
-</div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap prose">
-<h2>Cómo leer los resultados</h2>
-<p><b>Equity</b> es la parte del bote que te llevas de media si nadie apuesta más: victorias más la mitad de los empates. Contra un rango, el resultado pondera cada combinación por su peso (las combinaciones bloqueadas por tus cartas o la mesa no cuentan).</p>
-<p><b>ICM</b> convierte fichas en dinero. En la burbuja y la mesa final, perder fichas cuesta más de lo que vale ganarlas: por eso las tablas de ICM foldean manos que en ChipEV irían all-in.</p>
-<p><b>Pot odds</b> es la equity mínima para pagar sin perder dinero. <b>MDF</b> (frecuencia mínima de defensa) es cuánto de tu rango debes continuar para que un farol del rival no gane automáticamente.</p>
-</div></section>
+<section><div class="wrap prose"><h2>Ejemplo resuelto: quedan cuatro y cobran tres</h2><p>Es el caso que ves arriba al abrir la página: premios de 50, 30 y 20, y cuatro jugadores con estas fichas.</p><div class="tw"><table class="t"><tr><th>Fichas</th><th>% de las fichas</th><th>Valor en premios</th></tr><tr><td>5.000</td><td>43,5 %</td><td>34,72</td></tr><tr><td>3.000</td><td>26,1 %</td><td>27,28</td></tr><tr><td>2.000</td><td>17,4 %</td><td>21,19</td></tr><tr><td>1.500</td><td>13,0 %</td><td>16,81</td></tr></table></div>
+<p>El líder tiene el 43,5 % de las fichas y solo el 34,72 % del dinero. Al más corto le pasa lo contrario: con el 13,0 % de las fichas conserva 16,81. Nadie puede ganar más de 50, y seguir vivo ya vale algo.</p>
+<h2>Cuánto cuesta de verdad pagar un all-in</h2><p>Con los mismos premios, imagina cuatro jugadores empatados a 4.000 fichas. Uno va all-in y tú decides, sin contar las ciegas:</p><ul><li>Si te retiras, tu sitio vale 25,00.</li><li>Si pagas y ganas, tendrás 8.000 fichas y tu sitio valdrá 38,33. Has doblado las fichas, no el dinero.</li><li>Si pagas y pierdes, te vas con 0.</li></ul>
+<p>Para que compense necesitas ganar 25,00 ÷ 38,33 = <b>65,2 %</b> de las veces. Contando solo fichas bastaría con un 50 %. Esa diferencia es la razón por la que en la burbuja se tiran manos que en otro momento pagarías sin pensar.</p>
+<h2>Y si te empuja quien tiene más fichas</h2><p>Si quien va all-in tiene 8.000 y los otros tres tenéis 4.000, necesitas todavía más: un 67,7 %. Quien tiene más fichas puede presionar justo porque a los demás les cuesta tanto pagar.</p>
+<h2>Lo que el ICM no sabe</h2><ul><li>No sabe quién juega mejor ni a quién le tocan ahora las ciegas.</li><li>No tiene en cuenta que las ciegas van a subir en la próxima mano.</li><li>Trata todas las fichas igual, sin mirar en qué posición estás.</li></ul><p>Úsalo para saber cuánto arriesgas, y las <a href="../../aprende/icm-burbuja.html">jugadas en la burbuja</a> para saber qué hacer con cada mano.</p></div></section>
 <section id="seo-faq" style="padding-top:8px"><div class="wrap prose"><h2>Cómo usar la calculadora ICM</h2><p>Escribe las fichas de cada jugador que queda, separadas por comas, y los premios que faltan por repartir (1.º, 2.º…). La calculadora devuelve cuánto vale en dinero el stack de cada jugador y lo compara con su parte proporcional de fichas (ChipEV). El cálculo es exacto hasta 11 jugadores.</p><h2>Preguntas frecuentes</h2><details class="box" style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">¿La calculadora ICM es gratis?</summary><p style="margin:8px 0 0">Sí: funciona en tu navegador, sin registro ni descargas, también en el móvil.</p></details><details class="box" style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">¿Qué modelo ICM usa?</summary><p style="margin:8px 0 0">El de Malmuth-Harville, el estándar de las calculadoras ICM: la probabilidad de quedar primero es proporcional a tus fichas y los demás puestos se reparten igual entre los jugadores que quedan.</p></details><details class="box" style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">¿Por qué el ICM cambia las decisiones en la burbuja?</summary><p style="margin:8px 0 0">Porque doblar tus fichas no dobla tu dinero, pero perderlas todas te deja sin premio. Cerca de los premios hay que pagar all-ins con manos más fuertes que en ChipEV; las tablas de burbuja, ITM y mesa final de PokerEFX ya lo tienen en cuenta.</p></details><details class="box" style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">¿Sirve para torneos en dólares, euros o de cualquier sala?</summary><p style="margin:8px 0 0">Sí: escribe los premios en la moneda que quieras. El cálculo es el mismo para un torneo online o en vivo, un Sit & Go o una mesa final, en España o en Latinoamérica.</p></details></div></section><nav class="seo-links" aria-label="Guías destacadas" style="max-width:1100px;margin:28px auto 8px;padding:0 max(16px,env(safe-area-inset-left,0px));font-size:.9rem;color:var(--muted)"><b>Guías destacadas:</b> <a href="../../reto/">Reto diario de póker</a> · <a href="../../nivel/">Cursos de póker gratis por nivel</a> · <a href="../../principiante/">Póker para principiantes</a> · <a href="../../jugar/">Póker con amigos gratis</a> · <a href="../../aprende/ranking-manos-poker.html">Ranking de manos de póker</a> · <a href="../../tablas/">Tablas preflop gratis</a> · <a href="../../aprende/rangos-push-fold.html">Tabla de push/fold</a> · <a href="../../aprende/mejores-tablas-preflop-gratis.html">Comparativa de tablas gratis</a> · <a href="../../aprende/aprender-poker-gratis.html">Aprender póker gratis</a> · <a href="../../simulador/">Simulador de póker</a> · <a href="../../replayer/">Replayer de manos</a> · <a href="../../aprende/tablas-preflop-poker.html">Tablas preflop de póker</a> · <a href="../../aprende/que-es-gto.html">Qué es el GTO en póker</a> · <a href="../../aprende/pot-odds-poker.html">Cómo calcular pot odds</a> · <a href="../../aprende/estrategia-torneos-poker.html">Estrategia de torneos</a> · <a href="../../aprende/glosario-poker.html">Glosario de póker</a> · <a href="../../herramientas/">Todas las herramientas gratis</a> · <a href="../../sobre/">Qué es PokerEFX</a></nav></main>
 <script src="../../assets/site.js" data-root="../../"></script>
 <script>FP.chrome('calculadoras');</script>
-<script src="../../assets/engine.js"></script><script src="../../assets/calc.js?v=3"></script>
-<script>(function(){var b=document.querySelector('#tabs [data-tab="icm"]');if(b)b.click();document.getElementById("tabs").hidden=true;})();</script></body>
+<script src="../../assets/engine.js"></script><script src="../../assets/calc.js?v=4"></script>
+</body>
 </html>
