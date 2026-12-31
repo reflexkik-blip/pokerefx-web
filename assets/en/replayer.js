@@ -4,7 +4,7 @@
   'use strict';
   const $ = id => document.getElementById(id), E = window.FPE;
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  let H = [], hi = 0, step = 0, timer = null, inBB = true;
+  let H = [], hi = 0, step = 0, timer = null, inBB = true, usada = false;
 
   // ---------------------------------------------------------------- parsing
   // Hand starts of every supported room: Winamax, PokerStars, GGPoker/Natural8 ("Poker Hand #"),
@@ -57,6 +57,7 @@
     const L = raw.split('\n').map(l => l.trim()).filter(Boolean);
     const h = { title: '', seats: [], btn: 0, sb: 0, bb: 0, hero: null, acts: [], board: { flop: [], turn: [], river: [] }, shown: {}, won: {} };
     const head = L[0];
+    h.incl = /^Winamax/.test(head);   // Winamax counts the bet nobody called inside «collected»; the other rooms give it back apart
     // Winamax writes (ante/small blind/big blind); PokerStars and others (small blind/big blind).
     let m = head.match(/\((\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)\)/);
     if (m) { h.ante = num(m[1]); h.sb = num(m[2]); h.bb = num(m[3]); }
@@ -96,11 +97,12 @@
   }
 
   // ---------------------------------------------------------------- state after n actions
+  const enMano = (h, S) => h.seats.filter(s => !S[s.name].fold && h.acts.some(a => a.p === s.name));   // whoever sits out never acts
   function state(h, n) {
     const S = {}; h.seats.forEach(s => { S[s.name] = { stack: s.stack, bet: 0, fold: false, allin: false, last: '' }; });
     let pot = 0, street = 'pre', board = [], showAll = false, line = 'Payouts';
     // A bet nobody called goes back to whoever made it (rooms like 888 do not write the line).
-    const uncalled = () => { const v = Object.values(S).sort((x, y) => y.bet - x.bet); if (v.length > 1 && v[0].bet > v[1].bet) { const back = v[0].bet - v[1].bet; v[0].bet -= back; v[0].stack += back; } };
+    const uncalled = () => { if (h.incl) return; const v = Object.values(S).sort((x, y) => y.bet - x.bet); if (v.length > 1 && v[0].bet > v[1].bet) { const back = v[0].bet - v[1].bet; v[0].bet -= back; v[0].stack += back; } };
     const collect = () => { Object.values(S).forEach(p => { pot += p.bet; p.bet = 0; }); };
     for (let i = 0; i < n; i++) {
       const a = h.acts[i];
@@ -127,6 +129,9 @@
       if (p.allin && ['raise', 'bet', 'call'].includes(a.a)) p.last += ' (all-in)';
       line = a.p + ': ' + (p.last || a.a);
     }
+    // All-in and called: nobody can act any more, so the cards go face up. Without this the equity only came out at the showdown, already 100 or 0.
+    const vivos = enMano(h, S);
+    if (vivos.length > 1 && vivos.some(s => S[s.name].allin) && !h.acts.slice(n).some(a => /^(ante|sb|bb|raise|raiseby|bet|call|check|fold)$/.test(a.a))) showAll = true;
     return { S, pot, board, street, showAll, line };
   }
   const fmt = (v, h) => inBB && h.bb ? (Math.round(v / h.bb * 10) / 10).toString().replace('.', '.') + ' bb' : (Math.round(v * 100) / 100).toLocaleString('en-US');
@@ -137,10 +142,10 @@
   function draw() {
     const h = H[hi]; if (!h) return;
     const st = state(h, step), n = h.seats.length, hero = h.seats.findIndex(s => s.name === h.hero);
-    // equity of every live hand whose cards we know
-    const live = h.seats.filter(s => !st.S[s.name].fold && h.shown[s.name] && (s.name === h.hero || st.showAll));
+    // equity only when every live hand is known: with one missing the figure would be false
+    const vivos = enMano(h, st.S), live = vivos.filter(s => h.shown[s.name] && (s.name === h.hero || st.showAll));
     let eq = {};
-    if (live.length >= 2 && E) {
+    if (live.length >= 2 && live.length === vivos.length && E) {
       try { const r = E.equity(live.map(s => ({ cards: E.cards(h.shown[s.name].join('')) })), E.cards(st.board.join('')), { iters: 20000 }); live.forEach((s, i) => { eq[s.name] = r.players[i].eq; }); } catch (e) { eq = {}; }
     }
     let seats = '';
@@ -175,8 +180,25 @@
     if (!H.length) { $('r-msg').textContent = 'I didn\'t recognise any hand. Paste the history exactly as your poker site saves it (Winamax, PokerStars, GGPoker, 888poker, partypoker, ACR…).'; return; }
     $('r-msg').textContent = H.length + ' hand' + (H.length > 1 ? 's' : '') + ' loaded' + (H.length > 1 ? 's' : '') + '. Everything runs in your browser: nothing leaves your device.';
     $('r-list').innerHTML = H.map((h, i) => { const c = h.shown[h.hero]; return '<option value="' + i + '">' + (i + 1) + '. ' + (c ? esc(c.join(' ')) + ' · ' : '') + esc(h.title) + (h.won[h.hero] ? ' · wins' : '') + '</option>'; }).join('');
-    $('r-view').hidden = false; hi = 0; go(0);
+    $('r-view').hidden = false; masJugaste(); hi = 0; go(0);
   }
+  // How much of your stack was really at stake: what nobody could match never was. null = you never put chips in on purpose.
+  function riesgo(h) {
+    const yo = h.seats.find(s => s.name === h.hero);
+    if (!yo || !yo.stack || !h.acts.some(a => a.p === h.hero && /^(raise|raiseby|bet|call)$/.test(a.a))) return null;
+    const fin = state(h, h.acts.length).S, puso = s => s.stack + (h.won[s.name] || 0) - fin[s.name].stack;
+    const v = Math.min(puso(yo), Math.max(...h.seats.filter(s => s !== yo).map(puso)));
+    return { v, pct: v / yo.stack, net: fin[yo.name].stack - yo.stack };
+  }
+  // A tournament is a hundred hands in arrival order: point at the five that weighed the most.
+  function masJugaste() {
+    const bb = (v, h) => (Math.round(v / h.bb * 10) / 10).toString().replace('.', '.') + ' bb', p = x => Math.round(100 * x.r.pct);
+    const T = H.length > 5 ? H.map((h, i) => ({ h, i, r: riesgo(h) })).filter(x => x.r).sort((a, b) => p(b) - p(a) || b.r.v / b.h.bb - a.r.v / a.h.bb || a.i - b.i).slice(0, 5) : [];
+    $('r-top').hidden = !T.length;
+    $('r-top-l').innerHTML = T.map(x => '<li><button class="btn" type="button" data-i="' + x.i + '"><span class="tc">' + (x.h.shown[x.h.hero] || []).map(cardHTML).join('') + '</span><span>' + 'Hand ' + (x.i + 1) + ' · you risked ' + p(x) + '% of your stack (' + bb(x.r.v, x.h) +
+      (Math.abs(x.r.net) < x.h.bb / 20 ? ') · broke even' : (x.r.net > 0 ? ') · won ' : ') · lost ') + bb(Math.abs(x.r.net), x.h)) + '</span></button></li>').join('');
+  }
+  $('r-top-l').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (timer) play(); hand(+b.dataset.i, 0); if (!usada && window.goatcounter && window.goatcounter.count) { usada = true; window.goatcounter.count({ path: 'replayer-lista', event: true }); } $('r-table').scrollIntoView({ block: 'center' }); });
   $('r-load').addEventListener('click', () => load($('r-txt').value));
   $('r-file').addEventListener('change', e => { const fs = [...e.target.files]; Promise.all(fs.map(f => f.text())).then(t => load(t.join('\n'))); });
   $('r-demo').addEventListener('click', () => { $('r-txt').value = DEMO; load(DEMO); });
@@ -224,4 +246,5 @@ Rival_BB shows [7d 7s] (Three of a kind : 7)
 Hero shows [Ah Qd] (One pair : Q)
 Rival_BB collected 25750 from pot
 *** SUMMARY ***`;
+  if (typeof module === 'object') module.exports = { split, parse, state, riesgo };   // tests_replayer.py
 })();
