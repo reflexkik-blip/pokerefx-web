@@ -136,7 +136,9 @@
   'use strict';
   if (document.documentElement.lang !== 'en') return;
   let R = null;
-  const NUM = s => s.replace(/(?<=\d)\.(?=\d{3}(?!\d))/g, '⁣').replace(/(?<=\d),(?=\d)/g, '.').replace(/⁣/g, ',').replace(/(?<=\d) %/g, '%');
+  // las cifras que ya vienen en inglés no se tocan: 3,108 son miles y 0.125 es un decimal (30-dic: salían «2.000 simulated runs»)
+  const NUM = s => s.replace(/(?<![\d.,])[1-9]\d{0,2}(?:,\d{3})+(?!\d|,\d)/g, m => m.replace(/,/g, '\u2063')).replace(/(?<![\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?!\d|\.\d)/g, m => m.replace(/\./g, '\u2063'))
+    .replace(/(?<=\d),(?=\d)/g, '.').replace(/\u2063/g, ',').replace(/(?<=\d) %/g, '%');
   // the page is already English when it loads: only text that still reads as Spanish is touched
   const ES = /[áéíóúñ¿¡]|\b(de|la|el|los|las|que|con|para|por|una|del|tus|tu|manos|mano|ciegas|cuando|más|según|pierdes|juegas|rival|rivales|tabla|tablas|aquí|sin|está|son|es|y|o|subir|sube|pagar|paga|apuesta|bote|mesa|jugada|correcto|error|imprecisión|foldear|foldea|resubir|cargando|repaso|repasos|nuevo|nueva|hoy|días|cada|todo|todas|todos|ver|elige|mejor|pierde|gana|ganas|cubren|cubres|burbuja)\b/i;
   const ESNUM = /\d,\d+ ?(%|bb|ciegas)/;

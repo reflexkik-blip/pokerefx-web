@@ -1,9 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://cdn.jsdelivr.net https://gc.zgo.at https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.gstatic.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.googleadservices.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; https://fonts.gstatic.com; img-src &#x27;self&#x27; data: https:; connect-src &#x27;self&#x27; https://pokerefx.goatcounter.com https://*.supabase.co wss://*.supabase.co https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.googleadservices.com; frame-src https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.googleadservices.com; worker-src &#x27;self&#x27; blob:; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;"><meta name="referrer" content="strict-origin-when-cross-origin"><script data-goatcounter="https://pokerefx.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Play 6-max tournament hands against realistic opponents and get instant GTO feedback from a solver on every preflop and postflop decision. Free, no sign-up.">
-<link rel="canonical" href="https://pokerefx.com/en/simulador/"><script>(function(){var c;try{c=JSON.parse(localStorage.getItem("fp.consent"))}catch(e){}window.adsbygoogle=window.adsbygoogle||[];if(c==="necessary")window.adsbygoogle.requestNonPersonalizedAds=1;})();</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8353031616797469" crossorigin="anonymous"></script>
-<meta property="og:title" content="Free Poker Simulator with GTO Feedback on Every Decision | PokerEFX"><meta property="og:description" content="Play 6-max tournament hands against realistic opponents and get instant GTO feedback from a solver on every preflop and postflop decision. Free, no sign-up."><meta property="og:url" content="https://pokerefx.com/en/simulador/"><meta property="og:image" content="https://pokerefx.com/assets/og-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="PokerEFX"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f0f0f"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="https://pokerefx.com/en/simulador/"><meta property="og:title" content="Free Poker Simulator with GTO Feedback on Every Decision | PokerEFX"><meta property="og:description" content="Play 6-max tournament hands against realistic opponents and get instant GTO feedback from a solver on every preflop and postflop decision. Free, no sign-up."><meta property="og:url" content="https://pokerefx.com/en/simulador/"><meta property="og:image" content="https://pokerefx.com/assets/og-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="PokerEFX"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f0f0f"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <style>html:root{--bg:#f6f3ec;--panel:#fffdf8;--card:#fffdf8;--line:#ddd6c7;--card-line:#d8d0bf}main h1,.sim h1,h1{font-family:Fraunces,Georgia,serif;font-weight:650;letter-spacing:-.01em}.fp-top,.fp-foot{font-size:16px}.fp-top .fp-wrap,.fp-foot .fp-wrap{max-width:1180px}.fp-top .nav.open{background:var(--panel)}</style>
@@ -639,7 +637,7 @@ function drawText(a, b, board) {
   let fl = 0, st = 0; const bb = board.slice(); bb.push(0);
   for (let x = 0; x < 52; x++) { if (dead[x]) continue; bb[bb.length - 1] = x; const c1 = cat(ev2(a, b, bb)); if (c1 === 5 || c1 === 8) fl++; else if (c1 === 4) st++; }
   const t = []; if (fl >= 8) t.push('flush draw'); if (st >= 7) t.push('open-ended straight draw'); else if (st >= 3) t.push('gutshot straight draw');
-  return t.join(' y ');
+  return t.join(' and ');
 }
 
 // ------------------------------------------------------------------ equity of the hero against every combo of a range
@@ -1586,7 +1584,7 @@ function mwStart(vills, ranges, aggr) {
   G.vill = null; G.ip = false;
   G.board = G.runout.slice(0, 3); G.street = 'flop';
   G.seats.forEach(s => { s.bubble = ''; });
-  log('<b>Three-way pot</b>: ' + vills.map(p => who(G.seats[p])).join(' y ') + ' with you. No GTO solution (the solver is heads-up): I review you against how they actually play.', 'st');
+  log('<b>Three-way pot</b>: ' + vills.map(p => who(G.seats[p])).join(' and ') + ' with you. No GTO solution (the solver is heads-up): I review you against how they actually play.', 'st');
   mwStreet();
 }
 function mwStreet() {
@@ -1723,7 +1721,7 @@ function mwHeroPost(i) {
   const rows = o.opts.map((x, a) => '<tr class="' + (x === best ? 'best ' : '') + (a === i ? 'mine' : '') + '"><td>' + x.label + '</td><td class="' + (x.ev >= 0 ? 'pos-n' : 'neg-n') + '">' + f1s(x.ev) + ' bb</td><td>' + (x === best ? 'best' : '−' + f1(best.ev - x.ev)) + '</td></tr>').join('');
   const why = ['You have <b>' + describe(h.cards[0], h.cards[1], G.board) + '</b>. Against both ranges at once you win <b>' + pc(o.eqAll) + '</b> of the time (' + o.n + ' samples).'];
   o.act.forEach(p => { const s = G.seats[p], mix = rangeMix(normW(M.w[p])); why.push(who(s) + ': ' + pc(mix.fuerte) + ' two pair or better, ' + pc(mix.alta) + ' top pair, ' + pc(mix.baja) + ' middle or low pair' + (ST() !== 'river' ? ', ' + pc(mix.proy) + ' draws' : '') + ', ' + pc(mix.aire) + ' nothing.'); });
-  const bets = o.opts.filter(x => x.foldAll != null); if (bets.length) why.push((bets[0].kind === 'raise' ? 'If you raise' : 'If you bet') + ', everyone folds ' + bets.map(x => 'the ' + pc(x.foldAll) + ' with ' + x.label.replace(/^(Apostar|Subir a|Subir)\s*/, '').replace(/^all-in/i, 'all-in')).join(' y ') + '. Three-way, bluffs work much less: everyone has to fold.');
+  const bets = o.opts.filter(x => x.foldAll != null); if (bets.length) why.push((bets[0].kind === 'raise' ? 'If you raise' : 'If you bet') + ', everyone folds ' + bets.map(x => 'the ' + pc(x.foldAll) + ' with ' + x.label.replace(/^(Apostar|Subir a|Subir)\s*/, '').replace(/^all-in/i, 'all-in')).join(' and ') + '. Three-way, bluffs work much less: everyone has to fold.');
   const call = o.opts.find(x => x.kind === 'call'); if (call) why.push('To call you need to win ' + pc(call.need) + ' against the players behind; you have ' + pc(o.eqAll) + ' (and three-way it realises less).');
   $('coach').innerHTML = '<div class="verdict"><span class="vchip ' + VCH[v][1] + '">' + VCH[v][0] + '</span><span class="sit">' + { flop: 'Flop', turn: 'Turn', river: 'River' }[ST()] + ' · three-way pot · ' + G.board.map(ctext).join(' ') + ' · pot ' + f1(P) + ' bb</span></div>' +
     '<p>' + (xloss > 0.05 && v !== 'ok' ? 'Against these two villains the best play is <b>' + best.label + '</b>; your play gives ' + f1(xloss) + ' bb less.' : 'Against these two villains your play is among the best.') + '</p>' +
@@ -2098,7 +2096,7 @@ function postTips(st, t, o, op, best) {
     tips.push('At real tables, bets ' + (sz === 'sobreapuesta' ? 'over 130% of the pot' : sz + 's') + ' of river bets lose to a top pair ' + pc(pp.farol + pp.par_baja) + ' of the time (to call you need ' + pc(pp.need_call) + ').' + (K && K.sd >= 10 ? ' A ' + TNAME(t) + ' bluffs ' + pc(K.farol) + ' of his river bets.' : ''));
     if (G.vIn > 0 && G.hIn > 0) tips.push('Careful: if they raise you on the river, it\'s strong ' + pc(RV.raises.pop.fuerte) + ' of the time.');
   }
-  if (st === 'river' && o.facing <= 0) tips.push('Facing a river bet, players fold: small ' + pc(RV.pop['pequeña'].fold) + ', medium ' + pc(RV.pop.media.fold) + ', big ' + pc(RV.pop.grande.fold) + '. A bluff needs ' + pc(RV.pop['pequeña'].need_bluff) + ', ' + pc(RV.pop.media.need_bluff) + ' y ' + pc(RV.pop.grande.need_bluff) + '. With value, bet the size worse hands will call.');
+  if (st === 'river' && o.facing <= 0) tips.push('Facing a river bet, players fold: small ' + pc(RV.pop['pequeña'].fold) + ', medium ' + pc(RV.pop.media.fold) + ', big ' + pc(RV.pop.grande.fold) + '. A bluff needs ' + pc(RV.pop['pequeña'].need_bluff) + ', ' + pc(RV.pop.media.need_bluff) + ' and ' + pc(RV.pop.grande.need_bluff) + '. With value, bet the size worse hands will call.');
   const SLd = M.street[st];
   if (SLd && o.facing <= 0) {
     if (G.aggr === G.hp && st === 'flop') tips.push('Flop c-bet: to a small one (a third) they fold ' + pc(SLd.cbet['pequeña'].fold) + '; a bluff needs ' + pc(SLd.cbet['pequeña'].need) + '.');
@@ -2184,9 +2182,9 @@ function renderPrinciples() {
       'Second barrel only with value or a draw: to a small one they fold ' + pc(T.cbet['pequeña'].fold) + ' (you need ' + pc(T.cbet['pequeña'].need) + ') and to a big one ' + pc(T.cbet.grande.fold) + ' (you need ' + pc(T.cbet.grande.need) + ').',
       'When the aggressor checks, bet: a medium bet gets folds ' + pc(F.other.media.fold) + ' on the flop and ' + pc(T.other.media.fold) + ' on the turn.',
       'Don\'t check-raise as a bluff: they fold ' + pc(F.raises.cr.fold) + ' and you\'d need ' + pc(F.raises.cr.need) + '. Whoever check-raises you keeps betting the turn ' + pc(F.raises.cr.barrel) + ' of the time.',
-      'Against regulars, bluffs (they fold ' + pc(F.kinds.reg.fold) + ' on the flop and ' + pc(T.kinds.reg.fold) + ' on the turn); against LAGs and maniacs, value (' + pc(F.kinds.lag.fold) + ' y ' + pc(T.kinds.lag.fold) + ').']],
+      'Against regulars, bluffs (they fold ' + pc(F.kinds.reg.fold) + ' on the flop and ' + pc(T.kinds.reg.fold) + ' on the turn); against LAGs and maniacs, value (' + pc(F.kinds.lag.fold) + ' and ' + pc(T.kinds.lag.fold) + ').']],
     ['River', [
-      'Small and medium bets: call with a pair. They lose to a top pair ' + pc(P['pequeña'].farol + P['pequeña'].par_baja) + ' and ' + pc(P.media.farol + P.media.par_baja) + ' (you need ' + pc(P['pequeña'].need_call) + ' y ' + pc(P.media.need_call) + ').',
+      'Small and medium bets: call with a pair. They lose to a top pair ' + pc(P['pequeña'].farol + P['pequeña'].par_baja) + ' and ' + pc(P.media.farol + P.media.par_baja) + ' (you need ' + pc(P['pequeña'].need_call) + ' and ' + pc(P.media.need_call) + ').',
       'Big bets, all-ins and three streets of betting: top pair is marginal (' + pc(P.grande.farol + P.grande.par_baja) + ' lose to it, you need ' + pc(P.grande.need_call) + '). Call with two pair or better.',
       'Regulars bluff the river ' + pc(K.reg.farol) + ' of their bets; recreational players ' + pc(K.fish.farol) + '. Fold more against regulars; call more against recreational players.',
       'If they raise the river, believe it: it\'s two pair or better ' + pc(R.raises.pop.fuerte) + ' of the time.',

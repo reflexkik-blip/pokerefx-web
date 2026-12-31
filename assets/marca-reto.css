@@ -1,0 +1,23 @@
+.pc { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 42px; height: 58px; border-radius: 7px; background: #fff; color: #111; border: 1px solid #d8d8d8; font: 700 21px/1 var(--display); box-shadow: 0 2px 6px rgba(0, 0, 0, .15) }
+.pc small { font-size: 16px } .pc.h, .pc.d { color: #c0392b } .pc.d { color: #1f62c9 } .pc.c { color: #1d7a3e }
+.lv-cards { display: inline-flex; gap: 5px; flex: none } .lv-cards .pc { width: 40px; height: 56px; color: #111 } .lv-cards .pc.h { color: #c0392b } .lv-cards .pc.d { color: #1f62c9 } .lv-cards .pc.c { color: #1d7a3e }
+.rt-card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: clamp(18px, 4vw, 30px); max-width: 720px }
+.rt-card h2 { margin: 18px 0 8px } .rt-scene { font-size: 17px; line-height: 1.55; margin: 0 0 18px; max-width: 56ch }
+.rt-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 14.5px }
+.rt-dots { display: flex; gap: 6px } .rt-dots i { width: 30px; height: 8px; border-radius: 99px; background: var(--h2) }
+.rt-dots .on { background: var(--h3) } .rt-dots .ok { background: var(--ok) } .rt-dots .ko { background: #e0654f }
+.rt .rt-card > .lv-cards .pc { width: 58px; height: 80px; font-size: 26px }
+.rt-opts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px } .rt-opts .btn { min-height: 48px; padding-inline: 20px; cursor: pointer }
+.rt-opts .btn:disabled { cursor: default; opacity: .55 } .rt-opts .ok:disabled { opacity: 1; border-color: var(--ok); color: var(--ok) } .rt-opts .ko:disabled { opacity: 1; border-color: #e0654f; color: var(--mal) }
+.rt-why { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 16px } .rt-why p { margin: 0 0 16px; line-height: 1.6; max-width: 62ch } .rt-why .good { color: var(--ok) } .rt-why .bad { color: var(--mal) }
+.rt-row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center } .rt-msg { color: var(--muted); font-size: 14.5px } .rt-msg textarea { width: min(100%, 320px); font: inherit }
+.rt-end h2 { font-size: clamp(2.2rem, 7vw, 3.2rem) } .rt-streak { font-weight: 600; color: var(--ok); margin: 0 0 18px }
+.rt-list { list-style: none; padding: 0; margin: 24px 0 } .rt-list li { display: flex; gap: 16px; align-items: center; padding: 14px 0; margin: 0; border-top: 1px solid var(--line) }
+.rt-list li > div { display: grid; gap: 3px } .rt-list li > div span { color: var(--muted); font-size: 14.5px; line-height: 1.45 } .rt-list li.ko b { color: var(--mal) } .rt-list li.ok b { color: var(--ok) }
+.rt-inv { margin: 0 0 24px; padding: 18px 0 2px; border-top: 1px solid var(--line) } .rt-inv h3 { margin: 0 0 6px; font-size: 21px } .rt-inv p { margin: 0 0 12px; line-height: 1.55; max-width: 58ch } .rt-inv .rt-lost { font-size: 17px }
+.rt-bars { display: grid; gap: 10px; margin: 14px 0 16px } .rt-bar { display: grid; grid-template-columns: 8.5em 1fr auto; gap: 12px; align-items: center; font-size: 15px } .rt-bar b { min-width: 5.6em; text-align: right; font-variant-numeric: tabular-nums }
+.rt-track { height: 12px; border-radius: 99px; background: var(--h2); overflow: hidden } .rt-track i { display: block; height: 100%; border-radius: 99px; background: #7db4ff } .rt-bar.over .rt-track i { background: #e0b64f }
+.rt-prof { margin-top: 16px; padding: 16px; border-radius: 12px; background: var(--h1) } .rt-prof h4 { margin: 0 0 6px; font-size: 18px } .rt-prof p:last-child { margin-bottom: 0 } .rt-prof .btn { margin: 0 0 12px } .rt-up { color: var(--ok) } .rt-inv .rt-note { color: var(--muted); font-size: 14.5px }
+@media (max-width: 480px) { .rt-bar { grid-template-columns: 1fr auto; gap: 4px 12px } .rt-track { grid-column: 1 / -1; grid-row: 2 } }
+.rt-cd { color: var(--muted) } .rt #reto { min-height: 420px }
+.rt-embed { margin: 0; padding: 0; background: var(--bg) } .rt-embed .rt { max-width: 720px; margin: 0 auto; padding: 8px } .rt-embed .rt-ft { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin: 10px 4px 0; font-size: 12.5px; color: var(--muted) } .rt-embed .rt-ft a { color: var(--ok) }
