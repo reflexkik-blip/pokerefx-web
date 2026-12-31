@@ -155,7 +155,7 @@
       const known = h.shown[s.name] && (s.name === h.hero || st.showAll);
       seats += '<div class="seat' + (p.fold ? ' out' : '') + (s.name === h.hero ? ' me' : '') + '" style="left:' + x + '%;top:' + y + '%">' +
         '<div class="hc">' + (p.fold && !known ? '' : (known ? h.shown[s.name].map(cardHTML).join('') : cardHTML() + cardHTML())) + '</div>' +
-        '<div class="nm">' + (s.seat === h.btn ? '<i class="btn-d">D</i>' : '') + esc(s.name) + '</div><div class="sk">' + fmt(p.stack, h) + (eq[s.name] != null ? ' · <b>' + Math.round(100 * eq[s.name]) + ' %</b>' : '') + '</div>' +
+        '<div class="nm">' + (s.seat === h.btn ? '<i class="btn-d">D</i>' : '') + esc(s.name) + '</div><div class="sk">' + fmt(p.stack, h) + (eq[s.name] != null ? ' · <b>' + Math.round(100 * eq[s.name]) + '%</b>' : '') + '</div>' +
         (p.last ? '<div class="la">' + esc(p.last) + '</div>' : '') + '</div>' +
         (p.bet > 0 ? '<div class="chipb" style="left:' + (50 + 26 * Math.cos(ang)) + '%;top:' + (50 + 22 * Math.sin(ang)) + '%">' + fmt(p.bet, h) + '</div>' : '');
     });
@@ -178,7 +178,7 @@
   function load(txt) {
     H = split(txt).map(parse).filter(Boolean);
     if (!H.length) { $('r-msg').textContent = 'I didn\'t recognise any hand. Paste the history exactly as your poker site saves it (Winamax, PokerStars, GGPoker, 888poker, partypoker, ACR…).'; return; }
-    $('r-msg').textContent = H.length + ' hand' + (H.length > 1 ? 's' : '') + ' loaded' + (H.length > 1 ? 's' : '') + '. Everything runs in your browser: nothing leaves your device.';
+    $('r-msg').textContent = H.length + (H.length > 1 ? ' hands loaded' : ' hand loaded') + '. Everything runs in your browser: nothing leaves your device.';
     $('r-list').innerHTML = H.map((h, i) => { const c = h.shown[h.hero]; return '<option value="' + i + '">' + (i + 1) + '. ' + (c ? esc(c.join(' ')) + ' · ' : '') + esc(h.title) + (h.won[h.hero] ? ' · wins' : '') + '</option>'; }).join('');
     $('r-view').hidden = false; masJugaste(); hi = 0; go(0);
   }

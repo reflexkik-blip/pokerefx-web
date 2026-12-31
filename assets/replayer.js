@@ -178,7 +178,7 @@
   function load(txt) {
     H = split(txt).map(parse).filter(Boolean);
     if (!H.length) { $('r-msg').textContent = 'No he reconocido ninguna mano. Pega el historial tal cual lo guarda tu sala (Winamax, PokerStars, GGPoker, 888poker, partypoker, ACR…).'; return; }
-    $('r-msg').textContent = H.length + ' mano' + (H.length > 1 ? 's' : '') + ' cargada' + (H.length > 1 ? 's' : '') + '. Todo se procesa en tu navegador: nada sale de tu dispositivo.';
+    $('r-msg').textContent = H.length + (H.length > 1 ? ' manos cargadas' : ' mano cargada') + '. Todo se procesa en tu navegador: nada sale de tu dispositivo.';
     $('r-list').innerHTML = H.map((h, i) => { const c = h.shown[h.hero]; return '<option value="' + i + '">' + (i + 1) + '. ' + (c ? esc(c.join(' ')) + ' · ' : '') + esc(h.title) + (h.won[h.hero] ? ' · gana' : '') + '</option>'; }).join('');
     $('r-view').hidden = false; masJugaste(); hi = 0; go(0);
   }
