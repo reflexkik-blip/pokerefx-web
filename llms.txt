@@ -18,7 +18,7 @@
 - [Cómo calculamos](https://pokerefx.com/metodologia/): el solver (CFR sobre el árbol preflop completo) y su verificación con Monte Carlo de un millón de manos.
 
 ## Datos clave
-- Precio: gratis (planes opcionales sin anuncios).
+- Precio: gratis.
 - Idioma: español e inglés (edición inglesa completa en https://pokerefx.com/en/, mismas herramientas). Funciona en móvil como app (PWA).
 - Redes: Instagram https://www.instagram.com/pokerefx/ · YouTube https://www.youtube.com/@pokerefx · X https://x.com/pokerefx
 

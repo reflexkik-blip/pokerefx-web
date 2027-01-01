@@ -1111,7 +1111,7 @@ function keyName(key) {
 function setFocus(key) {
   SET.focus = key || ''; if (!SET.focus) SET.fstack = ''; store.set('set', SET);
   const f = $('focus'); f.hidden = !SET.focus;
-  if (SET.focus) { f.innerHTML = '<span>Practicando solo: <b>' + keyName(SET.focus) + '</b></span>'; const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.style.padding = '3px 10px'; b.textContent = 'Back to normal hands'; b.addEventListener('click', () => { setFocus(''); startHand(); }); f.appendChild(b); }
+  if (SET.focus) { f.innerHTML = '<span>Practising only: <b>' + keyName(SET.focus) + '</b></span>'; const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.style.padding = '3px 10px'; b.textContent = 'Back to normal hands'; b.addEventListener('click', () => { setFocus(''); startHand(); }); f.appendChild(b); }
 }
 let REPLAY = null;
 function startHand(seed, isSub) {
@@ -2055,7 +2055,7 @@ function coachPost(o, i, best, loss) {
   why.push('His range now (' + TNAME(t) + '): ' + pc(mix.fuerte) + ' two pair or better, ' + pc(mix.alta) + ' top pair, ' + pc(mix.baja) + ' middle or low pair' + (st !== 'river' ? ', ' + pc(mix.proy) + ' draws' : '') + ', ' + pc(mix.aire) + ' nothing.');
   if (o.facing > 0) {
     const call = o.opts.find(x => x.kind === 'call');
-    if (call) why.push('To call ' + f1(o.facing) + ' bb into a pot of ' + f1(P) + ' you need to win <b>' + pc(call.need) + '</b>; tienes ' + pc(o.eqAll) + '.');
+    if (call) why.push('To call ' + f1(o.facing) + ' bb into a pot of ' + f1(P) + ' you need to win <b>' + pc(call.need) + '</b>; you have ' + pc(o.eqAll) + '.');
   } else {
     const bets = o.opts.filter(x => x.kind === 'bet' && x.x);
     if (bets.length) why.push('If you bet, this ' + TNAME(t) + ' folds ' + bets.map(x => pc(x.x.fold) + ' a ' + Math.round(100 * x.r) + '%').join(', ') + '. When he calls, your equity against his calling range: ' + bets.map(x => pc(x.x.eqc)).join(' / ') + '.');
@@ -2071,6 +2071,8 @@ function coachPost(o, i, best, loss) {
   showVillRange(G.vw, 'Villain\'s range now');
 }
 // flop texture, the same classes as the measurements (flop_texture.py)
+// nombre del tipo de flop para leer. La clave de los datos no se traduce (en inglés dejaba de encontrarlos); en /en/ se cambia solo lo que se ve
+const TXL = k => document.documentElement.lang !== 'en' ? k : ({ 'A alta seca': 'Ace-high dry', 'K/Q alta seca': 'K/Q-high dry', 'J/T alta seca': 'J/T-high dry', 'baja seca': 'low dry', 'alta conectada': 'high connected', 'media/baja conectada': 'mid/low connected', doblada: 'paired', monocolor: 'monotone' })[k] || k;
 function texLabel(flop) {
   const r = flop.map(c => c >> 2).sort((a, b) => b - a), su = flop.map(c => c & 3);
   const pair = new Set(r).size < 3, ns = new Set(su).size, suit = ns === 1 ? 'mono' : ns === 2 ? 'dos' : 'arco';
@@ -2081,15 +2083,15 @@ function texLabel(flop) {
   const wet = suit === 'mono' || (conn && suit === 'dos') || (conn && !pair);
   if (suit === 'mono') return 'monocolor';
   if (pair) return 'doblada';
-  if (wet) return (hi === 'A' || hi === 'KQ' ? 'alta' : 'media/baja') + ' connected';
-  return { A: 'Ace-high dry', KQ: 'K/Q-high dry', JT: 'J/T-high dry', baja: 'low dry' }[hi];
+  if (wet) return (hi === 'A' || hi === 'KQ' ? 'alta' : 'media/baja') + ' conectada';
+  return { A: 'A alta seca', KQ: 'K/Q alta seca', JT: 'J/T alta seca', baja: 'baja seca' }[hi];
 }
 function postTips(st, t, o, op, best) {
   const tips = [], RV = M.river, K = RV.kinds[t] || null, P = o.P;
   if (st === 'flop' && M.tex) { const lab = texLabel(G.board.slice(0, 3)), d = M.tex[lab];
     if (d && d.pop.n >= 40) {
-      if (o.facing <= 0 && G.aggr === G.hp) tips.push('Board <b>' + lab + '</b>: they fold to a small c-bet ' + pc(d.pop_small.fold) + ' and to the big one ' + pc(d.pop_big.fold) + ' (a small bluff needs ~23%, a big one ~40%); they raise ' + pc(d.pop.raise_) + '.' + (d.pop_small.fold < 0.23 ? ' Here the small bluff c-bet loses: either check or bet big.' : ''));
-      else if (o.facing > 0 && G.aggr === G.vill) tips.push('At ' + lab + ' players c-bet ' + pc(d.cbet_pop) + ' of the time' + (d.cbet_pop > 0.75 ? ': they bet almost always, so their c-bet range is wide; defend more.' : ': here their c-bet already filters a bit; defend with hands that have equity.'));
+      if (o.facing <= 0 && G.aggr === G.hp) tips.push('Board <b>' + TXL(lab) + '</b>: they fold to a small c-bet ' + pc(d.pop_small.fold) + ' and to the big one ' + pc(d.pop_big.fold) + ' (a small bluff needs ~23%, a big one ~40%); they raise ' + pc(d.pop.raise_) + '.' + (d.pop_small.fold < 0.23 ? ' Here the small bluff c-bet loses: either check or bet big.' : ''));
+      else if (o.facing > 0 && G.aggr === G.vill) tips.push('On ' + TXL(lab) + ' boards, players c-bet ' + pc(d.cbet_pop) + ' of the time' + (d.cbet_pop > 0.75 ? ': they bet almost always, so their c-bet range is wide; defend more.' : ': here their c-bet already filters a bit; defend with hands that have equity.'));
     } }
   if (st === 'river' && o.facing > 0) {
     const r = o.facing / (P - o.facing); const sz = r < 0.4 ? 'pequeña' : r < 0.8 ? 'media' : r < 1.3 ? 'grande' : 'sobreapuesta'; const pp = RV.pop[sz];
@@ -2190,7 +2192,7 @@ function renderPrinciples() {
       'If they raise the river, believe it: it\'s two pair or better ' + pc(R.raises.pop.fuerte) + ' of the time.',
       'Bluff by betting when checked to (they fold ' + pc(P['pequeña'].fold) + ' to a small one, ' + pc(P.media.fold) + ' to a medium one), not by raising.']]];
   if (M.tex) groups.splice(2, 0, ['The flop by board type', Object.entries(M.tex).filter(([, d]) => d.pop.n >= 40).sort((a, b) => b[1].pop.n - a[1].pop.n).map(([lab, d]) =>
-    '<b>' + lab + '</b>: they fold to a small c-bet ' + pc(d.pop_small.fold) + ', to the big one ' + pc(d.pop_big.fold) + '; suben ' + pc(d.pop.raise_) + '.' + (d.pop_small.fold < 0.23 ? ' A small bluff c-bet does not work here: check or bet big.' : d.pop_small.fold >= 0.3 ? ' Good board for a small c-bet with almost everything.' : ''))]);
+    '<b>' + TXL(lab) + '</b>: they fold to a small c-bet ' + pc(d.pop_small.fold) + ', to the big one ' + pc(d.pop_big.fold) + '; they raise ' + pc(d.pop.raise_) + '.' + (d.pop_small.fold < 0.23 ? ' A small bluff c-bet does not work here: check or bet big.' : d.pop_small.fold >= 0.3 ? ' Good board for a small c-bet with almost everything.' : ''))]);
   if (M.postleaks && M.postleaks.all) {
     // the GTO check of your own real hands after the flop (post_gto): how often you match the equilibrium and the costliest patterns
     const PL = M.postleaks, ST = { flop: 'flop', turn: 'turn', river: 'river' };

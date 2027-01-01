@@ -29,7 +29,7 @@
       '<div class="fp-item"><a class="fp-link" href="' + R + 'tablas/"' + cur('tablas') + '>Tablas</a></div>' +
       '<div class="fp-item fp-has"><a class="fp-link" href="' + R + 'herramientas/"' + (tools && active !== 'simulador' && active !== 'tablas' ? ' aria-current="page"' : '') + '>Herramientas ' + CHEV + '</a>' +
       '<div class="fp-menu"><div class="fp-menu__grid">' +
-      '<div class="fp-col"><p>Practicar</p>' + A('simulador/', 'Simulador', 'Juega y el solver te corrige') + A('entrenar/', 'Entrenar rangos', 'Memoriza con repetición espaciada') + A('tablas/', 'Tablas preflop', '11 formatos, de 5 a 100 ciegas') + '</div>' +
+      '<div class="fp-col"><p>Practicar</p>' + A('simulador/', 'Simulador', 'Juega y el solver te corrige') + A('entrenar/', 'Entrenar rangos', 'Memoriza con repetición espaciada') + A('tablas/', 'Tablas preflop', '11 formatos, de 1 a 100 ciegas') + '</div>' +
       '<div class="fp-col"><p>Analizar</p>' + A('calculadoras/', 'Calculadoras', 'Equity, ICM, pot odds y varianza') + A('replayer/', 'Replayer', 'Revive tus manos de Winamax') + A('laboratorio/', 'Laboratorio', 'Cómo juegan los rivales reales') + '</div>' +
       '<div class="fp-col"><p>Aprender</p>' + A('aprende/', 'Guías', '19 guías con números del solver') + A('rangos/', 'Todos los rangos', '1.061 tablas por stack') + A('aprende/glosario-poker.html', 'Glosario', 'Más de 70 términos explicados') + '</div>' +
       '<div class="fp-col"><p>Tu nivel</p>' + A('principiante/', 'Principiante', 'Aprende desde cero') + A('avanzado/', 'Avanzado', 'Para mejorar en torneos') + A('experto/', 'Experto', 'Estudia como un profesional') + '</div>' +

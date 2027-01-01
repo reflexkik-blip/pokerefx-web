@@ -2071,6 +2071,8 @@ function coachPost(o, i, best, loss) {
   showVillRange(G.vw, 'Rango del rival ahora');
 }
 // flop texture, the same classes as the measurements (flop_texture.py)
+// nombre del tipo de flop para leer. La clave de los datos no se traduce (en inglés dejaba de encontrarlos); en /en/ se cambia solo lo que se ve
+const TXL = k => document.documentElement.lang !== 'en' ? k : ({ 'A alta seca': 'Ace-high dry', 'K/Q alta seca': 'K/Q-high dry', 'J/T alta seca': 'J/T-high dry', 'baja seca': 'low dry', 'alta conectada': 'high connected', 'media/baja conectada': 'mid/low connected', doblada: 'paired', monocolor: 'monotone' })[k] || k;
 function texLabel(flop) {
   const r = flop.map(c => c >> 2).sort((a, b) => b - a), su = flop.map(c => c & 3);
   const pair = new Set(r).size < 3, ns = new Set(su).size, suit = ns === 1 ? 'mono' : ns === 2 ? 'dos' : 'arco';
@@ -2088,8 +2090,8 @@ function postTips(st, t, o, op, best) {
   const tips = [], RV = M.river, K = RV.kinds[t] || null, P = o.P;
   if (st === 'flop' && M.tex) { const lab = texLabel(G.board.slice(0, 3)), d = M.tex[lab];
     if (d && d.pop.n >= 40) {
-      if (o.facing <= 0 && G.aggr === G.hp) tips.push('Mesa <b>' + lab + '</b>: a la c-bet pequeña foldean el ' + pc(d.pop_small.fold) + ' y a la grande el ' + pc(d.pop_big.fold) + ' (un farol pequeño necesita ~23 %, uno grande ~40 %); suben el ' + pc(d.pop.raise_) + '.' + (d.pop_small.fold < 0.23 ? ' Aquí la c-bet pequeña de farol pierde: o pasas o apuestas grande.' : ''));
-      else if (o.facing > 0 && G.aggr === G.vill) tips.push('En mesas ' + lab + ' los rivales hacen c-bet el ' + pc(d.cbet_pop) + ' de las veces' + (d.cbet_pop > 0.75 ? ': apuestan casi siempre, así que su rango de c-bet es ancho; defiende más.' : ': aquí su c-bet ya filtra algo; defiende con manos con equity.'));
+      if (o.facing <= 0 && G.aggr === G.hp) tips.push('Mesa <b>' + TXL(lab) + '</b>: a la c-bet pequeña foldean el ' + pc(d.pop_small.fold) + ' y a la grande el ' + pc(d.pop_big.fold) + ' (un farol pequeño necesita ~23 %, uno grande ~40 %); suben el ' + pc(d.pop.raise_) + '.' + (d.pop_small.fold < 0.23 ? ' Aquí la c-bet pequeña de farol pierde: o pasas o apuestas grande.' : ''));
+      else if (o.facing > 0 && G.aggr === G.vill) tips.push('En mesas ' + TXL(lab) + ' los rivales hacen c-bet el ' + pc(d.cbet_pop) + ' de las veces' + (d.cbet_pop > 0.75 ? ': apuestan casi siempre, así que su rango de c-bet es ancho; defiende más.' : ': aquí su c-bet ya filtra algo; defiende con manos con equity.'));
     } }
   if (st === 'river' && o.facing > 0) {
     const r = o.facing / (P - o.facing); const sz = r < 0.4 ? 'pequeña' : r < 0.8 ? 'media' : r < 1.3 ? 'grande' : 'sobreapuesta'; const pp = RV.pop[sz];
@@ -2190,7 +2192,7 @@ function renderPrinciples() {
       'Si te suben el river, créetelo: es doble pareja o mejor el ' + pc(R.raises.pop.fuerte) + ' de las veces.',
       'Farolea apostando cuando te pasan (foldean ' + pc(P['pequeña'].fold) + ' a una pequeña, ' + pc(P.media.fold) + ' a una media), no subiendo.']]];
   if (M.tex) groups.splice(2, 0, ['El flop según la mesa', Object.entries(M.tex).filter(([, d]) => d.pop.n >= 40).sort((a, b) => b[1].pop.n - a[1].pop.n).map(([lab, d]) =>
-    '<b>' + lab + '</b>: a la c-bet pequeña foldean ' + pc(d.pop_small.fold) + ', a la grande ' + pc(d.pop_big.fold) + '; suben ' + pc(d.pop.raise_) + '.' + (d.pop_small.fold < 0.23 ? ' La c-bet pequeña de farol no funciona aquí: pasa o apuesta grande.' : d.pop_small.fold >= 0.3 ? ' Buena mesa para c-bet pequeña con casi todo.' : ''))]);
+    '<b>' + TXL(lab) + '</b>: a la c-bet pequeña foldean ' + pc(d.pop_small.fold) + ', a la grande ' + pc(d.pop_big.fold) + '; suben ' + pc(d.pop.raise_) + '.' + (d.pop_small.fold < 0.23 ? ' La c-bet pequeña de farol no funciona aquí: pasa o apuesta grande.' : d.pop_small.fold >= 0.3 ? ' Buena mesa para c-bet pequeña con casi todo.' : ''))]);
   if (M.postleaks && M.postleaks.all) {
     // the GTO check of your own real hands after the flop (post_gto): how often you match the equilibrium and the costliest patterns
     const PL = M.postleaks, ST = { flop: 'flop', turn: 'turn', river: 'river' };

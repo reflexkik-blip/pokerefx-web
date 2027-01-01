@@ -1,4 +1,4 @@
-/* PokerEFX — cloud accounts (Supabase): Google sign-in, progress sync and plan (free / plus / premium).
+/* PokerEFX — cloud accounts (Supabase): Google sign-in and progress sync. The plan is told by premium.js, when Premium is on.
    Inactive until FP_CFG.supabaseUrl and FP_CFG.supabaseKey are filled in; the anon key is public by design and every
    table is protected by row-level security (see supabase.sql). */
 (function () {
@@ -6,12 +6,11 @@
   const CFG = window.FP_CFG = Object.assign({
     supabaseUrl: 'https://mbbjgprfkmmysjhpyjas.supabase.co', supabaseKey: 'sb_publishable_WybvVuZs_IGCGV1IzgX6uQ_hbfUSTXa',
     google: true,                      // true once the Google provider is enabled in Supabase
-    payPlus: '', payPremium: '',        // Stripe Payment Links
   }, window.FP_CFG || {});
   const KEYS = /^(sim|fp)\./;
   const $ = id => document.getElementById(id);
   const FP = window.FP || {};
-  let sb = null, user = null;
+  let sb = null, user = null, tag = '';
 
   function snapshot() {
     const data = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (KEYS.test(k) && k !== 'fp.consent' && k !== 'fp.theme') data[k] = localStorage.getItem(k); } } catch (e) { /* storage blocked */ }
@@ -35,7 +34,8 @@
 
   async function sync() {
     if (!sb || !user) return;
-    const { data: row } = await sb.from('progress').select('data, updated_at').eq('user_id', user.id).maybeSingle();
+    const { data: row, error } = await sb.from('progress').select('data, updated_at').eq('user_id', user.id).maybeSingle();
+    if (error) throw error;   // without the cloud copy nothing is saved: an empty browser would wipe it
     const local = snapshot();
     // keep whichever copy has more training; then save the merged result
     const lessons = mergeLessons(local['fp.lecc'], row && row.data && row.data['fp.lecc']);
@@ -43,15 +43,16 @@
     else if (row && row.data && row.data['fp.nivel'] && !local['fp.nivel']) restore({ 'fp.nivel': row.data['fp.nivel'] });
     if (lessons) restore({ 'fp.lecc': lessons });
     const days = mergeDays(local['fp.reto'], row && row.data && row.data['fp.reto']); if (days) restore({ 'fp.reto': days });
-    await sb.from('progress').upsert({ user_id: user.id, data: snapshot(), updated_at: new Date().toISOString() });
+    const r = await sb.from('progress').upsert({ user_id: user.id, data: snapshot(), updated_at: new Date().toISOString() }); if (r.error) throw r.error;
     try { localStorage.setItem('fp.lastsync', JSON.stringify(Date.now())); } catch (e) { /* storage blocked */ }
   }
-  async function plan() {
-    if (!sb || !user) return 'free';
-    const { data } = await sb.from('profiles').select('plan, plan_until').eq('user_id', user.id).maybeSingle();
-    const p = data && data.plan && (!data.plan_until || new Date(data.plan_until) > new Date()) ? data.plan : 'free';
-    try { localStorage.setItem('fp.plan', JSON.stringify(p)); } catch (e) { /* storage blocked */ }
-    return p;
+  // premium.js says which plan this account has; until it does, the card does not mention one
+  function plan(p) { if (p) tag = p; const t = $('acc-plan'); if (t && tag) { t.hidden = false; t.querySelector('.tag').textContent = tag === 'premium' ? 'Premium' : 'Free'; } }
+  const wantsNews = () => { try { const n = JSON.parse(localStorage.getItem('fp.news') || 'null'); return !!(n && n.opt); } catch (e) { return false; } };
+  // syncs and says so in the card; if it fails, the local copy stays as it was
+  async function trySync(msg) {
+    const say = t => { const m = $('acc-cmsg'); if (m) m.textContent = t; };
+    try { await sync(); say(msg || ''); const n = $('acc-news'); if (n) n.checked = wantsNews(); } catch (e) { say('We could not sync. Your progress is still saved in this browser; try again in a minute.'); }
   }
 
   // a brand-new account counts once, as an anonymous event (no email, no id), so sign-ups can be counted per week
@@ -61,7 +62,7 @@
     const id = setInterval(() => { const g = window.goatcounter, up = g && g.count; if (up) g.count({ path: 'cuenta-nueva', event: true }); if (up || ++n > 40) clearInterval(id); }, 250);
   }
 
-  function paint(p) {
+  function paint() {
     const box = $('acc-cloud'); if (!box) return;
     if (!CFG.supabaseUrl || !CFG.google) { box.innerHTML = '<p class="small">Google accounts are coming very soon. Meanwhile your progress is saved in this browser.</p>'; return; }
     if (!user) {
@@ -70,40 +71,26 @@
       $('acc-google').addEventListener('click', () => sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }));
       return;
     }
-    const nm = { free: 'Free', plus: 'Plus', premium: 'Premium' }[p] || 'Free';
-    box.innerHTML = '<p>Signed in as <b></b>. Plan: <span class="tag">' + nm + '</span></p><div class="row"><button class="btn" type="button" id="acc-sync">Sync now</button><button class="btn" type="button" id="acc-out">Sign out</button></div><p class="small" id="acc-cmsg"></p>';
+    box.innerHTML = '<p>Signed in as <b></b>. <span id="acc-plan" hidden>Plan: <span class="tag"></span></span></p><div class="row"><button class="btn" type="button" id="acc-sync">Sync now</button><button class="btn" type="button" id="acc-out">Sign out</button></div><p class="small" id="acc-cmsg" role="status"></p>';
     box.querySelector('b').textContent = user.email || '';
-    $('acc-sync').addEventListener('click', async () => { $('acc-cmsg').textContent = 'Syncing…'; await sync(); $('acc-cmsg').textContent = 'Progress saved in the cloud.'; });
+    $('acc-sync').addEventListener('click', async () => { $('acc-cmsg').textContent = 'Syncing…'; await trySync('Progress saved in the cloud.'); });
     $('acc-out').addEventListener('click', async () => { await sb.auth.signOut(); try { localStorage.removeItem('fp.plan'); } catch (e) { /* storage blocked */ } location.reload(); });
     // Email news opt-in: unticked by default (GDPR). Saved in fp.news, which travels with the synced progress.
-    let news = null; try { news = JSON.parse(localStorage.getItem('fp.news') || 'null'); } catch (e) { /* storage blocked */ }
     box.insertAdjacentHTML('beforeend', '<label class="small news-opt"><input type="checkbox" id="acc-news"> ' + 'Send me PokerEFX news by email: new tools and guides, at most twice a month. You can unsubscribe at any time.' + '</label>');
-    $('acc-news').checked = !!(news && news.opt);
+    $('acc-news').checked = wantsNews();
     $('acc-news').addEventListener('change', async ev => {
       try { localStorage.setItem('fp.news', JSON.stringify({ opt: ev.target.checked, at: new Date().toISOString(), lang: document.documentElement.lang || 'es' })); } catch (e) { /* storage blocked */ }
-      $('acc-cmsg').textContent = 'Saving your preference…'; await sync(); $('acc-cmsg').textContent = ev.target.checked ? 'Done: we\'ll let you know about what\'s new.' : 'Done: we won\'t send you news.';
+      $('acc-cmsg').textContent = 'Saving your preference…'; await trySync(ev.target.checked ? 'Done: we\'ll let you know about what\'s new.' : 'Done: we won\'t send you news.');
     });
-  }
-  function plans(p) {
-    const box = $('acc-plans'); if (!box) return;
-    const P = [
-      ['free', 'Free', '0 €', ['Simulator, charts, ranges and calculators', 'Progress in this browser', 'With ads'], ''],
-      ['plus', 'Plus', '€2.99/month', ['Everything in Free', 'No ads', 'Progress synced across all your devices'], CFG.payPlus],
-      ['premium', 'Premium', '€5.99/month', ['Everything in Plus', 'Advanced stats on your leaks', 'Early access to new solver features'], CFG.payPremium]];
-    box.innerHTML = P.map(([id, t, price, feats, link]) => '<div class="box plan' + (id === 'plus' ? ' hot' : '') + '">' + (id === 'plus' ? '<span class="rib">Recommended</span>' : '') + '<h3>' + t + '</h3><div class="price">' + price.replace('/mes', '<small> /mes</small>') + '</div><ul>' + feats.map(f => '<li>' + f + '</li>').join('') + '</ul>' +
-      (p === id ? '<span class="tag">Your plan</span>' : id === 'free' ? '' : link && user ? '<a class="btn pri" href="' + link + '?prefilled_email=' + encodeURIComponent(user.email || '') + '&client_reference_id=' + user.id + '">Choose ' + t + '</a>'
-        : link ? '<span class="small">Sign in with Google to subscribe.</span>' : '<span class="small">Available very soon.</span>') + '</div>').join('');
   }
 
   async function start() {
-    if (!CFG.supabaseUrl || !CFG.google || !window.supabase) { paint('free'); plans('free'); return; }
+    if (!CFG.supabaseUrl || !CFG.google || !window.supabase) { paint(); return; }
     sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
     const { data } = await sb.auth.getSession(); user = data.session ? data.session.user : null;
-    let p = 'free';
-    if (user) { countNew(user); await sync(); p = await plan(); }
-    paint(p); plans(p);
-    sb.auth.onAuthStateChange((ev, s) => { if (ev === 'SIGNED_IN' && !user) { user = s.user; countNew(user); sync().then(plan).then(q => { paint(q); plans(q); }); } });
+    paint(); plan(); if (user) { countNew(user); trySync(); }
+    sb.auth.onAuthStateChange((ev, s) => { if (ev === 'SIGNED_IN' && !user) { user = s.user; countNew(user); paint(); plan(); trySync(); } });
   }
-  FP.auth = { sync };
+  FP.auth = { sync, plan };
   start();
 })();

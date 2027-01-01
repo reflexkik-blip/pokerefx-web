@@ -15,6 +15,10 @@
   const st = (() => { try { return JSON.parse(localStorage.getItem('fp.srs')) || {}; } catch (e) { return {}; } })();
   st.cards = st.cards || {}; st.days = st.days || [];
   const save = () => { try { localStorage.setItem('fp.srs', JSON.stringify(st)); } catch (e) { /* storage blocked */ } };
+  // grupos y títulos vienen de data/srs.json en castellano: en /en/ se cambian al cargarlos
+  const EN_SRS = [[/^Defensa BB$/, 'BB defence'], [/^Contra open$/, 'Facing an open'], [/^Call de all-in$/, 'Calling an all-in'], [/^SB limp vs subida$/, 'SB limp vs raise']];   // expresiones y no textos: el traductor de js_map.json no las toca
+  const enSrs = s => (EN_SRS.find(([r]) => r.test(s)) || [0, s])[1];
+  const enIngles = x => document.documentElement.lang === 'en' ? { ...x, g: enSrs(x.g), t: enSrs(x.t) } : x;
   let D = [], cur = null, step = 0, paint = null, brush = 0, drag = false, quiz = null;
 
   // ---------------------------------------------------------------- spaced repetition (SM-2 style, in days)
@@ -185,6 +189,6 @@
       setTimeout(nextHand, ok ? 900 : 2200);
     }));
   }
-  fetch('/data/srs.json').then(r => r.json()).then(d => { D = d.concat(mine()); renderDeck(); const first = due()[0]; renderWork(); if (first && innerWidth >= 900) open(first); })
+  fetch('/data/srs.json').then(r => r.json()).then(d => { D = d.map(enIngles).concat(mine()); renderDeck(); const first = due()[0]; renderWork(); if (first && innerWidth >= 900) open(first); })
     .catch(() => { $('e-work').innerHTML = '<p>No se pudo cargar el entrenador. Recarga la página.</p>'; });
 })();

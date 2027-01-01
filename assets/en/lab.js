@@ -4,7 +4,7 @@
   'use strict';
   const $ = id => document.getElementById(id), pc = x => x == null ? '–' : Math.round(100 * x) + '%';
   const TY = { reg: ['Regular', '#5f7c8a'], lag: ['Aggressive (LAG)', '#c8553d'], maniac: ['Maniac', '#7a2e8c'], fish: ['Recreational', '#3b9e8c'], nit: ['Nit', '#b8862f'] };
-  const SZ = { 'pequeña': 'Small (≤ 40% of the pot)', media: 'Medium (40-80%)', grande: 'Large (> 80 %)', sobreapuesta: 'Sobreapuesta (> 130 %)' };
+  const SZ = { 'pequeña': 'Small (≤ 40% of the pot)', media: 'Medium (40-80%)', grande: 'Large (> 80%)', sobreapuesta: 'Overbet (> 130%)' };
   const chips = (el, items, cur, on) => { el.innerHTML = items.map(([v, l]) => '<button type="button" class="chip' + (v === cur ? ' on' : '') + '" data-v="' + v + '">' + l + '</button>').join(''); el.onclick = e => { const b = e.target.closest('[data-v]'); if (b) on(b.dataset.v); }; };
   function gauge(fold, need, label) {
     const good = fold != null && need != null && fold > need, margin = fold != null && need != null ? fold - need : 0;
@@ -46,10 +46,12 @@
     }
     bluff();
     // ---------------------------------------------------------------- 3. c-bet by flop texture
-    const TX = Object.keys(D.tex).filter(k => D.tex[k].pop && D.tex[k].pop.n >= 40); let tx = TX.includes('Ace-high dry') ? 'Ace-high dry' : TX[0];
-    const EX = { 'Ace-high dry': 'A♠ 7♦ 2♣', 'K/Q-high dry': 'K♥ 8♣ 3♦', 'J/T-high dry': 'J♣ 6♦ 2♥', 'low dry': '8♦ 4♣ 2♠', 'high connected': 'K♦ Q♣ T♥', 'mid/low connected': '9♠ 8♦ 6♣', 'doblada': 'Q♠ Q♦ 5♣', 'monocolor': 'T♥ 7♥ 3♥' };
+    const TX = Object.keys(D.tex).filter(k => D.tex[k].pop && D.tex[k].pop.n >= 40); let tx = TX.includes('A alta seca') ? 'A alta seca' : TX[0];
+    // nombre del tipo de flop para leer. La clave de los datos no se traduce (en inglés dejaba de encontrarlos); en /en/ se cambia solo lo que se ve
+    const TXL = k => document.documentElement.lang !== 'en' ? k : ({ 'A alta seca': 'Ace-high dry', 'K/Q alta seca': 'K/Q-high dry', 'J/T alta seca': 'J/T-high dry', 'baja seca': 'low dry', 'alta conectada': 'high connected', 'media/baja conectada': 'mid/low connected', doblada: 'paired', monocolor: 'monotone' })[k] || k;
+    const EX = { 'A alta seca': 'A♠ 7♦ 2♣', 'K/Q alta seca': 'K♥ 8♣ 3♦', 'J/T alta seca': 'J♣ 6♦ 2♥', 'baja seca': '8♦ 4♣ 2♠', 'alta conectada': 'K♦ Q♣ T♥', 'media/baja conectada': '9♠ 8♦ 6♣', 'doblada': 'Q♠ Q♦ 5♣', 'monocolor': 'T♥ 7♥ 3♥' };
     function tex() {
-      chips($('lab-tex'), TX.map(k => [k, k]), tx, v => { tx = v; tex(); });
+      chips($('lab-tex'), TX.map(k => [k, TXL(k)]), tx, v => { tx = v; tex(); });
       const d = D.tex[tx], s = d.pop_small || {}, b = d.pop_big || {};
       $('lab-tout').innerHTML = '<div class="flop">' + (EX[tx] || '').split(' ').map(c => '<span class="pc ' + ({ '♥': 'h', '♦': 'd', '♣': 'c', '♠': '' })[c.slice(-1)] + '">' + c.slice(0, -1) + '<small>' + c.slice(-1) + '</small></span>').join('') + '<span class="small">example</span></div>' +
         '<div class="two"><div><div class="lab">Small c-bet</div>' + gauge(s.fold, s.need, 'fold') + '</div><div><div class="lab">Large c-bet</div>' + gauge(b.fold, b.need, 'fold') + '</div></div>' +

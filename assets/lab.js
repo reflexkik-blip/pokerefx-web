@@ -47,9 +47,11 @@
     bluff();
     // ---------------------------------------------------------------- 3. c-bet by flop texture
     const TX = Object.keys(D.tex).filter(k => D.tex[k].pop && D.tex[k].pop.n >= 40); let tx = TX.includes('A alta seca') ? 'A alta seca' : TX[0];
+    // nombre del tipo de flop para leer. La clave de los datos no se traduce (en inglés dejaba de encontrarlos); en /en/ se cambia solo lo que se ve
+    const TXL = k => document.documentElement.lang !== 'en' ? k : ({ 'A alta seca': 'Ace-high dry', 'K/Q alta seca': 'K/Q-high dry', 'J/T alta seca': 'J/T-high dry', 'baja seca': 'low dry', 'alta conectada': 'high connected', 'media/baja conectada': 'mid/low connected', doblada: 'paired', monocolor: 'monotone' })[k] || k;
     const EX = { 'A alta seca': 'A♠ 7♦ 2♣', 'K/Q alta seca': 'K♥ 8♣ 3♦', 'J/T alta seca': 'J♣ 6♦ 2♥', 'baja seca': '8♦ 4♣ 2♠', 'alta conectada': 'K♦ Q♣ T♥', 'media/baja conectada': '9♠ 8♦ 6♣', 'doblada': 'Q♠ Q♦ 5♣', 'monocolor': 'T♥ 7♥ 3♥' };
     function tex() {
-      chips($('lab-tex'), TX.map(k => [k, k]), tx, v => { tx = v; tex(); });
+      chips($('lab-tex'), TX.map(k => [k, TXL(k)]), tx, v => { tx = v; tex(); });
       const d = D.tex[tx], s = d.pop_small || {}, b = d.pop_big || {};
       $('lab-tout').innerHTML = '<div class="flop">' + (EX[tx] || '').split(' ').map(c => '<span class="pc ' + ({ '♥': 'h', '♦': 'd', '♣': 'c', '♠': '' })[c.slice(-1)] + '">' + c.slice(0, -1) + '<small>' + c.slice(-1) + '</small></span>').join('') + '<span class="small">ejemplo</span></div>' +
         '<div class="two"><div><div class="lab">C-bet pequeña</div>' + gauge(s.fold, s.need, 'foldean') + '</div><div><div class="lab">C-bet grande</div>' + gauge(b.fold, b.need, 'foldean') + '</div></div>' +
