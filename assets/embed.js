@@ -5,10 +5,10 @@
   const $ = id => document.getElementById(id), RK = 'AKQJT98765432';
   const EN = /(^|[?&])lang=en\b/.test(location.search) || document.documentElement.lang === 'en';
   const T = EN ? {
-    title: 'Push/fold chart', lpos: 'Spot', lstack: 'Effective stack', resp: 'play responsibly', link: 'PokerEFX · free preflop charts',
+    title: 'Push/fold chart', lpos: 'Spot', lstack: 'Effective stack', resp: 'play responsibly', link: 'PokerEFX · free push/fold chart',
     url: 'https://pokerefx.com/en/aprende/rangos-push-fold.html', bb: 'BB vs SB all-in', first: ' first in', act: { F: 'Fold', L: 'Limp', R: 'Raise', A: 'All-in', C: 'Call' }
   } : {
-    title: 'Tabla push/fold', lpos: 'Situación', lstack: 'Stack efectivo', resp: 'juega con responsabilidad', link: 'PokerEFX · tablas preflop gratis',
+    title: 'Tabla push/fold', lpos: 'Situación', lstack: 'Stack efectivo', resp: 'juega con responsabilidad', link: 'PokerEFX · tabla push/fold gratis',
     url: 'https://pokerefx.com/aprende/rangos-push-fold.html', bb: 'BB contra all-in de la SB', first: ' primero en entrar', act: { F: 'Fold', L: 'Limp', R: 'Subir', A: 'All-in', C: 'Pagar' }
   };
   if (EN) document.documentElement.lang = 'en';

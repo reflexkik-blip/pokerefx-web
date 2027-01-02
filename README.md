@@ -1,8 +1,8 @@
 # PokerEFX (pokerefx)
 
-**PokerEFX** — [pokerefx.com](https://pokerefx.com) — es una web gratuita para estudiar póker de torneos: tablas preflop GTO, simulador con solver, entrenador push/fold, calculadoras de equity e ICM y un replayer de manos. Sin registro y sin dinero real.
+**PokerEFX** — [pokerefx.com](https://pokerefx.com) — es una web para estudiar póker de torneos: tablas preflop GTO, simulador con solver, entrenador push/fold, calculadoras de equity e ICM y un replayer de manos. Una parte es gratis y sin registro; los cursos, el simulador y las tablas son [Premium](https://pokerefx.com/premium/). Sin dinero real.
 
-**PokerEFX** ([pokerefx.com/en](https://pokerefx.com/en/)) is a free tournament poker study site: GTO preflop charts, a solver-backed simulator, a push/fold trainer, equity and ICM calculators and a hand replayer. No sign-up, no real-money gambling.
+**PokerEFX** ([pokerefx.com/en](https://pokerefx.com/en/)) is a tournament poker study site: GTO preflop charts, a solver-backed simulator, a push/fold trainer, equity and ICM calculators and a hand replayer. Part of it is free, with no sign-up; the courses, the simulator and the charts are [Premium](https://pokerefx.com/en/premium/). No real-money gambling.
 
 ## Qué hay en pokerefx / What's on pokerefx
 

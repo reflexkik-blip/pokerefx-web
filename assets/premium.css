@@ -1,0 +1,19 @@
+/* PokerEFX Premium: caja de lo cerrado, página de precio y panel de la cuenta. Colores y tipos, los de site.css. */
+.prem-caja { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: clamp(20px, 4vw, 34px); margin: 18px 0 28px; max-width: 760px }
+.prem-caja h2 { margin: 0 0 .45em; font-size: clamp(1.3rem, 2.6vw, 1.7rem); max-width: 26ch }
+.prem-caja p { max-width: 62ch; margin: 0 0 14px }
+.prem-caja .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 12px }
+.prem-caja ul { margin: 0 0 14px; padding-left: 1.15em } .prem-caja li { margin: 0 0 .35em }
+.prem-poster { position: relative; display: block; max-width: 760px; border-radius: 12px; overflow: hidden; margin: 0 0 18px }
+.prem-poster img { display: block; width: 100%; height: auto; opacity: .5 }
+.prem-poster svg { position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; color: #fff }
+.prem-abre { display: none } .prem-espera .prem-abre { display: block } .prem-espera .prem-cerrado { display: none }
+.prem-espera [data-prem-alta], .prem-espera [data-prem="suscribir"] { visibility: hidden }   /* página de precio: la oferta, cuando se sabe quién la mira */
+/* dos textos según la persona: con semana gratis o, si ya la usó, sin ella. «prem-ya»: no hay nada que contratar (ya tiene Premium o debe un mes) */
+[data-prem-sin] { display: none } .prem-sinprueba [data-prem-sin] { display: inline } .prem-sinprueba [data-prem-prueba], .prem-ya [data-prem-alta] { display: none }
+.prem-desiste { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 14px } .prem-desiste .row { margin: 0 }
+[data-prem-msg] { border-left: 3px solid var(--brass, #e8c46e); padding-left: 12px }
+.prem-precio { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 6px; font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 600; line-height: 1 } .prem-precio span { white-space: nowrap } .prem-precio small { font-size: 1rem; font-weight: 400; color: var(--muted) }
+.prem-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0 8px } .prem-dos > div { border: 1px solid var(--line); border-radius: 14px; padding: 20px } .prem-dos h3 { margin: 0 0 10px } .prem-dos ul { margin: 0; padding-left: 1.15em } .prem-dos li { margin: 0 0 .5em }
+@media (max-width: 680px) { .prem-dos { grid-template-columns: 1fr } .prem-caja .btn { width: 100%; justify-content: center } }
+.prem-intro { max-width: 62ch; font-size: 1.1rem; color: var(--ink2, #c9c9c9) }

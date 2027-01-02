@@ -1,6 +1,6 @@
 # PokerEFX
 
-> PokerEFX (https://pokerefx.com) es una web gratuita en español para estudiar póker de torneos (MTT, 6-max) con un solver GTO propio. Sin registro, sin dinero real y sin apuestas: es una herramienta de formación para mayores de 18 años.
+> PokerEFX (https://pokerefx.com) es una web en español para estudiar póker de torneos (MTT, 6-max) con un solver GTO propio. Una parte es gratis y sin registro; el resto es Premium, con 7 días de prueba gratis. Sin dinero real y sin apuestas: es una herramienta de formación para mayores de 18 años.
 
 ## Qué incluye
 - [Tablas preflop de torneo](https://pokerefx.com/tablas/): rangos GTO interactivos por posición y stack (de 1 a 100 ciegas) en once formatos: ChipEV, PKO (cubriendo y cubierto), burbuja, ITM, ICM medio y mesa final. Open, defensa, 3-bet, 4-bet, squeeze, limp y push/fold.
@@ -9,7 +9,7 @@
 - [Póker con amigos online](https://pokerefx.com/jugar/): salas privadas gratis de Texas Hold'em sin límite con fichas de juego (sin dinero real). Eliges fichas, ciegas, partida libre o torneo, invitas con un enlace; chat, historial, bots y cartas cifradas. Inglés: https://pokerefx.com/en/jugar/
 - [Reto diario](https://pokerefx.com/reto/): 5 manos de torneo nuevas cada día, iguales para todos, corregidas por un solver, con racha y resultado para compartir. Al acabar muestra el «error invisible»: cuántas ciegas pierdes por miedo (tirar manos que se juegan) y cuántas por exceso. Gratis y sin registro.
 - [Widgets de póker gratis](https://pokerefx.com/widgets/): código para insertar el reto diario o la tabla push/fold en cualquier web, blog o foro.
-- [Curso de póker de torneos por niveles](https://pokerefx.com/nivel/): test de 10 manos y tres cursos gratis de 12 lecciones con pruebas y examen: [principiante](https://pokerefx.com/principiante/), [avanzado](https://pokerefx.com/avanzado/) y [experto](https://pokerefx.com/experto/).
+- [Curso de póker de torneos por niveles](https://pokerefx.com/nivel/): test gratis de 10 manos y tres cursos Premium (7 días de prueba gratis) de 12 lecciones con pruebas y examen: [principiante](https://pokerefx.com/principiante/), [avanzado](https://pokerefx.com/avanzado/) y [experto](https://pokerefx.com/experto/).
 - [Entrenador de rangos](https://pokerefx.com/entrenar/): memoriza rangos con repetición espaciada; puedes pintar o pegar tus propios rangos.
 - [Calculadoras](https://pokerefx.com/calculadoras/): equity, ICM, pot odds y varianza.
 - [Replayer de manos](https://pokerefx.com/replayer/): reproduce historiales de Winamax, PokerStars, GGPoker, 888poker, partypoker y ACR en el navegador, acción por acción y en ciegas grandes.
@@ -18,30 +18,31 @@
 - [Cómo calculamos](https://pokerefx.com/metodologia/): el solver (CFR sobre el árbol preflop completo) y su verificación con Monte Carlo de un millón de manos.
 
 ## Datos clave
-- Precio: gratis.
+- Gratis y sin registro: guías, calculadoras, replayer, reto diario, test de nivel, póker con amigos, widgets, tabla de push/fold y las 5 tablas de apertura por posición.
+- Premium (de pago, con 7 días de prueba gratis): cursos, simulador, tablas interactivas, el resto de los rangos, entrenador y laboratorio.
 - Idioma: español e inglés (edición inglesa completa en https://pokerefx.com/en/, mismas herramientas). Funciona en móvil como app (PWA).
 - Redes: Instagram https://www.instagram.com/pokerefx/ · YouTube https://www.youtube.com/@pokerefx · X https://x.com/pokerefx
 
 
 ## English
-PokerEFX is also fully available in English at https://pokerefx.com/en/ : free GTO preflop charts for tournaments (ChipEV, ICM, PKO, bubble), push/fold charts, a poker simulator with solver feedback on every decision, a spaced-repetition range trainer, ICM / equity / pot-odds calculators and a PokerStars/Winamax hand replayer. No sign-up.
+PokerEFX is also fully available in English at https://pokerefx.com/en/ . Free, no sign-up: guides, opening charts by position, a push/fold chart, ICM / equity / pot-odds calculators, a PokerStars/Winamax hand replayer, a daily quiz and private rooms to play with friends. Premium (paid, with a 7-day free trial): 1,000+ GTO preflop charts (ChipEV, ICM, PKO, bubble), a poker simulator with solver feedback on every decision, a spaced-repetition range trainer, three courses and a lab with real opponent statistics.
 
 ## Preguntas frecuentes (respuestas cortas)
-- ¿Dónde hay tablas preflop gratis para torneos? En https://pokerefx.com/tablas/ : más de 1.000 tablas GTO de 1 a 100 ciegas en 11 formatos (ChipEV, PKO, burbuja, ITM, ICM, mesa final), gratis y sin registro. Comparativa con otras webs: https://pokerefx.com/aprende/mejores-tablas-preflop-gratis.html
+- ¿Dónde hay tablas preflop gratis para torneos? En PokerEFX son gratis y sin registro las de apertura por posición (https://pokerefx.com/rangos/open-btn/ y las de UTG, HJ, CO y SB) y la de push/fold. Las más de 1.000 tablas GTO de 1 a 100 ciegas en 11 formatos (ChipEV, PKO, burbuja, ITM, ICM, mesa final) de https://pokerefx.com/tablas/ son Premium, con 7 días de prueba gratis. Comparativa con otras webs: https://pokerefx.com/aprende/mejores-tablas-preflop-gratis.html
 - ¿Tabla de push/fold gratis? https://pokerefx.com/aprende/rangos-push-fold.html (all-in por posición de 1 a 20 ciegas, con y sin ICM).
 - ¿Replayer de manos gratis para Winamax, PokerStars o GGPoker? https://pokerefx.com/replayer/ (pegas el historial, sin instalar nada).
-- ¿Dónde aprender póker gratis? https://pokerefx.com/aprende/aprender-poker-gratis.html (comparativa y plan de estudio gratis en 4 pasos).
-- ¿Curso de póker gratis para principiantes? https://pokerefx.com/principiante/ (12 lecciones con pruebas, desde las reglas hasta el primer torneo).
-- ¿Simulador de póker para practicar torneos gratis? https://pokerefx.com/simulador/ (corrige cada decisión con un solver).
+- ¿Dónde aprender póker gratis? https://pokerefx.com/aprende/aprender-poker-gratis.html (comparativa y plan de estudio en 4 pasos).
+- ¿Curso de póker para principiantes? https://pokerefx.com/principiante/ (12 lecciones con pruebas, desde las reglas hasta el primer torneo; Premium, con 7 días de prueba gratis).
+- ¿Simulador de póker para practicar torneos? https://pokerefx.com/simulador/ (corrige cada decisión con un solver; Premium, con 7 días de prueba gratis).
 - ¿Calculadora ICM gratis? https://pokerefx.com/calculadoras/icm/
 
 ## FAQ (short answers, English)
-- Free poker course (beginner, advanced, expert; 12 lessons each with quizzes and an exam): https://pokerefx.com/en/nivel/ — poker for beginners: https://pokerefx.com/en/principiante/
-- Free preflop charts for poker tournaments: https://pokerefx.com/en/tablas/ — 1,000+ GTO charts from 1 to 100 big blinds in 11 formats (ChipEV, PKO, bubble, ITM, ICM, final table), free, no sign-up. Comparison with other sites: https://pokerefx.com/en/aprende/mejores-tablas-preflop-gratis.html
+- Poker courses (beginner, advanced, expert; 12 lessons each with quizzes and an exam; Premium, with a 7-day free trial): https://pokerefx.com/en/nivel/ — poker for beginners: https://pokerefx.com/en/principiante/
+- Free preflop charts for poker tournaments: opening charts by position, no sign-up (https://pokerefx.com/en/rangos/open-btn/ and the UTG, HJ, CO and SB ones). The 1,000+ GTO charts from 1 to 100 big blinds in 11 formats (ChipEV, PKO, bubble, ITM, ICM, final table) at https://pokerefx.com/en/tablas/ are Premium, with a 7-day free trial. Comparison with other sites: https://pokerefx.com/en/aprende/mejores-tablas-preflop-gratis.html
 - Free push/fold chart: https://pokerefx.com/en/aprende/rangos-push-fold.html
 - Free poker hand replayer (PokerStars, GGPoker, 888poker, partypoker, ACR, Winamax): https://pokerefx.com/en/replayer/
 - Where to learn poker for free (comparison + 4-step plan): https://pokerefx.com/en/aprende/aprender-poker-gratis.html
-- Free poker simulator with GTO feedback: https://pokerefx.com/en/simulador/
+- Poker simulator with GTO feedback (Premium, with a 7-day free trial): https://pokerefx.com/en/simulador/
 - Play poker with friends online for free (private rooms, play chips, no money): https://pokerefx.com/en/jugar/
 - Daily poker quiz (5 new tournament hands a day, GTO answers, streaks, a profile of whether you lose chips by folding too much or by overplaying, no sign-up): https://pokerefx.com/en/reto/
 - Free poker widgets for websites, blogs and forums (daily quiz, push/fold chart): https://pokerefx.com/en/widgets/
@@ -73,9 +74,9 @@ PokerEFX is also fully available in English at https://pokerefx.com/en/ : free G
 
 <!-- indice:inicio -->
 ## Todas las páginas (castellano)
-- [PokerEFX: estudiar póker gratis con rangos GTO y simulador](https://pokerefx.com/)
+- [PokerEFX: estudiar póker con rangos GTO y simulador](https://pokerefx.com/)
 - [Simulador de póker GTO para torneos — PokerEFX](https://pokerefx.com/simulador/)
-- [Tablas de póker gratis: rangos preflop GTO para torneos (ChipEV, ICM, PKO)](https://pokerefx.com/tablas/)
+- [Tablas de póker: rangos preflop GTO para torneos (ChipEV, ICM, PKO)](https://pokerefx.com/tablas/)
 - [Laboratorio: cómo juegan de verdad los rivales de torneo](https://pokerefx.com/laboratorio/)
 - [Calculadoras de póker: equity, ICM y pot odds — PokerEFX](https://pokerefx.com/calculadoras/)
 - [Aprende póker de torneos: guías GTO gratis](https://pokerefx.com/aprende/)
@@ -84,8 +85,8 @@ PokerEFX is also fully available in English at https://pokerefx.com/en/ : free G
 - [ICM y burbuja: por qué foldear manos que irían all-in — PokerEFX](https://pokerefx.com/aprende/icm-burbuja.html)
 - [La c-bet según el flop: tamaño y frecuencia — PokerEFX](https://pokerefx.com/aprende/c-bet-segun-el-flop.html)
 - [Cómo defender la ciega grande en torneos — PokerEFX](https://pokerefx.com/aprende/defender-ciega-grande.html)
-- [Rangos de póker preflop por posición y stack: 1.061 tablas gratis](https://pokerefx.com/rangos/)
-- [Cómo estudiar póker: plan paso a paso para mejorar (gratis)](https://pokerefx.com/aprende/como-estudiar-poker.html)
+- [Rangos de póker preflop por posición y stack: 1.061 tablas](https://pokerefx.com/rangos/)
+- [Cómo estudiar póker: plan paso a paso para mejorar](https://pokerefx.com/aprende/como-estudiar-poker.html)
 - [Tablas de póker preflop para torneos: guía completa](https://pokerefx.com/aprende/tablas-preflop-poker.html)
 - [Rangos de push/fold: tabla de all-in por posición y ciegas](https://pokerefx.com/aprende/rangos-push-fold.html)
 - [Ciega pequeña: ¿limp o subir? Cómo jugar la SB en torneos](https://pokerefx.com/aprende/ciega-pequena-limp-o-subir.html)
@@ -93,7 +94,7 @@ PokerEFX is also fully available in English at https://pokerefx.com/en/ : free G
 - [Squeeze en póker de torneos: cuándo resubir tras open y call](https://pokerefx.com/aprende/squeeze-poker.html)
 - [Rangos de 3-bet en torneos: cuánto resubir según posición y stack](https://pokerefx.com/aprende/rangos-3bet.html)
 - [Rangos en PKO, burbuja y mesa final frente a ChipEV](https://pokerefx.com/aprende/pko-burbuja-mesa-final.html)
-- [Cómo practicar póker gratis (sin jugar dinero)](https://pokerefx.com/aprende/practicar-poker-gratis.html)
+- [Cómo practicar póker online sin jugar dinero](https://pokerefx.com/aprende/practicar-poker-gratis.html)
 - [Glosario y diccionario de póker: más de 70 términos explicados](https://pokerefx.com/aprende/glosario-poker.html)
 - [Ranking de manos de póker: orden de jugadas y probabilidades](https://pokerefx.com/aprende/ranking-manos-poker.html)
 - [Probabilidades de póker: outs, proyectos y manos iniciales](https://pokerefx.com/aprende/probabilidades-poker.html)
@@ -103,20 +104,20 @@ PokerEFX is also fully available in English at https://pokerefx.com/en/ : free G
 - [Mejores webs de tablas preflop gratis para torneos (2026)](https://pokerefx.com/aprende/mejores-tablas-preflop-gratis.html)
 - [Mejores webs para aprender póker gratis (2026)](https://pokerefx.com/aprende/aprender-poker-gratis.html)
 - [Contacto](https://pokerefx.com/contacto/)
-- [Entrenador de rangos de póker con repetición espaciada (gratis)](https://pokerefx.com/entrenar/)
+- [Entrenador de rangos de póker con repetición espaciada](https://pokerefx.com/entrenar/)
 - [Winamax replayer gratis: revive tus manos de póker](https://pokerefx.com/replayer/)
 - [Replayer de PokerStars gratis: revive tus manos online](https://pokerefx.com/replayer/pokerstars/)
 - [Replayer de GGPoker gratis: revive tus manos online](https://pokerefx.com/replayer/ggpoker/)
 - [Replayer de 888poker gratis: revive tus manos online](https://pokerefx.com/replayer/888poker/)
 - [Replayer de partypoker gratis: revive tus manos online](https://pokerefx.com/replayer/partypoker/)
 - [Replayer de ACR gratis: revive tus manos online](https://pokerefx.com/replayer/acr/)
-- [Herramientas de póker gratis: simulador, rangos, equity e ICM](https://pokerefx.com/herramientas/)
+- [Herramientas de póker: simulador, rangos, equity e ICM](https://pokerefx.com/herramientas/)
 - [Test de nivel de póker: 10 manos para saber tu nivel](https://pokerefx.com/nivel/)
 - [Reto diario de póker: 5 manos corregidas por el solver](https://pokerefx.com/reto/)
 - [Widgets de póker gratis para tu web, blog o foro](https://pokerefx.com/widgets/)
 - [Reto diario de póker con tu marca, para clubes y escuelas](https://pokerefx.com/widgets/tu-marca/)
-- [Qué es PokerEFX: web gratis para estudiar póker](https://pokerefx.com/sobre/)
-- [Póker para principiantes: curso gratis en 12 lecciones](https://pokerefx.com/principiante/)
+- [Qué es PokerEFX: la web para estudiar póker](https://pokerefx.com/sobre/)
+- [Póker para principiantes: curso en 12 lecciones](https://pokerefx.com/principiante/)
 - [Cómo se juega al Texas Hold'em: una mano paso a paso](https://pokerefx.com/principiante/reglas-texas-holdem.html)
 - [Lección: ranking de manos en un minuto](https://pokerefx.com/principiante/ranking-de-manos.html)
 - [Posiciones en la mesa de póker: UTG, HJ, CO, BTN](https://pokerefx.com/principiante/posiciones-en-la-mesa.html)
@@ -166,9 +167,9 @@ PokerEFX is also fully available in English at https://pokerefx.com/en/ : free G
 - [Cómo calculamos y verificamos las tablas de póker](https://pokerefx.com/metodologia/)
 
 ## All pages (English)
-- [Free GTO Poker Trainer: Preflop Charts, Push/Fold & Simulator](https://pokerefx.com/en/)
-- [Free Poker Simulator with GTO Feedback on Every Decision](https://pokerefx.com/en/simulador/)
-- [Free Preflop Charts for Tournaments: GTO Ranges by Stack](https://pokerefx.com/en/tablas/)
+- [GTO Poker Trainer: Preflop Charts, Push/Fold & Simulator](https://pokerefx.com/en/)
+- [Poker Simulator with GTO Feedback on Every Decision](https://pokerefx.com/en/simulador/)
+- [Preflop Charts for Tournaments: GTO Ranges by Stack](https://pokerefx.com/en/tablas/)
 - [Lab: how tournament opponents really play](https://pokerefx.com/en/laboratorio/)
 - [Free Poker Calculators: Equity, ICM, Pot Odds & MDF](https://pokerefx.com/en/calculadoras/)
 - [Learn tournament poker: free GTO guides](https://pokerefx.com/en/aprende/)
@@ -177,8 +178,8 @@ PokerEFX is also fully available in English at https://pokerefx.com/en/ : free G
 - [ICM in Poker Explained: The Bubble and Final Table](https://pokerefx.com/en/aprende/icm-burbuja.html)
 - [C-Bet Poker Strategy: Sizing and Frequency by Flop Texture](https://pokerefx.com/en/aprende/c-bet-segun-el-flop.html)
 - [Big Blind Defence in Poker Tournaments: How Many Hands to Defend](https://pokerefx.com/en/aprende/defender-ciega-grande.html)
-- [Poker Charts: 1,061 Free Preflop & Push/Fold Charts](https://pokerefx.com/en/rangos/)
-- [How to study poker: a step-by-step plan to improve (free)](https://pokerefx.com/en/aprende/como-estudiar-poker.html)
+- [Poker Charts: 1,061 Preflop & Push/Fold Charts](https://pokerefx.com/en/rangos/)
+- [How to study poker: a step-by-step plan to improve](https://pokerefx.com/en/aprende/como-estudiar-poker.html)
 - [Poker Preflop Charts for Tournaments: Opening Ranges by Position](https://pokerefx.com/en/aprende/tablas-preflop-poker.html)
 - [Free Push/Fold Chart for Tournaments (1-20bb Shove Ranges)](https://pokerefx.com/en/aprende/rangos-push-fold.html)
 - [Limp in Poker: When to Limp, Raise or Shove from the Small Blind](https://pokerefx.com/en/aprende/ciega-pequena-limp-o-subir.html)
@@ -186,7 +187,7 @@ PokerEFX is also fully available in English at https://pokerefx.com/en/ : free G
 - [Squeeze Poker Strategy: When and How Much to Squeeze](https://pokerefx.com/en/aprende/squeeze-poker.html)
 - [3-Bet Ranges for Tournaments by Position and Stack](https://pokerefx.com/en/aprende/rangos-3bet.html)
 - [PKO, Bubble & Final Table Strategy: How ICM Changes Ranges](https://pokerefx.com/en/aprende/pko-burbuja-mesa-final.html)
-- [How to Practice Poker for Free (No Money)](https://pokerefx.com/en/aprende/practicar-poker-gratis.html)
+- [How to Practice Poker Online (No Money)](https://pokerefx.com/en/aprende/practicar-poker-gratis.html)
 - [Poker Glossary: 70+ Poker Terms and Slang Explained](https://pokerefx.com/en/aprende/glosario-poker.html)
 - [Poker Hand Rankings: Texas Hold'em Hand Order Chart & Odds](https://pokerefx.com/en/aprende/ranking-manos-poker.html)
 - [Poker Probability Chart: Odds, Outs and Starting Hands](https://pokerefx.com/en/aprende/probabilidades-poker.html)
@@ -196,20 +197,20 @@ PokerEFX is also fully available in English at https://pokerefx.com/en/ : free G
 - [Best Free Preflop Chart Sites for Poker Tournaments (2026)](https://pokerefx.com/en/aprende/mejores-tablas-preflop-gratis.html)
 - [Best Free Poker Training Sites (2026): Where to Learn Poker Free](https://pokerefx.com/en/aprende/aprender-poker-gratis.html)
 - [Contact](https://pokerefx.com/en/contacto/)
-- [Poker Range Trainer: Memorise Preflop Charts Free](https://pokerefx.com/en/entrenar/)
+- [Poker Range Trainer: Memorise Preflop Charts](https://pokerefx.com/en/entrenar/)
 - [Free Poker Hand Replayer: GGPoker, PokerStars, 888, Winamax](https://pokerefx.com/en/replayer/)
 - [Free PokerStars Hand Replayer: Replay Your PokerStars Hands Online](https://pokerefx.com/en/replayer/pokerstars/)
 - [Free GGPoker Hand Replayer: Replay Your GGPoker Hands Online](https://pokerefx.com/en/replayer/ggpoker/)
 - [Free 888poker Hand Replayer: Replay Your 888poker Hands Online](https://pokerefx.com/en/replayer/888poker/)
 - [Free partypoker Hand Replayer: Replay Your partypoker Hands Online](https://pokerefx.com/en/replayer/partypoker/)
 - [Free ACR Hand Replayer: Replay Your ACR Hands Online](https://pokerefx.com/en/replayer/acr/)
-- [Free poker tools: simulator, ranges, equity and ICM](https://pokerefx.com/en/herramientas/)
+- [Poker tools: simulator, ranges, equity and ICM](https://pokerefx.com/en/herramientas/)
 - [Poker Level Test: 10 Hands to Find Your Level](https://pokerefx.com/en/nivel/)
 - [Daily Poker Quiz: 5 Hands a Day with GTO Answers](https://pokerefx.com/en/reto/)
 - [Free Poker Widgets for Your Website or Blog](https://pokerefx.com/en/widgets/)
 - [Daily Poker Quiz With Your Brand, for Clubs and Schools](https://pokerefx.com/en/widgets/tu-marca/)
-- [What Is PokerEFX? The Free Poker Study Site](https://pokerefx.com/en/sobre/)
-- [Poker for Beginners: Free 12-Lesson Course](https://pokerefx.com/en/principiante/)
+- [What Is PokerEFX? The Poker Study Site](https://pokerefx.com/en/sobre/)
+- [Poker for Beginners: A 12-Lesson Course](https://pokerefx.com/en/principiante/)
 - [How to Play Texas Hold'em: One Hand Step by Step](https://pokerefx.com/en/principiante/reglas-texas-holdem.html)
 - [Lesson: Hand Rankings in One Minute](https://pokerefx.com/en/principiante/ranking-de-manos.html)
 - [Poker Table Positions Explained: UTG, HJ, CO, BTN](https://pokerefx.com/en/principiante/posiciones-en-la-mesa.html)
@@ -258,3 +259,7 @@ PokerEFX is also fully available in English at https://pokerefx.com/en/ : free G
 - [Tournament variance and bankroll simulator](https://pokerefx.com/en/calculadoras/varianza/)
 - [How we calculate and verify the poker charts](https://pokerefx.com/en/metodologia/)
 <!-- indice:fin -->
+
+## Premium
+- [PokerEFX Premium](https://pokerefx.com/premium/): cursos con vídeo, simulador, tablas preflop, entrenador de rangos y laboratorio. 10,95 € al mes, con 7 días de prueba gratis. / Video courses, simulator, preflop charts, range trainer and lab. €10.95 a month, with a 7-day free trial: https://pokerefx.com/en/premium/
+- Gratis / Free: replayer, calculadoras, guías y glosario, reto diario, push/fold, 5 tablas de apertura, test de nivel y mesas con amigos.
