@@ -161,7 +161,7 @@
   .consent { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 60; max-width: 720px; max-height: calc(100vh - 24px); overflow: auto; margin: 0 auto; background: #1a1a1a; border: 1px solid #9a9a9a; border-radius: 12px; color: #fff; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; box-shadow: 0 12px 40px rgba(0, 0, 0, .5); }
   .footer__legal > span { display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .consent p { margin: 0; flex: 1 1 100%; font-size: 15px; line-height: 1.5; } .consent a { color: var(--accent); }
-  .consent .btn { --btn-h: 44px; flex: 1 1 140px; justify-content: center; }
+  .consent .btn { --btn-h: 44px; flex: 1 1 140px; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 1px solid #9a9a9a; border-radius: 10px; background: transparent; color: #fff; text-decoration: none; cursor: pointer } .consent .btn:hover { background: rgba(255, 255, 255, .1) } .consent .btn::before, .consent .btn::after { content: none }
   @media (min-width: 640px) { #preguntas .faq-wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; } .faq-main { grid-column: 1 / span 6; } .faq-side { grid-column: 7 / span 6; } }
   .faq-q { font: 500 var(--t-lead)/1.4 var(--font-text); margin: 0; }
   .nash__body { padding: 24px; display: grid; gap: 12px; }

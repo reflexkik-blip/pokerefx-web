@@ -108,7 +108,7 @@
     const de = document.activeElement; cierra();
     const b = document.createElement('div'); b.className = 'consent'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', EN ? 'Cookie notice' : 'Aviso de cookies');
     b.innerHTML = '<p>Google y PokerEFX usan cookies para mostrar anuncios y medirlos, solo si lo aceptas. Si las rechazas, la web funciona igual y sin anuncios. <a href="' + root + 'legal/cookies.html">Política de cookies</a></p>' +
-      '<button class="btn btn--secondary" type="button" data-c="necessary">Rechazar</button><button class="btn btn--secondary" type="button" data-c="all">Aceptar</button>';
+      '<button class="btn" type="button" data-c="necessary">Rechazar</button><button class="btn" type="button" data-c="all">Aceptar</button>';
     b.querySelectorAll('button').forEach(x => x.addEventListener('click', () => {
       const prev = eleccion(), c = x.dataset.c; store.set('consent', c); store.set('consentat', Date.now()); cierra(); permiso();
       if (prev === 'all' && c !== 'all' && CON_ANUNCIOS) location.reload(); // takes away the ads already on the page
