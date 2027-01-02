@@ -106,7 +106,7 @@
     $('odds-out').innerHTML = '<div class="grid">' +
       '<div class="box kpi"><b>' + pc(need) + '</b><span>equity needed to call</span></div>' +
       '<div class="box kpi"><b>' + pc(mdf) + '</b><span>MDF: share of your range that must continue</span></div>' +
-      '<div class="box kpi"><b>' + pc(bluff) + '</b><span>lo máximo que puedes retirarte: si te pasas, cualquier farol del rival le sale rentable</span></div>' +
+      '<div class="box kpi"><b>' + pc(bluff) + '</b><span>the most you can fold: go past it and any bluff by your opponent pays off</span></div>' +
       '<div class="box kpi"><b>' + (B / Math.max(1e-9, P) * 100).toFixed(0) + '%</b><span>bet size relative to the pot</span></div></div>' +
       '<p class="small" style="margin-top:10px">You call ' + f2(B) + ' bb to win a pot of ' + f2(P + 2 * B) + ' bb.</p>';
   }
