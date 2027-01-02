@@ -65,8 +65,10 @@ select, input[type=text], input[type=number], input[type=email], input[type=pass
 .fp-foot .fp-wrap { display: flex; gap: 24px; flex-wrap: wrap; justify-content: space-between }
 .fp-foot a { color: var(--ink2) }
 /* cookie banner */
-.consent { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 50; max-width: 720px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 16px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap }
-.consent p { margin: 0; flex: 1 1 320px; font-size: 14px }
+.consent { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 60; max-width: 720px; max-height: calc(100vh - 24px); overflow: auto; margin: 0 auto; background: var(--card); border: 1px solid var(--muted); border-radius: 12px; color: var(--ink); padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; box-shadow: 0 12px 40px rgba(0, 0, 0, .5) }
+.consent p { margin: 0; flex: 1 1 100%; font-size: 15px; line-height: 1.5 }
+.consent a { color: var(--accent) }
+.consent .btn { flex: 1 1 140px; min-height: 44px; justify-content: center } /* the two answers, equal (AEPD) */
 /* poker cards */
 .pc { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 42px; height: 58px; border-radius: 7px; background: #fff; color: #111; border: 1px solid #d8d8d8; font: 700 21px/1 var(--display); box-shadow: 0 2px 6px rgba(0, 0, 0, .15) }
 .pc small { font-size: 16px } .pc.h, .pc.d { color: #c0392b } .pc.d { color: #1f62c9 } .pc.c { color: #1d7a3e }
@@ -294,7 +296,6 @@ a:hover { text-decoration-color: var(--accent) }
 .fp-foot::before { display: none }
 .fp-foot a { color: var(--ink2) } .fp-foot a:hover { color: var(--ink) }
 .fp-foot nav b, .fp-foot .fbrand b { color: var(--ink) !important; font-weight: 500 }
-.consent { background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: var(--ink) }
 .daily, .cta-band { border-radius: 20px !important }
 details.box > summary { font-weight: 500 }
 .gfeat { background: var(--card); border-color: var(--line) }

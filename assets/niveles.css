@@ -31,7 +31,7 @@
 .lv-pick li a:hover { background: rgba(218, 250, 156, .09) }
 .lv-pick li b { font-size: clamp(1.35rem, 2.2vw, 1.7rem); font-weight: 650; letter-spacing: -.02em }
 .lv-pick li span { font-size: 16px; line-height: 1.45 }
-.lv-pick li em { font-style: normal; font-size: 14.5px; line-height: 1.5; color: var(--muted) }
+.lv-pick li em { font-style: normal; font-size: 14.5px; line-height: 1.5; color: #a8a8a8 }
 .lv-pick li i { font-style: normal; font-weight: 600; font-size: 15px; color: #dafa9c; display: inline-flex; align-items: center; gap: 8px; margin-top: 8px }
 .lv-pick li i svg { width: 12px; height: 12px }
 .lv-pick li a.on { background: rgba(218, 250, 156, .12) }

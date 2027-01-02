@@ -51,9 +51,9 @@
   $('mk-f').addEventListener('submit', async e => {
     e.preventDefault(); const f = e.target, d = new FormData(f), m = $('mk-m'), b = f.querySelector('[type=submit]'); if (d.get('extra') || !f.reportValidity()) return;
     m.textContent = T('Enviando…', 'Sending…'); b.disabled = true;
-    const texto = 'Web: ' + d.get('sitio') + '\nMarca: ' + (now.nombre || '-') + ' ' + now.color + ' ' + now.tema + (EN ? ' (EN)' : ' (ES)') + '\n\n' + d.get('mensaje');
+    const texto = 'Web: ' + d.get('sitio') + '\nMarca: ' + (now.nombre || '-') + ' ' + now.color + ' ' + now.tema + (EN ? ' (EN)' : ' (ES)') + '\n\n' + d.get('mensaje') + '\n\n[permiso: 02/01/2027]';
     try {
-      const r = await fetch('https://mbbjgprfkmmysjhpyjas.supabase.co/rest/v1/contact', { method: 'POST', headers: { apikey: 'sb_publishable_WybvVuZs_IGCGV1IzgX6uQ_hbfUSTXa', 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ nombre: d.get('nombre'), email: d.get('email'), asunto: 'Con tu marca', mensaje: texto }) });
+      const r = await fetch('https://mbbjgprfkmmysjhpyjas.supabase.co/rest/v1/contact', { method: 'POST', headers: { apikey: 'sb_publishable_WybvVuZs_IGCGV1IzgX6uQ_hbfUSTXa', 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ email: d.get('email'), asunto: 'Con tu marca', mensaje: texto }) });
       if (!r.ok) throw new Error(r.status); f.reset(); m.textContent = T('Recibido. Te contestamos por email en unos días.', 'Got it. We will reply by email within a few days.'); cuenta('marca-pedir');
     } catch (x) { m.textContent = T('No se pudo enviar. Tu texto sigue ahí: inténtalo de nuevo en un rato.', 'It could not be sent. Your text is still there: please try again in a while.'); }
     b.disabled = false;

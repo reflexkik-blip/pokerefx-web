@@ -51,24 +51,31 @@
     f.innerHTML = '<div class="fp-wrap">' +
       (active === 'simulador' ? '' : '<div class="fp-close"><div><h2>Entrena antes de tu próximo torneo</h2><p>Diez minutos de simulador antes de jugar. Gratis y sin registro.</p></div><a class="btn btn--primary fp-cta fp-cta--wide" href="' + R + 'simulador/">Empezar a entrenar' + ARROW + '</a></div>') +
       '<div class="fp-fgrid"><div class="fp-fbrand"><a class="fp-logo" href="' + (R || './') + '"><img src="/assets/icon.svg" alt="" width="24" height="24">PokerEFX</a>' +
-      '<p class="fp-lede">Herramientas gratis para estudiar póker de torneos con un solver. Solo para mayores de 18 años; aquí no se juega dinero (<a href="https://www.jugarbien.es" rel="noopener">jugarbien.es</a>).</p></div>' +
+      '<p class="fp-lede">Herramientas gratis para estudiar póker de torneos con un solver. Solo para mayores de 18 años; aquí no se juega dinero (<a href="https://fejar.org" rel="noopener">fejar.org</a>).</p></div>' +
       col('Practicar', [['reto/', 'Reto diario'], ['simulador/', 'Simulador'], ['entrenar/', 'Entrenar rangos'], ['tablas/', 'Tablas preflop'], ['jugar/', 'Jugar con amigos']]) +
       col('Analizar', [['calculadoras/', 'Calculadoras'], ['replayer/', 'Replayer'], ['laboratorio/', 'Laboratorio']]) +
       col('Aprender', [['principiante/', 'Nivel principiante'], ['avanzado/', 'Nivel avanzado'], ['experto/', 'Nivel experto'], ['aprende/', 'Guías'], ['rangos/', 'Todos los rangos'], ['metodologia/', 'Cómo calculamos']]) +
       col('PokerEFX', [['sobre/', 'Qué es PokerEFX'], ['cuenta/', 'Mi cuenta'], ['widgets/', 'Widgets para tu web'], ['contacto/', 'Contacto'], ['https://www.instagram.com/pokerefx/', 'Instagram'], ['https://www.youtube.com/@pokerefx', 'YouTube']]) + '</div>' +
-      '<div class="fp-legal"><span>&copy; 2026 PokerEFX</span><a href="' + R + 'legal/privacidad.html">Privacidad</a><a href="' + R + 'legal/cookies.html">Cookies</a><a href="' + R + 'legal/aviso-legal.html">Aviso legal</a><a href="' + R + 'legal/cookies.html" id="fp-cookies">Preferencias de cookies</a></div></div>';
+      '<div class="fp-legal"><span>&copy; ' + new Date().getFullYear() + ' PokerEFX</span><a href="' + R + 'legal/privacidad.html">Privacidad</a><a href="' + R + 'legal/cookies.html">Cookies</a><a href="' + R + 'legal/terminos.html">Términos</a><a href="' + R + 'legal/devoluciones.html">Devoluciones</a><a href="' + R + 'legal/aviso-legal.html">Aviso legal</a><a href="' + R + 'legal/cookies.html" id="fp-cookies">Preferencias de cookies</a></div></div>';
     document.body.appendChild(f);
     f.querySelector('#fp-cookies').addEventListener('click', e => { e.preventDefault(); cookiePrefs(); });
-    startConsent(); ads();
+    startConsent(); ads(); legales();
   }
 
-  // Cookie consent: one notice at a time, and always one until the visitor chooses. In the EEA, the UK and Switzerland
-  // Google's consent message (AdSense > Privacy & messaging > European regulations) is the certified CMP (IAB TCF); the
-  // AdSense tag loads it by itself. It is in charge only once it is on screen or already answered: Google can also load
-  // its script and hold the message back (seen on 14/15-dec-2026 with the site under review: the GDPR applies, no event,
-  // no consent string), and then nobody would be asked. Our banner covers that case, visitors elsewhere and ad blockers.
-  let google = false, opened = false; // Google's message: shown or answered by this visitor / shown on this page
+  // Cookie consent (2-ene-2027). Google's ads ask for nothing until the visitor accepts: ads_head.html pauses the requests and permiso() lifts the
+  // pause. In the EEA, the UK and Switzerland Google's own message (AdSense > Privacy & messaging, certified CMP, IAB TCF) is in charge once it is on
+  // screen or already answered; Google can also hold it back (seen on 14/15-dic-2026 with the site under review), so our notice covers that case,
+  // visitors elsewhere and ad blockers. Both answers look the same and the choice lasts 12 months (AEPD, guide of May 2024). The texts of /legal/cookies.html
+  // describe this: change both together (tests_legal.py).
+  const CON_ANUNCIOS = !!document.querySelector('script[src*="adsbygoogle.js"]'), UN_ANO = 31536e6, EN = document.documentElement.lang === 'en';
+  let google = false, opened = false, tcf = null; // Google's message: shown or answered by this visitor / shown on this page / last answer
   const googleOpen = () => !!document.querySelector('.fc-consent-root');
+  const eleccion = () => (Date.now() - store.get('consentat', 0) < UN_ANO ? store.get('consent', null) : null);
+  function permiso() {
+    const a = window.adsbygoogle = window.adsbygoogle || [], c = eleccion(), p = tcf && tcf.tcString && tcf.purpose && tcf.purpose.consents, g = !!(p && p[1]); // purpose 1: store data on the device
+    a.requestNonPersonalizedAds = g && !c ? 0 : 1; // personalised only through Google's certified message
+    a.pauseAdRequests = c === 'all' || (g && c !== 'necessary') ? 0 : 1;
+  }
   window.googlefc = window.googlefc || {};
   window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
   window.googlefc.callbackQueue.push({ CONSENT_API_READY: () => {
@@ -77,30 +84,50 @@
       if (!ok || !tc) return;
       if (!tc.gdprApplies) { consentBanner(false); return; }
       if (tc.eventStatus === 'cmpuishown') opened = true;
-      if (opened || tc.tcString) { google = true; const b = document.querySelector('.consent'); if (b) b.remove(); }
-      if (tc.eventStatus === 'useractioncomplete') store.del('consent'); // the newest choice wins
+      if (opened || tc.tcString) { google = true; cierra(); }
+      if (tc.eventStatus === 'useractioncomplete') { store.del('consent'); store.del('consentat'); } // the newest choice wins
+      if (tc.eventStatus !== 'cmpuishown') { tcf = tc; permiso(); }
     });
     setTimeout(() => consentBanner(false), 2000); // Google's message shows well before this, if it shows at all
   } });
-  function startConsent() { setTimeout(() => consentBanner(false), 4000); } // no answer from Google's script (ad blockers)
+  function startConsent() { if (CON_ANUNCIOS) { permiso(); setTimeout(() => consentBanner(false), 4000); } } // no answer from Google's script (ad blockers)
   function cookiePrefs() {
     if (googleOpen()) return;
     if (!google || typeof window.googlefc.showRevocationMessage !== 'function') { consentBanner(true); return; }
     opened = false; window.googlefc.showRevocationMessage();
     setTimeout(() => { if (!opened && !googleOpen()) consentBanner(true); }, 1500);
   }
+  function cierra() {
+    const b = document.querySelector('.consent'); if (!b) return;
+    const dentro = b.contains(document.activeElement); b.remove();
+    document.documentElement.style.scrollPaddingBottom = document.body.style.paddingBottom = '';
+    if (dentro && b.vuelve) b.vuelve.focus();
+  }
   function consentBanner(force) {
-    if (!force && (google || googleOpen() || store.get('consent', null) || document.querySelector('.consent'))) return;
-    let b = document.querySelector('.consent'); if (b) b.remove();
-    b = document.createElement('div'); b.className = 'consent'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Cookies');
-    b.innerHTML = '<p>Usamos almacenamiento local para guardar tu progreso. Con tu permiso, también cookies de publicidad (Google) que mantienen la web gratis. <a href="' + root + 'legal/cookies.html">Política de cookies</a></p>' +
-      '<button class="btn btn--secondary" type="button" data-c="necessary">Solo necesarias</button><button class="btn pri btn--primary" type="button" data-c="all">Aceptar todo</button>';
+    if (!force && (google || googleOpen() || eleccion() || document.querySelector('.consent'))) return;
+    const de = document.activeElement; cierra();
+    const b = document.createElement('div'); b.className = 'consent'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', EN ? 'Cookie notice' : 'Aviso de cookies');
+    b.innerHTML = '<p>Google y PokerEFX usan cookies para mostrar anuncios y medirlos, solo si lo aceptas. Si las rechazas, la web funciona igual y sin anuncios. <a href="' + root + 'legal/cookies.html">Política de cookies</a></p>' +
+      '<button class="btn btn--secondary" type="button" data-c="necessary">Rechazar</button><button class="btn btn--secondary" type="button" data-c="all">Aceptar</button>';
     b.querySelectorAll('button').forEach(x => x.addEventListener('click', () => {
-      const prev = store.get('consent', null), c = x.dataset.c; store.set('consent', c); b.remove();
-      window.adsbygoogle = window.adsbygoogle || []; window.adsbygoogle.requestNonPersonalizedAds = c === 'necessary' ? 1 : 0; // ads still to load here; later pages: ads_head.html
-      if (prev && prev !== c) location.reload();
+      const prev = eleccion(), c = x.dataset.c; store.set('consent', c); store.set('consentat', Date.now()); cierra(); permiso();
+      if (prev === 'all' && c !== 'all' && CON_ANUNCIOS) location.reload(); // takes away the ads already on the page
     }));
-    const host = document.querySelector('.closing__links') || document.querySelector('.fp-foot .fp-wrap'); if (host) host.insertBefore(b, host.querySelector('.footer__legal, .fp-legal')); else document.body.appendChild(b);
+    document.body.prepend(b); // first in the tab order
+    document.documentElement.style.scrollPaddingBottom = document.body.style.paddingBottom = (b.offsetHeight + 24) + 'px'; // the notice never covers what has the focus
+    if (force) { b.vuelve = de; b.querySelector('button').focus(); }
+  }
+  // /legal/cookies.html: change the choice, and ask not to be counted (GoatCounter skips browsers with this key)
+  function legales() {
+    document.querySelectorAll('[data-cookies]').forEach(x => x.addEventListener('click', cookiePrefs));
+    const b = document.querySelector('[data-nocontar]'); if (!b) return;
+    const m = document.querySelector('[data-nocontar-msg]'), no = () => { try { return localStorage.getItem('skipgc') === 't'; } catch (e) { return false; } };
+    const pinta = () => { b.textContent = no() ? (EN ? 'Count my visits again' : 'Volver a contar mis visitas') : (EN ? 'Do not count my visits' : 'No contar mis visitas'); };
+    b.addEventListener('click', () => {
+      try { if (no()) localStorage.removeItem('skipgc'); else localStorage.setItem('skipgc', 't'); } catch (e) { m.textContent = EN ? 'Your browser does not let us save it.' : 'Tu navegador no nos deja guardarlo.'; return; }
+      pinta(); m.textContent = no() ? (EN ? 'Done: we no longer count your visits from this browser.' : 'Hecho: ya no contamos tus visitas desde este navegador.') : (EN ? 'Done: we count your visits again.' : 'Hecho: volvemos a contar tus visitas.');
+    });
+    pinta();
   }
   // AdSense loads from the page head (Auto ads place the units); the 404, account and contact pages carry no ad code.
   function ads() {

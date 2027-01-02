@@ -65,7 +65,7 @@
       chips($('lab-rwho'), [['pop', 'Any villain']].concat(['reg', 'lag', 'maniac', 'fish'].filter(k => D.river.kinds[k]).map(k => [k, TY[k][0]])), RV.who, v => { RV.who = v; river(); });
       const src = RV.who === 'pop' ? D.river.pop : D.river.kinds[RV.who], d = src && (src[RV.sz] && src[RV.sz].sd >= 12 ? src[RV.sz] : src.todas);
       if (!d) { $('lab-rout').innerHTML = ''; return; }
-      const parts = [['farol', 'Bluff (nothing)', '#c9cfd6'], ['par_baja', 'Low or middle pair', '#d6a23a'], ['par_alta', 'Top pair', '#3b7d5c'], ['fuerte', 'Two pair or better', '#c8553d']];
+      const parts = [['farol', 'Bluff (nothing)', '#c9cfd6'], ['par_baja', 'Low or middle pair', '#d6a23a'], ['par_alta', 'Top pair', '#479069'], ['fuerte', 'Two pair or better', '#d0614a']];
       const beatPair = (d.farol || 0) + (d.par_baja || 0);
       $('lab-rout').innerHTML = '<div class="lab">What they show at showdown when they bet like this' + (src[RV.sz] && src[RV.sz].sd >= 12 ? '' : ' (all bets: few samples of this size)') + '</div>' +
         '<div class="stack">' + parts.map(([k, l, c]) => '<span style="flex:' + (d[k] || 0).toFixed(3) + ';background:' + c + '" title="' + l + ' ' + pc(d[k]) + '">' + ((d[k] || 0) > 0.08 ? pc(d[k]) : '') + '</span>').join('') + '</div>' +

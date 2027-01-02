@@ -65,7 +65,7 @@
       chips($('lab-rwho'), [['pop', 'Cualquier rival']].concat(['reg', 'lag', 'maniac', 'fish'].filter(k => D.river.kinds[k]).map(k => [k, TY[k][0]])), RV.who, v => { RV.who = v; river(); });
       const src = RV.who === 'pop' ? D.river.pop : D.river.kinds[RV.who], d = src && (src[RV.sz] && src[RV.sz].sd >= 12 ? src[RV.sz] : src.todas);
       if (!d) { $('lab-rout').innerHTML = ''; return; }
-      const parts = [['farol', 'Farol (nada)', '#c9cfd6'], ['par_baja', 'Pareja baja o media', '#d6a23a'], ['par_alta', 'Pareja alta', '#3b7d5c'], ['fuerte', 'Doble pareja o más', '#c8553d']];
+      const parts = [['farol', 'Farol (nada)', '#c9cfd6'], ['par_baja', 'Pareja baja o media', '#d6a23a'], ['par_alta', 'Pareja alta', '#479069'], ['fuerte', 'Doble pareja o más', '#d0614a']];
       const beatPair = (d.farol || 0) + (d.par_baja || 0);
       $('lab-rout').innerHTML = '<div class="lab">Qué enseñan en el showdown cuando apuestan así' + (src[RV.sz] && src[RV.sz].sd >= 12 ? '' : ' (todas las apuestas: pocos casos de este tamaño)') + '</div>' +
         '<div class="stack">' + parts.map(([k, l, c]) => '<span style="flex:' + (d[k] || 0).toFixed(3) + ';background:' + c + '" title="' + l + ' ' + pc(d[k]) + '">' + ((d[k] || 0) > 0.08 ? pc(d[k]) : '') + '</span>').join('') + '</div>' +

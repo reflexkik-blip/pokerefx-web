@@ -13,7 +13,7 @@
   let sb = null, user = null, tag = '';
 
   function snapshot() {
-    const data = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (KEYS.test(k) && k !== 'fp.consent' && k !== 'fp.theme') data[k] = localStorage.getItem(k); } } catch (e) { /* storage blocked */ }
+    const data = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (KEYS.test(k) && !k.startsWith('fp.consent') && k !== 'fp.theme') data[k] = localStorage.getItem(k); } } catch (e) { /* storage blocked */ }
     return data;
   }
   function restore(data) { try { Object.entries(data || {}).forEach(([k, v]) => { if (KEYS.test(k)) localStorage.setItem(k, v); }); } catch (e) { /* storage blocked */ } }
