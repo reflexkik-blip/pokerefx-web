@@ -287,7 +287,7 @@ main > section:first-child:not(.fp-hero) h1 { font-size: clamp(2.3rem, 5vw, 4rem
 .box { background: var(--card); border-color: var(--line); box-shadow: none; border-radius: 12px }
 .small, .tag { color: var(--muted) }
 .tag { background: transparent; border: 1px solid var(--line); letter-spacing: 0; text-transform: none; font: 500 12.5px/1 var(--mono) }
-table, code, kbd, .mono { font-family: var(--mono) }
+table, code, kbd, .mono { font-family: var(--mono) } table.lg { font-family: inherit } table.t.lg :is(th, td) { text-align: left; vertical-align: top } /* tablas de texto: /legal/ */
 a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent) }
 a:hover { text-decoration-color: var(--accent) }
 ::selection { background: color-mix(in srgb, var(--accent) 40%, transparent); color: var(--ink) }
