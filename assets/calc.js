@@ -106,7 +106,7 @@
     $('odds-out').innerHTML = '<div class="grid">' +
       '<div class="box kpi"><b>' + pc(need) + '</b><span>equity necesaria para pagar</span></div>' +
       '<div class="box kpi"><b>' + pc(mdf) + '</b><span>MDF: parte de tu rango que debe continuar</span></div>' +
-      '<div class="box kpi"><b>' + pc(bluff) + '</b><span>con qué frecuencia debe foldear el rival para que su farol gane</span></div>' +
+      '<div class="box kpi"><b>' + pc(bluff) + '</b><span>lo máximo que puedes retirarte: si te pasas, cualquier farol del rival le sale rentable</span></div>' +
       '<div class="box kpi"><b>' + (B / Math.max(1e-9, P) * 100).toFixed(0) + ' %</b><span>tamaño de la apuesta respecto al bote</span></div></div>' +
       '<p class="small" style="margin-top:10px">Pagas ' + f2(B) + ' bb para ganar un bote de ' + f2(P + 2 * B) + ' bb.</p>';
   }
